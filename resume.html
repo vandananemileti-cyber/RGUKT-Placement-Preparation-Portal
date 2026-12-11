@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RGUKT Resume Builder</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+    
+
+        .resume-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .resume-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .resume-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .resume-form h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #a91519;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .generate-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Resume preview */
+
+        .resume-preview {
+            background: #ddd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .resume-paper {
+            background: white;
+            min-height: 850px;
+            padding: 45px;
+            box-sizing: border-box;
+            color: #222;
+        }
+
+        .resume-header {
+            border-bottom: 2px solid #222;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .resume-name {
+            font-size: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .resume-contact {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .resume-section {
+            margin-top: 22px;
+        }
+
+        .resume-section h3 {
+            font-size: 17px;
+            border-bottom: 1px solid #777;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .resume-section p {
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .resume-section ul {
+            padding-left: 20px;
+        }
+
+        .resume-section li {
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .download-btn {
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media(max-width: 800px) {
+
+            .resume-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media print {
+
+            body * {
+                visibility: hidden;
+            }
+
+            #resumePaper,
+            #resumePaper * {
+                visibility: visible;
+            }
+
+            #resumePaper {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="resume-page">
+<header class="top-space"></header>
+
+
+<!-- NAVBAR -->
+
+<nav class="nav">
+
+    <div class="brand">
+
+        <div class="brand-mark">
+
+            <img src="assets/rgukt-logo.png"
+                 alt="RGUKT Logo">
+
+        </div>
+
+        <div>
+
+            <div class="brand-main">
+                RGUKT
+            </div>
+
+            <div class="brand-sub">
+                RAJIV GANDHI UNIVERSITY OF<br>
+                KNOWLEDGE TECHNOLOGIES
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="aptitude.html">
+            APTITUDE
+        </a>
+
+        <a href="coding.html">
+            CODING
+        </a>
+
+        <a href="interview.html">
+            INTERVIEW
+        </a>
+
+        <a class="active" href="resume.html">
+            RESUME
+        </a>
+
+        <a href="index.html#companies">
+            COMPANIES
+        </a>
+
+        <a class="login" href="login.html">
+            STUDENT LOGIN
+        </a>
+
+        <a class="register" href="register.html">
+            REGISTER
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- PAGE -->
+
+<main>
+
+<section class="intro">
+
+<div class="resume-container">
+
+
+    <div class="intro-heading">
+
+        <div class="mini-tag">
+            RGUKT PLACEMENT PREPARATION
+        </div>
+
+        <h1>
+            Resume Builder
+        </h1>
+
+        <p>
+            Create a professional resume
+            for your campus placements.
+        </p>
+
+    </div>
+
+
+    <div class="resume-layout">
+
+
+        <!-- FORM -->
+
+        <div class="resume-form">
+
+            <h2>
+                Enter Your Details
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Enter mobile number">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Kadapa, Andhra Pradesh">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Career Objective
+                </label>
+
+                <textarea
+                    id="objective"
+                    placeholder="Write your career objective"></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Education
+                </label>
+
+                <textarea
+                    id="education"
+                    placeholder="Example:
+B.Tech Computer Science Engineering
+RGUKT RK Valley
+2022 - 2026
+CGPA: 8.5"></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Technical Skills
+                </label>
+
+                <textarea
+                    id="skills"
+                    placeholder="Python, Java, C++, SQL, HTML, CSS, JavaScript"></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Projects
+                </label>
+
+                <textarea
+                    id="projects"
+                    placeholder="Example:
+Placement Preparation Portal
+Developed a web application for students to prepare for placements."></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Certifications
+                </label>
+
+                <textarea
+                    id="certifications"
+                    placeholder="Python Certification
+Web Development Certification"></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Achievements
+                </label>
+
+                <textarea
+                    id="achievements"
+                    placeholder="Hackathon participation
+Coding contest achievements"></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Hobbies
+                </label>
+
+                <input
+                    type="text"
+                    id="hobbies"
+                    placeholder="Reading, Coding, Sports">
+
+            </div>
+
+
+            <button
+                class="generate-btn"
+                onclick="generateResume()">
+
+                GENERATE RESUME
+
+            </button>
+
+        </div>
+
+
+
+        <!-- PREVIEW -->
+
+        <div class="resume-preview">
+
+            <div
+                class="resume-paper"
+                id="resumePaper">
+
+
+                <div class="resume-header">
+
+                    <div
+                        class="resume-name"
+                        id="previewName">
+
+                        YOUR NAME
+
+                    </div>
+
+
+                    <div
+                        class="resume-contact"
+                        id="previewContact">
+
+                        Email | Phone | Location
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        CAREER OBJECTIVE
+                    </h3>
+
+                    <p id="previewObjective">
+
+                        Your career objective will appear here.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        EDUCATION
+                    </h3>
+
+                    <p id="previewEducation">
+
+                        Your education details will appear here.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        TECHNICAL SKILLS
+                    </h3>
+
+                    <p id="previewSkills">
+
+                        Your technical skills will appear here.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        PROJECTS
+                    </h3>
+
+                    <p id="previewProjects">
+
+                        Your projects will appear here.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        CERTIFICATIONS
+                    </h3>
+
+                    <p id="previewCertifications">
+
+                        Your certifications will appear here.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        ACHIEVEMENTS
+                    </h3>
+
+                    <p id="previewAchievements">
+
+                        Your achievements will appear here.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="resume-section">
+
+                    <h3>
+                        HOBBIES
+                    </h3>
+
+                    <p id="previewHobbies">
+
+                        Your hobbies will appear here.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="download-btn"
+                onclick="downloadResume()">
+
+                🖨️ DOWNLOAD / PRINT RESUME
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function generateResume() {
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const location =
+        document.getElementById("location").value;
+
+    const objective =
+        document.getElementById("objective").value;
+
+    const education =
+        document.getElementById("education").value;
+
+    const skills =
+        document.getElementById("skills").value;
+
+    const projects =
+        document.getElementById("projects").value;
+
+    const certifications =
+        document.getElementById("certifications").value;
+
+    const achievements =
+        document.getElementById("achievements").value;
+
+    const hobbies =
+        document.getElementById("hobbies").value;
+
+
+    document.getElementById("previewName")
+        .innerText =
+        name || "YOUR NAME";
+
+
+    document.getElementById("previewContact")
+        .innerText =
+        `${email || "Email"} | ${phone || "Phone"} | ${location || "Location"}`;
+
+
+    document.getElementById("previewObjective")
+        .innerText =
+        objective ||
+        "Your career objective will appear here.";
+
+
+    document.getElementById("previewEducation")
+        .innerText =
+        education ||
+        "Your education details will appear here.";
+
+
+    document.getElementById("previewSkills")
+        .innerText =
+        skills ||
+        "Your technical skills will appear here.";
+
+
+    document.getElementById("previewProjects")
+        .innerText =
+        projects ||
+        "Your projects will appear here.";
+
+
+    document.getElementById("previewCertifications")
+        .innerText =
+        certifications ||
+        "Your certifications will appear here.";
+
+
+    document.getElementById("previewAchievements")
+        .innerText =
+        achievements ||
+        "Your achievements will appear here.";
+
+
+    document.getElementById("previewHobbies")
+        .innerText =
+        hobbies ||
+        "Your hobbies will appear here.";
+
+}
+
+
+
+function downloadResume() {
+
+    window.print();
+
+}
+
+</script>
+<style>
+/* =========================================================
+   RESUME BUILDER - TEXT VISIBILITY FIX
+   ========================================================= */
+
+/* Keep the blue-purple background */
+body.resume-page {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(37, 99, 235, 0.90),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(124, 58, 237, 0.90),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(219, 39, 119, 0.60),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(6, 182, 212, 0.60),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #123a91 0%,
+            #1e40af 25%,
+            #312e81 50%,
+            #581c87 75%,
+            #831843 100%
+        ) !important;
+
+    background-attachment: fixed !important;
+    background-size: 160% 160% !important;
+}
+
+
+/* =========================================================
+   RESUME BUILDER FORM
+   ========================================================= */
+
+body.resume-page .resume-form,
+body.resume-page .form-container,
+body.resume-page .form-card,
+body.resume-page .builder-form {
+    background: rgba(255, 255, 255, 0.97) !important;
+    color: #172554 !important;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.20);
+}
+
+
+/* Form heading */
+
+body.resume-page .resume-form h2,
+body.resume-page .resume-form h3,
+body.resume-page .form-container h2,
+body.resume-page .form-card h2,
+body.resume-page .builder-form h2 {
+    color: #172554 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* =========================================================
+   FORM LABELS
+   ========================================================= */
+
+body.resume-page label {
+    color: #334155 !important;
+
+    font-weight: 600 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+body.resume-page input,
+body.resume-page textarea,
+body.resume-page select {
+    background: #ffffff !important;
+
+    color: #172554 !important;
+
+    border: 1px solid #cbd5e1 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* Placeholder text */
+
+body.resume-page input::placeholder,
+body.resume-page textarea::placeholder {
+    color: #94a3b8 !important;
+
+    opacity: 1 !important;
+}
+
+
+/* Input focus */
+
+body.resume-page input:focus,
+body.resume-page textarea:focus,
+body.resume-page select:focus {
+    border-color: #6366f1 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+
+/* =========================================================
+   RESUME PREVIEW
+   ========================================================= */
+
+body.resume-page .resume-preview,
+body.resume-page .resume-template,
+body.resume-page #resumePreview {
+    background: #ffffff !important;
+
+    color: #172554 !important;
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.22);
+}
+
+
+/* Resume name */
+
+body.resume-page .resume-preview h1,
+body.resume-page .resume-preview h2,
+body.resume-page .resume-preview h3,
+body.resume-page .resume-template h1,
+body.resume-page .resume-template h2,
+body.resume-page .resume-template h3,
+body.resume-page #resumePreview h1,
+body.resume-page #resumePreview h2,
+body.resume-page #resumePreview h3 {
+    color: #111827 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* Resume normal text */
+
+body.resume-page .resume-preview p,
+body.resume-page .resume-preview li,
+body.resume-page .resume-template p,
+body.resume-page .resume-template li,
+body.resume-page #resumePreview p,
+body.resume-page #resumePreview li {
+    color: #374151 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* Resume section headings */
+
+body.resume-page .resume-preview h4,
+body.resume-page .resume-template h4,
+body.resume-page #resumePreview h4 {
+    color: #2563eb !important;
+
+    border-bottom: 1px solid #94a3b8;
+}
+
+
+/* =========================================================
+   PAGE TITLE
+   ========================================================= */
+
+body.resume-page > main h1,
+body.resume-page main h1 {
+    color: white !important;
+
+    text-shadow: none !important;
+}
+
+
+/* Subtitle */
+
+body.resume-page main > p,
+body.resume-page .page-hero p {
+    color: #dbeafe !important;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+body.resume-page button {
+    color: white !important;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+body.resume-page button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.30);
+}
+
+
+/* =========================================================
+   REMOVE WHITE TEXT SHADOWS
+   ========================================================= */
+
+body.resume-page .resume-form *,
+body.resume-page .form-container *,
+body.resume-page .form-card *,
+body.resume-page .builder-form *,
+body.resume-page .resume-preview *,
+body.resume-page .resume-template *,
+body.resume-page #resumePreview * {
+    text-shadow: none !important;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+body.resume-page footer {
+    background: rgba(7, 18, 52, 0.95) !important;
+}
+</style>
+
+
+</body>
+
+</html>

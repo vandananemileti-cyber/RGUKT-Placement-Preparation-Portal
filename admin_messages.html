@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Messages | RGUKT Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #101b4d 0%,
+                #17245c 45%,
+                #39206b 100%
+            );
+            color: #172554;
+        }
+
+        /* Header */
+        header {
+            background: #101938;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            color: white;
+            background: #5145cd;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            background: #6d5ce7;
+        }
+
+        /* Main content */
+        main {
+            width: 92%;
+            max-width: 1450px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #dce1ff;
+            line-height: 1.6;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 32px;
+            font-weight: bold;
+            color: #302b7b;
+        }
+
+        /* Messages container */
+        .messages-container {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .messages-header h2 {
+            font-size: 22px;
+            color: #172554;
+        }
+
+        .refresh-btn {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .refresh-btn:hover {
+            background: #3730a3;
+        }
+
+        /* Search */
+        .search-box {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box:focus {
+            border-color: #5145cd;
+            box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.12);
+        }
+
+        /* Table */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #eef2ff;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 13px;
+            color: #273574;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .message-content {
+            min-width: 230px;
+            max-width: 400px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #fff1c2;
+            color: #854d0e;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            display: none;
+            overflow-wrap: anywhere;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        /* Responsive layout */
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+
+            .messages-container {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 20px;
+            }
+
+            .header-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💬 Student Messages</h1>
+
+    <div class="header-buttons">
+        <a href="admin_panel.html" class="header-btn">
+            ← Admin Panel
+        </a>
+
+        <button class="header-btn" onclick="logout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <section class="page-heading">
+        <h2>Manage Student Messages</h2>
+
+        <p>
+            View messages submitted by students through the
+            RGUKT Placement Preparation Portal.
+        </p>
+    </section>
+
+    <div id="alertBox" class="alert"></div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Messages</h3>
+            <p id="totalMessages">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Messages</h3>
+            <p id="pendingMessages">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Latest Message</h3>
+            <p id="latestMessage" style="font-size: 17px;">
+                No messages
+            </p>
+        </div>
+
+    </section>
+
+    <section class="messages-container">
+
+        <div class="messages-header">
+            <h2>📩 Received Messages</h2>
+
+            <button
+                type="button"
+                class="refresh-btn"
+                onclick="loadMessages()"
+            >
+                ↻ Refresh Messages
+            </button>
+        </div>
+
+        <input
+            type="search"
+            id="searchMessages"
+            class="search-box"
+            placeholder="Search by student name, roll number, email or subject..."
+            oninput="filterMessages()"
+        >
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="messagesTable">
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            Loading messages...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    let allMessages = [];
+
+    // Get the admin token saved during login.
+    function getAdminToken() {
+        return (
+            localStorage.getItem("rgukt_admin_token") ||
+            localStorage.getItem("admin_token") ||
+            ""
+        );
+    }
+
+    // Show an alert message.
+    function showAlert(message, type = "error") {
+        const alertBox = document.getElementById("alertBox");
+
+        alertBox.textContent = message;
+        alertBox.className = "alert show " + type;
+    }
+
+    function hideAlert() {
+        const alertBox = document.getElementById("alertBox");
+
+        alertBox.textContent = "";
+        alertBox.className = "alert";
+    }
+
+    // Load messages from the existing backend API.
+    async function loadMessages() {
+        const table = document.getElementById("messagesTable");
+
+        hideAlert();
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty-message">
+                    Loading messages...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch("/api/admin/complaints", {
+                method: "GET",
+                headers: {
+                    "X-Admin-Token": getAdminToken()
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                showAlert(
+                    "Your admin session is invalid. Please log in again."
+                );
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            Please log in to view student messages.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error || "Unable to load student messages."
+                );
+            }
+
+            allMessages = data.complaints || [];
+
+            updateStatistics();
+            filterMessages();
+
+        } catch (error) {
+            console.error("Load messages error:", error);
+
+            showAlert(
+                error.message || "Unable to load student messages."
+            );
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        Failed to load messages. Please try again.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // Update message statistics.
+    function updateStatistics() {
+        document.getElementById("totalMessages").textContent =
+            allMessages.length;
+
+        const pending = allMessages.filter(message =>
+            String(message.status || "Pending").toLowerCase() === "pending"
+        );
+
+        document.getElementById("pendingMessages").textContent =
+            pending.length;
+
+        if (allMessages.length > 0) {
+            document.getElementById("latestMessage").textContent =
+                allMessages[0].created_at || "Available";
+        } else {
+            document.getElementById("latestMessage").textContent =
+                "No messages";
+        }
+    }
+
+    // Search messages.
+    function filterMessages() {
+        const searchTerm = document
+            .getElementById("searchMessages")
+            .value
+            .trim()
+            .toLowerCase();
+
+        const filteredMessages = allMessages.filter(message => {
+            const searchableText = [
+                message.student_name,
+                message.roll_number,
+                message.email,
+                message.subject,
+                message.complaint,
+                message.status
+            ].join(" ").toLowerCase();
+
+            return searchableText.includes(searchTerm);
+        });
+
+        renderMessages(filteredMessages);
+    }
+
+    // Display messages in the table.
+    function renderMessages(messages) {
+        const table = document.getElementById("messagesTable");
+
+        table.innerHTML = "";
+
+        if (messages.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        No student messages found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        messages.forEach(message => {
+            const row = document.createElement("tr");
+
+            const values = [
+                message.id,
+                message.student_name || "-",
+                message.roll_number || "-",
+                message.email || "-",
+                message.subject || "-",
+                message.complaint || "-",
+                message.status || "Pending",
+                message.created_at || "-"
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 5) {
+                    cell.className = "message-content";
+                }
+
+                if (index === 6) {
+                    const badge = document.createElement("span");
+
+                    badge.className = "status-badge";
+                    badge.textContent = value;
+
+                    cell.appendChild(badge);
+                } else {
+                    // textContent prevents submitted text from being
+                    // interpreted as HTML.
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            table.appendChild(row);
+        });
+    }
+
+    // Clear admin login information and return to login page.
+    async function logout() {
+        const token = getAdminToken();
+
+        try {
+            await fetch("/api/admin/logout", {
+                method: "POST",
+                headers: {
+                    "X-Admin-Token": token
+                }
+            });
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+
+        localStorage.removeItem("rgukt_admin");
+        localStorage.removeItem("rgukt_admin_token");
+        localStorage.removeItem("admin_token");
+        localStorage.removeItem("admin_logged_in");
+
+        window.location.href = "admin_login.html";
+    }
+
+    // Load messages when the page opens.
+    loadMessages();
+</script>
+
+</body>
+</html>

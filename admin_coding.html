@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Manage Coding Questions - RGUKT</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f3ea;
+    color: #333;
+}
+
+.header {
+    background: #8f1719;
+    color: white;
+    padding: 18px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.back-btn {
+    background: white;
+    color: #8f1719;
+    border: none;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    color: #8f1719;
+}
+
+.description {
+    color: #666;
+}
+
+.form-box,
+.questions-box {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.form-box h3,
+.questions-box h3 {
+    color: #8f1719;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 11px 20px;
+    border: none;
+    background: #8f1719;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #777;
+    margin-left: 8px;
+}
+
+.message {
+    padding: 14px;
+    margin-top: 15px;
+    display: none;
+}
+
+.success {
+    color: green;
+    background: #efffee;
+    border: 1px solid #b8ddb8;
+}
+
+.error {
+    color: #a00000;
+    background: #fff0f0;
+    border: 1px solid #e0aaaa;
+}
+
+.category-section {
+    margin-bottom: 30px;
+}
+
+.category-title {
+    color: #8f1719;
+    border-bottom: 2px solid #8f1719;
+    padding-bottom: 8px;
+}
+
+.question-card {
+    background: #fafafa;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.category-badge {
+    display: inline-block;
+    background: #8f1719;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.question-card h4 {
+    color: #333;
+}
+
+.option {
+    margin: 7px 0;
+}
+
+.answer {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.edit-btn {
+    background: #555;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #a00000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<h1>RGUKT PLACEMENT PORTAL</h1>
+
+<button
+    class="back-btn"
+    onclick="goBack()">
+
+    ← ADMIN PANEL
+
+</button>
+
+</header>
+
+
+<div class="container">
+
+<h2>💻 Manage Coding Questions</h2>
+
+<p class="description">
+Add, edit and delete coding practice questions.
+</p>
+
+
+<div id="message"
+     class="message">
+</div>
+
+
+<!-- ================================================= -->
+<!-- ADD QUESTION -->
+<!-- ================================================= -->
+
+<div class="form-box">
+
+<h3 id="formTitle">
+➕ Add New Coding Question
+</h3>
+
+<input
+    type="hidden"
+    id="questionId"
+>
+
+
+<label>Category</label>
+
+<select id="category">
+
+<option value="Python">
+Python
+</option>
+
+<option value="C">
+C
+</option>
+
+<option value="C++">
+C++
+</option>
+
+<option value="Java">
+Java
+</option>
+
+<option value="SQL">
+SQL
+</option>
+
+</select>
+
+
+<label>Question Title</label>
+
+<input
+    type="text"
+    id="title"
+    placeholder="Enter question title"
+>
+
+
+<label>Question / Description</label>
+
+<textarea
+    id="description"
+    placeholder="Enter coding question"
+></textarea>
+
+
+<label>Difficulty</label>
+
+<select id="difficulty">
+
+<option value="Easy">
+Easy
+</option>
+
+<option value="Medium">
+Medium
+</option>
+
+<option value="Hard">
+Hard
+</option>
+
+</select>
+
+
+<label>Option A</label>
+
+<input
+    type="text"
+    id="optionA"
+    placeholder="Enter option A"
+>
+
+
+<label>Option B</label>
+
+<input
+    type="text"
+    id="optionB"
+    placeholder="Enter option B"
+>
+
+
+<label>Option C</label>
+
+<input
+    type="text"
+    id="optionC"
+    placeholder="Enter option C"
+>
+
+
+<label>Option D</label>
+
+<input
+    type="text"
+    id="optionD"
+    placeholder="Enter option D"
+>
+
+
+<label>Correct Answer</label>
+
+<select id="answer">
+
+<option value="">
+Select correct answer
+</option>
+
+<option value="A">A</option>
+
+<option value="B">B</option>
+
+<option value="C">C</option>
+
+<option value="D">D</option>
+
+</select>
+
+
+<button
+    class="btn"
+    id="saveBtn"
+    onclick="saveQuestion()">
+
+ADD QUESTION
+
+</button>
+
+
+<button
+    class="btn cancel-btn"
+    id="cancelBtn"
+    onclick="cancelEdit()"
+    style="display:none;">
+
+CANCEL
+
+</button>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- EXISTING QUESTIONS -->
+<!-- ================================================= -->
+
+<div class="questions-box">
+
+<h3>
+📚 Existing Coding Questions
+</h3>
+
+<div id="questionsList">
+
+Loading questions...
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// LOGIN CHECK
+// =====================================================
+
+if (
+    localStorage.getItem("rgukt_admin") !== "true"
+) {
+
+    window.location.href =
+        "admin_login.html";
+}
+
+
+// =====================================================
+// TOKEN
+// =====================================================
+
+const adminToken =
+    localStorage.getItem(
+        "rgukt_admin_token"
+    );
+
+
+// =====================================================
+// MESSAGE
+// =====================================================
+
+function showMessage(text, type) {
+
+    const box =
+        document.getElementById("message");
+
+    box.innerText = text;
+
+    box.className =
+        "message " + type;
+
+    box.style.display =
+        "block";
+
+}
+
+
+// =====================================================
+// LOAD QUESTIONS
+// =====================================================
+
+async function loadQuestions() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/coding",
+                {
+                    headers: {
+                        "X-Admin-Token":
+                            adminToken
+                    }
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to load questions."
+            );
+        }
+
+        displayQuestions(
+            data.questions || []
+        );
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        document.getElementById(
+            "questionsList"
+        ).innerHTML =
+            `<div class="message error"
+                  style="display:block;">
+                ${escapeHTML(error.message)}
+            </div>`;
+    }
+}
+
+
+// =====================================================
+// DISPLAY QUESTIONS BY CATEGORY
+// =====================================================
+
+function displayQuestions(questions) {
+
+    const list =
+        document.getElementById(
+            "questionsList"
+        );
+
+    list.innerHTML = "";
+
+
+    const categories = [
+        "Python",
+        "C",
+        "C++",
+        "Java",
+        "SQL"
+    ];
+
+
+    categories.forEach(category => {
+
+        const categoryQuestions =
+            questions.filter(
+                q =>
+                    String(q.category)
+                    .trim()
+                    .toLowerCase()
+                    ===
+                    category.toLowerCase()
+            );
+
+
+        const section =
+            document.createElement("div");
+
+        section.className =
+            "category-section";
+
+
+        section.innerHTML = `
+            <h3 class="category-title">
+                ${category}
+                (${categoryQuestions.length} Questions)
+            </h3>
+        `;
+
+
+        if (categoryQuestions.length === 0) {
+
+            section.innerHTML += `
+                <p>
+                    No questions added yet.
+                </p>
+            `;
+
+        }
+        else {
+
+            categoryQuestions.forEach(q => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "question-card";
+
+
+                card.innerHTML = `
+
+                    <span class="category-badge">
+                        ${escapeHTML(q.category)}
+                    </span>
+
+                    <h4>
+                        ${escapeHTML(q.title)}
+                    </h4>
+
+                    <p>
+                        ${escapeHTML(q.description)}
+                    </p>
+
+                    <div class="option">
+                        <strong>A.</strong>
+                        ${escapeHTML(q.option_a || "")}
+                    </div>
+
+                    <div class="option">
+                        <strong>B.</strong>
+                        ${escapeHTML(q.option_b || "")}
+                    </div>
+
+                    <div class="option">
+                        <strong>C.</strong>
+                        ${escapeHTML(q.option_c || "")}
+                    </div>
+
+                    <div class="option">
+                        <strong>D.</strong>
+                        ${escapeHTML(q.option_d || "")}
+                    </div>
+
+                    <div class="answer">
+                        Correct Answer:
+                        ${escapeHTML(q.answer || "")}
+                    </div>
+
+                    <button
+                        class="btn edit-btn"
+                        onclick="editQuestion(${q.id})">
+
+                        EDIT
+
+                    </button>
+
+                    <button
+                        class="btn delete-btn"
+                        onclick="deleteQuestion(${q.id})">
+
+                        DELETE
+
+                    </button>
+                `;
+
+
+                section.appendChild(card);
+
+            });
+        }
+
+
+        list.appendChild(section);
+
+    });
+
+}
+
+
+// =====================================================
+// SAVE QUESTION
+// =====================================================
+
+async function saveQuestion() {
+
+    const id =
+        document.getElementById(
+            "questionId"
+        ).value;
+
+    const title =
+        document.getElementById(
+            "title"
+        ).value.trim();
+
+    const category =
+        document.getElementById(
+            "category"
+        ).value;
+
+    const description =
+        document.getElementById(
+            "description"
+        ).value.trim();
+
+    const difficulty =
+        document.getElementById(
+            "difficulty"
+        ).value;
+
+    const optionA =
+        document.getElementById(
+            "optionA"
+        ).value.trim();
+
+    const optionB =
+        document.getElementById(
+            "optionB"
+        ).value.trim();
+
+    const optionC =
+        document.getElementById(
+            "optionC"
+        ).value.trim();
+
+    const optionD =
+        document.getElementById(
+            "optionD"
+        ).value.trim();
+
+    const answer =
+        document.getElementById(
+            "answer"
+        ).value;
+
+
+    if (
+        !title ||
+        !description ||
+        !optionA ||
+        !optionB ||
+        !optionC ||
+        !optionD ||
+        !answer
+    ) {
+
+        showMessage(
+            "Please fill all fields.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const payload = {
+
+        title:
+            title,
+
+        category:
+            category,
+
+        description:
+            description,
+
+        difficulty:
+            difficulty,
+
+        option_a:
+            optionA,
+
+        option_b:
+            optionB,
+
+        option_c:
+            optionC,
+
+        option_d:
+            optionD,
+
+        answer:
+            answer
+    };
+
+
+    try {
+
+        let url =
+            "/api/admin/coding";
+
+        let method =
+            "POST";
+
+
+        if (id) {
+
+            url =
+                "/api/admin/coding/" +
+                id;
+
+            method =
+                "PUT";
+        }
+
+
+        const response =
+            await fetch(
+                url,
+                {
+                    method:
+                        method,
+
+                    headers: {
+                        "Content-Type":
+                            "application/json",
+
+                        "X-Admin-Token":
+                            adminToken
+                    },
+
+                    body:
+                        JSON.stringify(
+                            payload
+                        )
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to save question."
+            );
+        }
+
+
+        if (id) {
+
+            showMessage(
+                "✅ Question updated successfully in "
+                + category + "!",
+                "success"
+            );
+
+        }
+        else {
+
+            showMessage(
+                "✅ Question added successfully to "
+                + category + "!",
+                "success"
+            );
+        }
+
+
+        clearForm();
+
+        await loadQuestions();
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "❌ " + error.message,
+            "error"
+        );
+    }
+}
+
+
+// =====================================================
+// EDIT QUESTION
+// =====================================================
+
+async function editQuestion(id) {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/coding",
+                {
+                    headers: {
+                        "X-Admin-Token":
+                            adminToken
+                    }
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        const question =
+            data.questions.find(
+                q =>
+                    Number(q.id)
+                    === Number(id)
+            );
+
+
+        if (!question) {
+
+            showMessage(
+                "Question not found.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        document.getElementById(
+            "questionId"
+        ).value =
+            question.id;
+
+
+        document.getElementById(
+            "category"
+        ).value =
+            question.category;
+
+
+        document.getElementById(
+            "title"
+        ).value =
+            question.title;
+
+
+        document.getElementById(
+            "description"
+        ).value =
+            question.description;
+
+
+        document.getElementById(
+            "difficulty"
+        ).value =
+            question.difficulty || "Easy";
+
+
+        document.getElementById(
+            "optionA"
+        ).value =
+            question.option_a || "";
+
+
+        document.getElementById(
+            "optionB"
+        ).value =
+            question.option_b || "";
+
+
+        document.getElementById(
+            "optionC"
+        ).value =
+            question.option_c || "";
+
+
+        document.getElementById(
+            "optionD"
+        ).value =
+            question.option_d || "";
+
+
+        document.getElementById(
+            "answer"
+        ).value =
+            question.answer || "";
+
+
+        document.getElementById(
+            "formTitle"
+        ).innerText =
+            "✏️ Edit Coding Question";
+
+
+        document.getElementById(
+            "saveBtn"
+        ).innerText =
+            "UPDATE QUESTION";
+
+
+        document.getElementById(
+            "cancelBtn"
+        ).style.display =
+            "inline-block";
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+    catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+// =====================================================
+// DELETE QUESTION
+// =====================================================
+
+async function deleteQuestion(id) {
+
+    if (
+        !confirm(
+            "Are you sure you want to delete this question?"
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/coding/" +
+                id,
+                {
+                    method:
+                        "DELETE",
+
+                    headers: {
+                        "X-Admin-Token":
+                            adminToken
+                    }
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to delete question."
+            );
+        }
+
+
+        showMessage(
+            "✅ Question deleted successfully.",
+            "success"
+        );
+
+
+        await loadQuestions();
+
+    }
+    catch (error) {
+
+        showMessage(
+            "❌ " + error.message,
+            "error"
+        );
+    }
+}
+
+
+// =====================================================
+// CLEAR FORM
+// =====================================================
+
+function clearForm() {
+
+    document.getElementById(
+        "questionId"
+    ).value = "";
+
+    document.getElementById(
+        "title"
+    ).value = "";
+
+    document.getElementById(
+        "description"
+    ).value = "";
+
+    document.getElementById(
+        "optionA"
+    ).value = "";
+
+    document.getElementById(
+        "optionB"
+    ).value = "";
+
+    document.getElementById(
+        "optionC"
+    ).value = "";
+
+    document.getElementById(
+        "optionD"
+    ).value = "";
+
+    document.getElementById(
+        "answer"
+    ).value = "";
+
+    document.getElementById(
+        "category"
+    ).value = "Python";
+
+    document.getElementById(
+        "difficulty"
+    ).value = "Easy";
+
+    document.getElementById(
+        "formTitle"
+    ).innerText =
+        "➕ Add New Coding Question";
+
+    document.getElementById(
+        "saveBtn"
+    ).innerText =
+        "ADD QUESTION";
+
+    document.getElementById(
+        "cancelBtn"
+    ).style.display =
+        "none";
+}
+
+
+// =====================================================
+// CANCEL
+// =====================================================
+
+function cancelEdit() {
+
+    clearForm();
+
+}
+
+
+// =====================================================
+// BACK
+// =====================================================
+
+function goBack() {
+
+    window.location.href =
+        "admin_panel.html";
+}
+
+
+// =====================================================
+// ESCAPE HTML
+// =====================================================
+
+function escapeHTML(value) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value == null
+            ? ""
+            : value;
+
+    return div.innerHTML;
+}
+
+
+// =====================================================
+// START
+// =====================================================
+
+loadQuestions();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2885 @@
+/* =========================================================
+   RGUKT PLACEMENT PREPARATION PORTAL
+   COMPLETE COMMON STYLE.CSS
+   ========================================================= */
+
+/* =========================================================
+   1. GOOGLE FONTS
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(59, 130, 246, 0.90),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(168, 85, 247, 0.85),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 80% 55%,
+            rgba(236, 72, 153, 0.65),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(6, 182, 212, 0.65),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #172554 0%,
+            #312e81 30%,
+            #581c87 55%,
+            #831843 78%,
+            #164e63 100%
+        );
+
+    background-attachment: fixed;
+    background-size: 150% 150%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   3. COMMON HEADINGS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+.brand-main,
+.nav-links {
+    font-family: "Poppins", sans-serif;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+}
+
+h2 {
+    color: #fef3c7;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+}
+
+h3 {
+    color: #bfdbfe;
+    font-size: 24px;
+}
+
+h4 {
+    color: #c4b5fd;
+}
+
+p {
+    color: #dbeafe;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   4. TOP COLOR BAR
+   ========================================================= */
+
+.top-space {
+    height: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #7c3aed,
+            #ec4899,
+            #06b6d4
+        );
+}
+
+
+/* =========================================================
+   5. NAVIGATION
+   ========================================================= */
+
+.nav,
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 10px 5.5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(7, 21, 47, 0.90) !important;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(147, 197, 253, 0.20);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   6. BRAND
+   ========================================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-mark {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 2px solid #e5e9fa;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 4px 12px rgba(36, 59, 184, 0.25);
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-main {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.brand-sub {
+    margin-top: 4px;
+    color: #bfdbfe;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.25px;
+}
+
+
+/* =========================================================
+   7. NAV LINKS
+   ========================================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-links a,
+.nav-link {
+    position: relative;
+
+    padding: 10px 12px;
+
+    border-radius: 8px;
+
+    color: #e0e7ff !important;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.25px;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-link:hover {
+    color: #67e8f9 !important;
+
+    background:
+        rgba(59, 130, 246, 0.15);
+
+    transform: translateY(-1px);
+}
+
+
+/* ACTIVE LINK */
+
+.nav-links a.active {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 5px 15px rgba(48, 63, 185, 0.35);
+}
+
+.nav-links a.active:hover {
+    color: #ffffff !important;
+}
+
+
+/* LOGIN */
+
+.nav-links .login {
+    margin-left: 5px;
+
+    color: #93c5fd !important;
+
+    border: 1px solid rgba(147, 197, 253, 0.35);
+
+    background:
+        rgba(255, 255, 255, 0.06);
+}
+
+.nav-links .login:hover {
+    color: #ffffff !important;
+
+    background:
+        #2563eb;
+
+    border-color:
+        #2563eb;
+}
+
+
+/* REGISTER */
+
+.nav-links .register {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 5px 18px rgba(55, 59, 183, 0.30);
+}
+
+.nav-links .register:hover {
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(55, 59, 183, 0.40);
+}
+
+
+/* =========================================================
+   8. MOBILE MENU
+   ========================================================= */
+
+.menu {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: #67e8f9;
+
+    font-size: 29px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   9. ALL MAIN SECTIONS
+   ========================================================= */
+
+main,
+section,
+.page-section,
+.content-section,
+.categories-section,
+.questions-section {
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   10. HERO
+   ========================================================= */
+
+.hero,
+.page-hero,
+.about-hero,
+.resources-hero,
+.companies-hero,
+.preparation-hero,
+.aptitude-hero {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30, 64, 175, 0.95),
+            rgba(67, 56, 202, 0.94),
+            rgba(109, 40, 217, 0.92)
+        ) !important;
+
+    color: #ffffff;
+}
+
+.hero {
+    min-height: 650px;
+
+    padding:
+        75px 7% 80px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.05fr 0.95fr;
+
+    align-items: center;
+
+    gap: 50px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* HERO DECORATION */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    border-radius: 50%;
+
+    right: -190px;
+    top: -180px;
+
+    background:
+        rgba(168, 85, 247, 0.25);
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+
+    left: -110px;
+    bottom: -120px;
+
+    background:
+        rgba(6, 182, 212, 0.18);
+}
+
+
+/* =========================================================
+   11. HERO LEFT
+   ========================================================= */
+
+.hero-left {
+    position: relative;
+    z-index: 2;
+
+    max-width: 700px;
+}
+
+.tag,
+.hero-tag {
+    display: inline-flex;
+
+    padding: 9px 16px;
+
+    margin-bottom: 20px;
+
+    border-radius: 30px;
+
+    color: #fde68a !important;
+
+    background:
+        rgba(147, 197, 253, 0.15) !important;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.30);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+}
+
+.hero h1 {
+    color: #ffffff !important;
+
+    font-size:
+        clamp(42px, 5vw, 66px);
+
+    font-weight: 800;
+
+    line-height: 1.07;
+
+    letter-spacing: -1.8px;
+
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.25);
+}
+
+.hero h1 span {
+    display: inline-block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #67e8f9,
+            #c4b5fd,
+            #f0abfc
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero h2 {
+    color: #fef3c7 !important;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+    margin-bottom: 17px;
+}
+
+.hero p {
+    max-width: 610px;
+
+    color: #e0f2fe !important;
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   12. HERO BUTTONS
+   ========================================================= */
+
+.hero-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 47px;
+
+    padding: 0 22px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.3px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.primary {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        ) !important;
+
+    box-shadow:
+        0 9px 22px rgba(48, 62, 187, 0.35);
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 13px 28px rgba(48, 62, 187, 0.45);
+}
+
+.secondary {
+    color: #ffffff !important;
+
+    background:
+        rgba(255, 255, 255, 0.10) !important;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.35);
+}
+
+.secondary:hover {
+    color: #ffffff !important;
+
+    background:
+        rgba(59, 130, 246, 0.30) !important;
+
+    border-color:
+        #60a5fa;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   13. HERO IMAGE
+   ========================================================= */
+
+.hero-right {
+    min-height: 480px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.photo-card {
+    width: min(100%, 500px);
+
+    position: relative;
+
+    z-index: 3;
+
+    padding: 11px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.30);
+
+    transform: rotate(1.5deg);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.photo-card:hover {
+    transform:
+        rotate(0deg)
+        translateY(-6px);
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.40);
+}
+
+.photo-card img {
+    display: block;
+
+    width: 100%;
+    height: 390px;
+
+    object-fit: cover;
+
+    border-radius: 21px;
+}
+
+.photo-label {
+    position: absolute;
+
+    left: 28px;
+    bottom: 28px;
+
+    padding: 11px 17px;
+
+    border-radius: 9px;
+
+    background:
+        rgba(19, 31, 80, 0.92);
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   14. INTRO
+   ========================================================= */
+
+.intro {
+    max-width: 1280px;
+
+    margin: 0 auto;
+
+    padding: 85px 6%;
+
+    text-align: center;
+}
+
+.intro-heading {
+    max-width: 800px;
+
+    margin: 0 auto 45px;
+}
+
+.mini-tag {
+    color: #fde68a !important;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+
+    margin-bottom: 10px;
+}
+
+.intro-heading h1,
+.intro-heading h2 {
+    color: #ffffff !important;
+}
+
+.intro-heading p {
+    color: #dbeafe !important;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   15. PREPARATION CARDS
+   ========================================================= */
+
+.prep-cards,
+.preparation-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+    text-align: left;
+}
+
+.prep-card,
+.preparation-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 64, 175, 0.85),
+            rgba(49, 46, 129, 0.85)
+        ) !important;
+
+    color: #ffffff;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.25) !important;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.28);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.prep-card:hover,
+.preparation-card:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(103, 232, 249, 0.55) !important;
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.38);
+}
+
+.prep-card__img {
+    height: 185px;
+
+    overflow: hidden;
+
+    background:
+        rgba(255, 255, 255, 0.10);
+}
+
+.prep-card__img img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.4s ease;
+}
+
+.prep-card:hover
+.prep-card__img img {
+    transform: scale(1.06);
+}
+
+.prep-card__body {
+    padding: 23px;
+}
+
+.prep-card__number {
+    display: block;
+
+    color: #fde68a;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
+
+    margin-bottom: 7px;
+}
+
+.prep-card h3,
+.preparation-card h3 {
+    color: #ffffff !important;
+
+    font-size: 19px;
+
+    margin-bottom: 10px;
+}
+
+.prep-card p,
+.preparation-card p {
+    color: #dbeafe !important;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+.prep-card__tags {
+    display: flex;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 18px;
+}
+
+.prep-card__tags span {
+    padding: 6px 9px;
+
+    border-radius: 6px;
+
+    background:
+        rgba(103, 232, 249, 0.10);
+
+    color: #67e8f9 !important;
+
+    border:
+        1px solid rgba(103, 232, 249, 0.20);
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+.prep-card__cta {
+    color: #67e8f9 !important;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   16. PREPARATION PAGE BUTTONS
+   ========================================================= */
+
+.preparation-card button,
+.preparation-card a,
+.preparation-grid button,
+.preparation-grid a {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        ) !important;
+
+    color: #ffffff !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 13px !important;
+
+    font-weight: 700 !important;
+
+    border: none !important;
+
+    text-decoration: none !important;
+
+    padding: 12px 20px !important;
+
+    border-radius: 7px !important;
+
+    display: inline-block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    text-shadow: none !important;
+
+    cursor: pointer;
+}
+
+.preparation-card button:hover,
+.preparation-card a:hover,
+.preparation-grid button:hover,
+.preparation-grid a:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #9333ea
+        ) !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.40);
+}
+
+
+/* =========================================================
+   17. GENERIC CARDS
+   ========================================================= */
+
+.card,
+.category-card,
+.question-card,
+.resource-card,
+.company-card,
+.info-card,
+.feature-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 64, 175, 0.85),
+            rgba(49, 46, 129, 0.85)
+        ) !important;
+
+    color: #ffffff;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.25) !important;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.28);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        all 0.3s ease;
+}
+
+.card:hover,
+.category-card:hover,
+.question-card:hover,
+.resource-card:hover,
+.company-card:hover,
+.info-card:hover,
+.feature-card:hover {
+    transform: translateY(-7px);
+
+    border-color:
+        rgba(147, 197, 253, 0.50) !important;
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.38);
+}
+
+.card h3,
+.card h4,
+.category-card h3,
+.question-card h3,
+.resource-card h3,
+.company-card h3,
+.feature-card h3 {
+    color: #ffffff !important;
+}
+
+.card p,
+.category-card p,
+.question-card p,
+.resource-card p,
+.company-card p,
+.feature-card p {
+    color: #dbeafe !important;
+}
+
+
+/* =========================================================
+   18. COMPANY SECTION
+   ========================================================= */
+
+.companies {
+    padding: 90px 7%;
+
+    text-align: center;
+
+    background:
+        rgba(15, 23, 42, 0.20) !important;
+
+    border-top:
+        1px solid rgba(147, 197, 253, 0.15);
+
+    border-bottom:
+        1px solid rgba(147, 197, 253, 0.15);
+}
+
+.companies h2 {
+    color: #fef3c7 !important;
+
+    font-size:
+        clamp(30px, 4vw, 40px);
+
+    margin-bottom: 12px;
+}
+
+.companies > p {
+    color: #dbeafe !important;
+
+    font-size: 14px;
+
+    margin-bottom: 35px;
+}
+
+.company-list,
+.companies-grid {
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    background: transparent !important;
+}
+
+.company-list div,
+.company-card {
+    min-height: 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 64, 175, 0.80),
+            rgba(109, 40, 217, 0.80)
+        ) !important;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.25);
+
+    border-radius: 13px;
+
+    color: #fef3c7;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.company-list div:hover,
+.company-card:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(103, 232, 249, 0.60);
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.35);
+}
+
+.company-card {
+    min-height: 180px;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* =========================================================
+   19. CTA
+   ========================================================= */
+
+.cta {
+    max-width: 1200px;
+
+    margin: 80px auto;
+
+    padding: 55px 60px;
+
+    border-radius: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #172554,
+            #3730a3,
+            #7e22ce,
+            #9d174d
+        );
+
+    color: #ffffff;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.30);
+}
+
+.cta h2 {
+    color: #ffffff !important;
+
+    font-size:
+        clamp(26px, 4vw, 36px);
+
+    margin-bottom: 9px;
+}
+
+.cta p {
+    color: #cbd5e1 !important;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.mini-tag.light {
+    color: #fde68a !important;
+}
+
+.light-btn {
+    position: relative;
+
+    z-index: 2;
+
+    white-space: nowrap;
+
+    background: #ffffff !important;
+
+    color: #283baa !important;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.20);
+}
+
+.light-btn:hover {
+    background: #f3f5ff !important;
+
+    color: #23349d !important;
+}
+
+
+/* =========================================================
+   20. INPUTS
+   ========================================================= */
+
+input,
+select,
+textarea {
+    background:
+        rgba(255, 255, 255, 0.08) !important;
+
+    color: #ffffff !important;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.30) !important;
+
+    border-radius: 10px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #cbd5e1 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color:
+        #60a5fa !important;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.20);
+}
+
+
+/* =========================================================
+   21. BUTTONS
+   ========================================================= */
+
+button,
+.btn,
+.start-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        ) !important;
+
+    color: #ffffff !important;
+
+    border: none;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.25);
+
+    transition:
+        0.3s ease;
+
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover,
+.start-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 30px rgba(37, 99, 235, 0.35);
+}
+
+
+/* =========================================================
+   22. ANSWER OPTIONS
+   ========================================================= */
+
+.option {
+    background:
+        rgba(255, 255, 255, 0.07) !important;
+
+    color: #ffffff;
+
+    border:
+        2px solid rgba(147, 197, 253, 0.25) !important;
+
+    border-radius: 8px;
+
+    transition: 0.2s ease;
+}
+
+.option:hover {
+    background:
+        rgba(59, 130, 246, 0.20) !important;
+
+    border-color:
+        #60a5fa !important;
+}
+
+.option label {
+    color: #f1f5f9 !important;
+
+    font-size: 17px;
+
+    font-weight: 500;
+}
+
+.option:hover label {
+    color: #67e8f9 !important;
+}
+
+
+/* =========================================================
+   23. CORRECT / WRONG
+   ========================================================= */
+
+.correct,
+.correct label {
+    color: #86efac !important;
+}
+
+.correct-answer,
+.correct-message {
+    color: #15803d !important;
+
+    background:
+        #dcfce7 !important;
+
+    padding: 12px !important;
+
+    border-radius: 7px;
+}
+
+.wrong,
+.wrong label {
+    color: #fca5a5 !important;
+}
+
+.wrong-message {
+    color: #b91c1c !important;
+
+    background:
+        #fee2e2 !important;
+
+    padding: 12px !important;
+
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   24. QUESTION TEXT
+   ========================================================= */
+
+.question-text {
+    color: #ffffff !important;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.20);
+}
+
+.question-number {
+    color: #fde68a !important;
+
+    background:
+        rgba(250, 204, 21, 0.12) !important;
+
+    border:
+        1px solid rgba(250, 204, 21, 0.25);
+
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   25. APTITUDE PAGE
+   ========================================================= */
+
+/* Category cards on aptitude homepage */
+
+.intro .cards article {
+    background: #ffffff !important;
+
+    color: #1e293b !important;
+
+    border:
+        1px solid #dbeafe !important;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.18) !important;
+}
+
+.intro .cards article:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.25) !important;
+}
+
+.intro .cards article .card-icon {
+    color: #dc2626 !important;
+
+    font-weight: 800 !important;
+}
+
+.intro .cards article h3 {
+    color: #172554 !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 17px !important;
+
+    font-weight: 800 !important;
+
+    line-height: 1.4 !important;
+
+    text-shadow: none !important;
+}
+
+.intro .cards article p {
+    color: #475569 !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 14px !important;
+
+    font-weight: 500 !important;
+
+    line-height: 1.6 !important;
+
+    text-shadow: none !important;
+}
+
+.intro .cards article button {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        ) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 13px !important;
+
+    font-weight: 700 !important;
+
+    padding: 10px 16px !important;
+
+    border-radius: 6px !important;
+
+    cursor: pointer !important;
+}
+
+.intro .cards article button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #6d28d9
+        ) !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   26. APTITUDE QUESTION BOX
+   ========================================================= */
+
+#topicTitle {
+    color: #ffffff !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-weight: 800 !important;
+}
+
+#questionBox .practice-card {
+    background: #ffffff !important;
+
+    color: #172554 !important;
+
+    border: none !important;
+
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.22) !important;
+}
+
+#questionBox .practice-card h3 {
+    color: #dc2626 !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-weight: 800 !important;
+}
+
+#questionBox .question-text {
+    color: #172554 !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 19px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.6 !important;
+
+    text-shadow: none !important;
+}
+
+
+/* =========================================================
+   27. APTITUDE OPTIONS
+   ========================================================= */
+
+#questionBox .option-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        ) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    font-family: "Inter", sans-serif !important;
+
+    font-size: 16px !important;
+
+    font-weight: 600 !important;
+
+    border-radius: 7px !important;
+
+    padding: 14px 18px !important;
+
+    transition:
+        0.2s ease !important;
+}
+
+#questionBox .option-btn strong {
+    color: #ffffff !important;
+}
+
+#questionBox .option-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #7c3aed
+        ) !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px) !important;
+}
+
+
+/* =========================================================
+   28. APTITUDE RESULT
+   ========================================================= */
+
+#questionBox .result-card {
+    background: #ffffff !important;
+
+    color: #172554 !important;
+
+    border-radius: 12px !important;
+
+    padding: 35px !important;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.22) !important;
+}
+
+#questionBox .result-card h2 {
+    color: #2563eb !important;
+}
+
+#questionBox .result-card h3 {
+    color: #172554 !important;
+}
+
+#questionBox .result-card p {
+    color: #475569 !important;
+}
+
+#questionBox .result-card strong {
+    color: #7c3aed !important;
+}
+
+#questionBox .result-card button {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        ) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    padding: 12px 25px !important;
+
+    border-radius: 7px !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* =========================================================
+   29. RESOURCES PAGE
+   ========================================================= */
+
+body.resources-page {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(37, 99, 235, 0.90),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 12%,
+            rgba(124, 58, 237, 0.85),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 65%,
+            rgba(219, 39, 119, 0.60),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(6, 182, 212, 0.60),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #123a91 0%,
+            #1e40af 25%,
+            #312e81 50%,
+            #581c87 75%,
+            #831843 100%
+        );
+
+    background-attachment: fixed;
+
+    background-size: 160% 160%;
+}
+
+body.resources-page section {
+    background: transparent !important;
+}
+
+body.resources-page h1,
+body.resources-page h2 {
+    color: #ffffff !important;
+}
+
+body.resources-page p {
+    color: #dbeafe !important;
+}
+
+body.resources-page .resource-card {
+    background:
+        rgba(255, 255, 255, 0.96) !important;
+
+    color: #172554 !important;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.18);
+
+    transition: 0.3s ease;
+}
+
+body.resources-page .resource-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.25);
+}
+
+body.resources-page .resource-card h3 {
+    color: #172554 !important;
+}
+
+body.resources-page .resource-card p {
+    color: #64748b !important;
+}
+
+body.resources-page .resource-card a {
+    color: #4f46e5 !important;
+}
+
+
+/* =========================================================
+   30. LOGIN / REGISTER
+   ========================================================= */
+
+.login-container,
+.register-container {
+    color: #ffffff;
+}
+
+.login-container h1,
+.register-container h1 {
+    color: #ffffff !important;
+}
+
+.login-container label,
+.register-container label {
+    color: #bfdbfe !important;
+}
+
+.login-container .subtitle,
+.register-container .subtitle {
+    color: #cbd5e1 !important;
+}
+
+
+/* =========================================================
+   31. TABLE
+   ========================================================= */
+
+table {
+    width: 100%;
+
+    background:
+        rgba(30, 64, 175, 0.65) !important;
+
+    color: #ffffff;
+
+    border-color:
+        rgba(147, 197, 253, 0.25);
+}
+
+th {
+    background:
+        rgba(37, 99, 235, 0.70) !important;
+
+    color: #ffffff;
+}
+
+td {
+    color: #e0f2fe;
+
+    border-color:
+        rgba(147, 197, 253, 0.20);
+}
+
+
+/* =========================================================
+   32. FOOTER
+   ========================================================= */
+
+footer {
+    padding: 45px 7% 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #0f172a,
+            #1e1b4b
+        ) !important;
+
+    color: #ffffff;
+}
+
+.footer-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.footer-brand strong {
+    font-family: "Poppins", sans-serif;
+
+    font-size: 25px;
+
+    color: #ffffff;
+}
+
+.footer-brand span {
+    color: #9da8c9;
+
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    padding-bottom: 25px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.10);
+}
+
+.footer-links a {
+    color: #bfdbfe !important;
+
+    font-size: 12px;
+
+    transition:
+        color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #67e8f9 !important;
+}
+
+footer > p {
+    padding-top: 22px;
+
+    color: #cbd5e1 !important;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+footer h3,
+footer h4 {
+    color: #fef3c7 !important;
+}
+
+
+/* =========================================================
+   33. AI CHATBOT BUTTON
+   ========================================================= */
+
+.chatbot-fab {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 2000;
+
+    min-height: 55px;
+
+    padding: 0 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        ) !important;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(41, 56, 170, 0.40);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.chatbot-fab:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(41, 56, 170, 0.50);
+}
+
+.chatbot-fab-icon {
+    font-size: 21px;
+}
+
+.chatbot-fab-label {
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   34. CHATBOT PANEL
+   ========================================================= */
+
+.chatbot-panel {
+    position: fixed;
+
+    right: 25px;
+    bottom: 92px;
+
+    z-index: 1999;
+
+    width:
+        min(390px, calc(100vw - 30px));
+
+    height: 580px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e1e5f2;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 70px rgba(19, 28, 69, 0.40);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        translateY(15px)
+        scale(0.97);
+
+    transform-origin:
+        bottom right;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+}
+
+.chatbot-panel.open {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================================================
+   35. CHATBOT HEADER
+   ========================================================= */
+
+.chatbot-header {
+    min-height: 70px;
+
+    padding: 12px 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1e338e,
+            #7c3aed
+        );
+
+    color: #ffffff;
+}
+
+.chatbot-title-wrap {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.chatbot-avatar {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+    font-size: 20px;
+}
+
+.chatbot-title-wrap strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    margin-bottom: 3px;
+}
+
+.chatbot-title-wrap span {
+    display: block;
+
+    color: #d6ddff;
+
+    font-size: 10px;
+}
+
+.chatbot-close {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    cursor: pointer;
+}
+
+.chatbot-close:hover {
+    background:
+        rgba(255, 255, 255, 0.22);
+}
+
+
+/* =========================================================
+   36. CHAT MESSAGES
+   ========================================================= */
+
+.chatbot-messages {
+    flex: 1;
+
+    padding: 18px;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f8f9ff,
+            #f3f5fc
+        );
+}
+
+.chat-message {
+    display: flex;
+
+    margin-bottom: 12px;
+}
+
+.chat-message.bot {
+    justify-content: flex-start;
+}
+
+.chat-message.user {
+    justify-content: flex-end;
+}
+
+.chat-bubble {
+    max-width: 82%;
+
+    padding: 11px 13px;
+
+    border-radius: 13px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.chat-message.bot .chat-bubble {
+    color: #424b66;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e4e7f1;
+
+    border-top-left-radius: 4px;
+}
+
+.chat-message.user .chat-bubble {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3045b8,
+            #663ec3
+        );
+
+    border-top-right-radius: 4px;
+}
+
+.chat-bubble strong {
+    font-weight: 800;
+}
+
+.chat-bubble code {
+    padding: 2px 5px;
+
+    border-radius: 4px;
+
+    background: #eef1fb;
+
+    color: #3344a1;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   37. CHAT CHIPS
+   ========================================================= */
+
+.chatbot-chips {
+    padding: 10px 12px;
+
+    display: flex;
+
+    gap: 7px;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border-top:
+        1px solid #e8eaf2;
+}
+
+.chatbot-chip {
+    flex-shrink: 0;
+
+    padding: 7px 10px;
+
+    border:
+        1px solid #dfe3f0;
+
+    border-radius: 20px;
+
+    background: #f7f8fc;
+
+    color: #4a5580;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.chatbot-chip:hover {
+    color: #ffffff;
+
+    background: #3045b8;
+
+    border-color: #3045b8;
+}
+
+
+/* =========================================================
+   38. CHAT INPUT
+   ========================================================= */
+
+.chatbot-form {
+    min-height: 62px;
+
+    padding: 10px;
+
+    display: flex;
+
+    gap: 8px;
+
+    background: #ffffff;
+
+    border-top:
+        1px solid #e8eaf2;
+}
+
+.chatbot-form input {
+    flex: 1;
+
+    min-width: 0;
+
+    border:
+        1px solid #dfe3ef !important;
+
+    border-radius: 10px;
+
+    padding: 0 13px;
+
+    outline: none;
+
+    color: #29324e !important;
+
+    font-size: 12px;
+
+    background: #f8f9fc !important;
+}
+
+.chatbot-form input:focus {
+    border-color:
+        #6070c8 !important;
+
+    background: #ffffff !important;
+
+    box-shadow:
+        0 0 0 3px rgba(74, 88, 193, 0.08);
+}
+
+.chatbot-form button {
+    width: 43px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2d43b8,
+            #673dc5
+        ) !important;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition: 0.2s;
+}
+
+.chatbot-form button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 15px rgba(44, 63, 180, 0.30);
+}
+
+
+/* =========================================================
+   39. SPECIAL TEXT COLORS
+   ========================================================= */
+
+.text-blue {
+    color: #60a5fa !important;
+}
+
+.text-cyan {
+    color: #67e8f9 !important;
+}
+
+.text-purple {
+    color: #c4b5fd !important;
+}
+
+.text-yellow {
+    color: #facc15 !important;
+}
+
+.text-green {
+    color: #86efac !important;
+}
+
+.text-red {
+    color: #fca5a5 !important;
+}
+
+.highlight,
+.highlight-text {
+    color: #facc15 !important;
+}
+
+
+/* =========================================================
+   40. TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .nav {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .nav-links {
+        gap: 1px;
+    }
+
+    .nav-links a {
+        padding: 9px 7px;
+
+        font-size: 9px;
+    }
+
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .prep-cards,
+    .preparation-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .company-list,
+    .companies-grid {
+        grid-template-columns:
+            repeat(4, 1fr);
+    }
+
+    .cta {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+
+/* =========================================================
+   41. MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .nav {
+        min-height: 72px;
+
+        position: relative;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        left: 4%;
+        right: 4%;
+
+        top: 76px;
+
+        padding: 12px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 4px;
+
+        background:
+            rgba(7, 21, 47, 0.98);
+
+        border:
+            1px solid rgba(147, 197, 253, 0.25);
+
+        border-radius: 14px;
+
+        box-shadow:
+            0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+
+        padding: 12px;
+
+        text-align: center;
+
+        font-size: 11px;
+    }
+
+    .nav-links .login {
+        margin-left: 0;
+
+        margin-top: 5px;
+    }
+
+    .hero {
+        min-height: auto;
+
+        padding-top: 65px;
+
+        grid-template-columns:
+            1fr;
+
+        text-align: center;
+    }
+
+    .hero-left {
+        max-width: 800px;
+
+        margin: auto;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-right {
+        min-height: auto;
+
+        padding:
+            20px 0 30px;
+    }
+
+    .photo-card {
+        max-width: 550px;
+    }
+
+    .photo-card img {
+        height: 340px;
+    }
+
+    .cta {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding:
+            45px 30px;
+    }
+}
+
+
+/* =========================================================
+   42. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .brand-sub {
+        display: none;
+    }
+
+    .brand-main {
+        font-size: 19px;
+    }
+
+    .brand-mark {
+        width: 45px;
+        height: 45px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    h3 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding:
+            55px 5% 55px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+
+        letter-spacing: -1px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .hero-actions a {
+        width: 100%;
+    }
+
+    .photo-card img {
+        height: 280px;
+    }
+
+    .intro {
+        padding:
+            65px 5%;
+    }
+
+    .intro-heading h2 {
+        font-size: 29px;
+    }
+
+    .prep-cards,
+    .preparation-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+    .prep-card__img {
+        height: 200px;
+    }
+
+    .company-list,
+    .companies-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 10px;
+    }
+
+    .company-list div,
+    .company-card {
+        min-height: 70px;
+
+        font-size: 11px;
+    }
+
+    .cta {
+        margin-top: 50px;
+
+        margin-left: 5%;
+        margin-right: 5%;
+
+        padding:
+            40px 22px;
+    }
+
+    .cta h2 {
+        font-size: 27px;
+    }
+
+    .cta .light-btn {
+        width: 100%;
+    }
+
+    .chatbot-fab {
+        right: 15px;
+
+        bottom: 15px;
+
+        min-height: 50px;
+
+        padding:
+            0 15px;
+    }
+
+    .chatbot-panel {
+        right: 15px;
+
+        bottom: 78px;
+
+        width:
+            calc(100vw - 30px);
+
+        height: 70vh;
+
+        max-height: 580px;
+    }
+
+    .chatbot-fab-label {
+        font-size: 10px;
+    }
+
+    footer {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .footer-brand {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        gap: 13px;
+    }
+}
+
+
+/* =========================================================
+   43. VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .tag,
+    .hero-tag {
+        font-size: 8px;
+
+        letter-spacing: 1px;
+    }
+
+    .company-list div,
+    .company-card {
+        font-size: 10px;
+    }
+
+    .chatbot-fab-label {
+        display: none;
+    }
+
+    .chatbot-fab {
+        width: 52px;
+
+        padding: 0;
+
+        justify-content: center;
+    }
+}
+/* =========================================
+   LOGIN PAGE - TEXT VISIBILITY FIX
+   ========================================= */
+
+.login-page {
+    color: #1f2937;
+}
+
+/* Login card */
+.login-card {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+/* Small top label */
+.login-card .eyebrow,
+.login-card .tag,
+.login-card .login-tag {
+    color: #d4a017 !important;
+}
+
+/* Main heading */
+.login-card h1,
+.login-card h2 {
+    color: #991b1b !important;
+}
+
+/* Description text */
+.login-card p {
+    color: #4b5563 !important;
+}
+
+/* Form labels */
+.login-card label {
+    color: #374151 !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+/* Input boxes */
+.login-card input,
+.login-card input[type="text"],
+.login-card input[type="email"],
+.login-card input[type="tel"],
+.login-card input[type="number"],
+.login-card input[type="password"] {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #cbd5e1 !important;
+    opacity: 1 !important;
+}
+
+/* Placeholder text */
+.login-card input::placeholder {
+    color: #9ca3af !important;
+    opacity: 1 !important;
+}
+
+/* When user clicks inside input */
+.login-card input:focus {
+    color: #111827 !important;
+    background: #ffffff !important;
+    border-color: #2563eb !important;
+    outline: none !important;
+}
+
+/* Send OTP button */
+.login-card button,
+.login-card input[type="submit"] {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+/* Back to Home */
+.login-card a {
+    color: #b91c1c !important;
+    opacity: 1 !important;
+}
+
+.login-card a:hover {
+    color: #7f1d1d !important;
+}
+/* Notification Container */
+
+.notification-container {
+    position: relative;
+    display: inline-block;
+}
+
+.notification-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.notification-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: red;
+    color: white;
+    font-size: 10px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    width: 300px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.notification-dropdown h3 {
+    margin-bottom: 12px;
+    color: #1d4ed8;
+}
+
+.notification-item {
+    padding: 12px 5px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #333;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-container.show .notification-dropdown {
+    display: block;
+}

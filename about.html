@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | RGUKT Placement Preparation Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7ff;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 100%;
+            background: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            text-decoration: none;
+            color: #1d4ed8;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-family: "Poppins", sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-text span {
+            font-size: 10px;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+
+            font-family: "Poppins", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-links .active {
+            color: #2563eb;
+        }
+
+        .login-btn {
+            background: #2563eb;
+            color: white !important;
+
+            padding: 10px 18px;
+
+            border-radius: 8px;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            text-align: center;
+
+            padding: 80px 20px 70px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #f7f2ff
+                );
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            background: #dbeafe;
+            color: #1d4ed8;
+
+            padding: 8px 18px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+
+            color: #172554;
+
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 800px;
+
+            margin: auto;
+
+            color: #64748b;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-section {
+            padding: 70px 8%;
+        }
+
+        .about-container {
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+        .about-card {
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 35px rgba(15,23,42,0.07);
+
+            border: 1px solid #e2e8f0;
+
+            margin-bottom: 35px;
+        }
+
+        .about-card h2 {
+            color: #172554;
+
+            font-size: 28px;
+
+            margin-bottom: 18px;
+        }
+
+        .about-card h3 {
+            color: #1e3a8a;
+
+            font-size: 21px;
+
+            margin-top: 25px;
+
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            color: #475569;
+
+            line-height: 1.8;
+
+            font-size: 15px;
+
+            margin-bottom: 15px;
+        }
+
+        /* ================= PURPOSE CARDS ================= */
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #172554;
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+
+            font-size: 15px;
+        }
+
+        .purpose-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+
+            margin-bottom: 50px;
+        }
+
+        .purpose-card {
+            background: white;
+
+            padding: 30px 25px;
+
+            text-align: center;
+
+            border-radius: 16px;
+
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 8px 25px rgba(15,23,42,0.06);
+
+            transition: 0.3s;
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 15px 35px rgba(37,99,235,0.12);
+        }
+
+        .purpose-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 15px;
+
+            background: #eff6ff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+        }
+
+        .purpose-card h3 {
+            color: #1e3a8a;
+
+            font-size: 19px;
+
+            margin-bottom: 10px;
+        }
+
+        .purpose-card p {
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .how-section {
+            background: white;
+
+            padding: 70px 8%;
+        }
+
+        .steps {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .step {
+            text-align: center;
+
+            padding: 25px 15px;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+        .step h3 {
+            color: #172554;
+
+            font-size: 17px;
+
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features-section {
+            padding: 70px 8%;
+        }
+
+        .features-box {
+            max-width: 1050px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .feature {
+            background: white;
+
+            padding: 22px;
+
+            border-radius: 12px;
+
+            border: 1px solid #e2e8f0;
+
+            display: flex;
+
+            gap: 15px;
+
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            font-size: 25px;
+
+            min-width: 40px;
+        }
+
+        .feature h3 {
+            font-size: 17px;
+
+            color: #1e3a8a;
+
+            margin-bottom: 5px;
+        }
+
+        .feature p {
+            font-size: 13px;
+
+            color: #64748b;
+
+            line-height: 1.6;
+        }
+
+        /* ================= BENEFITS ================= */
+
+        .benefits {
+            background: #eff6ff;
+
+            padding: 60px 8%;
+
+            text-align: center;
+        }
+
+        .benefits h2 {
+            color: #172554;
+
+            font-size: 30px;
+
+            margin-bottom: 15px;
+        }
+
+        .benefits > p {
+            max-width: 750px;
+
+            margin: auto;
+
+            color: #64748b;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            padding: 70px 20px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #4338ca
+                );
+
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            max-width: 650px;
+
+            margin: 0 auto 25px;
+
+            color: #dbeafe;
+
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            display: inline-block;
+
+            background: white;
+
+            color: #1d4ed8;
+
+            text-decoration: none;
+
+            padding: 12px 24px;
+
+            border-radius: 8px;
+
+            font-weight: 700;
+
+            font-family: "Poppins", sans-serif;
+
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #0f172a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px 20px;
+        }
+
+        footer h3 {
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .purpose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .purpose-grid,
+            .features-box,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body class="about-page"></body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <a href="index.html" class="logo">
+
+        <img src="assets/rgukt-logo.png" alt="RGUKT Logo">
+
+        <div class="logo-text">
+
+            <strong>RGUKT</strong>
+
+            <span>
+                RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">HOME</a>
+
+        <a href="resources.html">RESOURCES</a>
+
+        <a href="about.html" class="active">ABOUT</a>
+
+        <a href="preparation.html">PREPARATION</a>
+
+        <a href="companies.html">COMPANIES</a>
+
+        <a href="contact.html">CONTACT</a>
+
+        <a href="login.html" class="login-btn">
+            STUDENT LOGIN
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+        🎓 ABOUT OUR PORTAL
+    </div>
+
+    <h1>
+        RGUKT Placement Preparation Portal
+    </h1>
+
+    <p>
+        A centralized platform designed to help students prepare
+        for campus placements by providing aptitude preparation,
+        coding practice, interview preparation, resume guidance,
+        company information and useful placement resources.
+    </p>
+
+</section>
+
+
+<!-- ================= ABOUT PORTAL ================= -->
+
+<section class="about-section">
+
+    <div class="about-container">
+
+        <div class="about-card">
+
+            <h2>
+                📘 About the Placement Preparation Portal
+            </h2>
+
+            <p>
+                The <strong>RGUKT Placement Preparation Portal</strong>
+                is a student-focused platform developed to support
+                students in their preparation for campus placements
+                and job opportunities.
+            </p>
+
+            <p>
+                The portal brings important placement preparation
+                resources together in one place so that students
+                do not have to depend on multiple platforms for
+                their preparation.
+            </p>
+
+            <p>
+                Students can use the portal to improve their
+                aptitude, programming, communication and interview
+                skills while also learning how to prepare an
+                effective professional resume.
+            </p>
+
+
+            <h3>
+                🎯 Our Objective
+            </h3>
+
+            <p>
+                The main objective of this portal is to provide
+                students with a structured and convenient
+                environment for placement preparation.
+                It helps students understand the different stages
+                of a placement process and prepare for each stage
+                systematically.
+            </p>
+
+
+            <h3>
+                💼 How the Portal Helps Students
+            </h3>
+
+            <p>
+                Campus placement selection processes commonly
+                involve multiple stages such as aptitude tests,
+                coding or technical assessments, technical
+                interviews, HR interviews and communication
+                evaluation.
+            </p>
+
+            <p>
+                The portal organizes preparation material around
+                these areas, allowing students to gradually build
+                the skills required for different placement rounds.
+            </p>
+
+        </div>
+
+
+        <!-- ================= PLACEMENT PROCESS ================= -->
+
+        <div class="about-card">
+
+            <h2>
+                🚀 How Students Can Use the Portal
+            </h2>
+
+            <p>
+                Students can follow the portal as a step-by-step
+                preparation platform throughout their placement
+                journey.
+            </p>
+
+            <h3>
+                1. Understand the Placement Process
+            </h3>
+
+            <p>
+                Students can learn about different placement rounds,
+                company requirements and the skills generally
+                required for campus recruitment.
+            </p>
+
+
+            <h3>
+                2. Prepare for Aptitude Tests
+            </h3>
+
+            <p>
+                Students can prepare Quantitative Aptitude,
+                Logical Reasoning and Verbal Ability.
+                These areas help students prepare for aptitude
+                and screening tests conducted during recruitment.
+            </p>
+
+
+            <h3>
+                3. Improve Programming Skills
+            </h3>
+
+            <p>
+                Students can improve their programming knowledge
+                using coding resources covering languages such as
+                Python, C, C++, Java and SQL.
+            </p>
+
+
+            <h3>
+                4. Prepare for Interviews
+            </h3>
+
+            <p>
+                Students can prepare for Technical, HR,
+                Communication and Common Interview questions.
+                This helps students understand the types of
+                questions they may encounter during interviews.
+            </p>
+
+
+            <h3>
+                5. Build a Professional Resume
+            </h3>
+
+            <p>
+                Students can learn how to organize their education,
+                technical skills, projects, certifications and
+                achievements into a professional resume.
+            </p>
+
+
+            <h3>
+                6. Learn About Companies
+            </h3>
+
+            <p>
+                Students can explore information about companies
+                participating in recruitment and understand the
+                different types of roles and skills associated
+                with placement opportunities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHAT PORTAL PROVIDES ================= -->
+
+<section class="features-section">
+
+    <div class="section-title">
+
+        <h2>
+            What Does the Portal Provide?
+        </h2>
+
+        <p>
+            Important resources for different stages of placement preparation.
+        </p>
+
+    </div>
+
+
+    <div class="features-box">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📊
+            </div>
+
+            <div>
+
+                <h3>
+                    Aptitude Preparation
+                </h3>
+
+                <p>
+                    Quantitative Aptitude, Logical Reasoning
+                    and Verbal Ability preparation resources.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                💻
+            </div>
+
+            <div>
+
+                <h3>
+                    Coding Preparation
+                </h3>
+
+                <p>
+                    Programming preparation using Python,
+                    C, C++, Java and SQL.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🎤
+            </div>
+
+            <div>
+
+                <h3>
+                    Interview Preparation
+                </h3>
+
+                <p>
+                    HR, Technical, Communication and
+                    Common interview preparation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📄
+            </div>
+
+            <div>
+
+                <h3>
+                    Resume Preparation
+                </h3>
+
+                <p>
+                    Guidance for creating a clear and
+                    professional placement resume.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📚
+            </div>
+
+            <div>
+
+                <h3>
+                    Books & Study Materials
+                </h3>
+
+                <p>
+                    Useful books, free PDFs and other
+                    placement preparation resources.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🏢
+            </div>
+
+            <div>
+
+                <h3>
+                    Company Information
+                </h3>
+
+                <p>
+                    Information about companies and
+                    placement opportunities.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="how-section">
+
+    <div class="section-title">
+
+        <h2>
+            How the Portal Works
+        </h2>
+
+        <p>
+            A simple preparation journey for students.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-number">
+                1
+            </div>
+
+            <h3>
+                Register
+            </h3>
+
+            <p>
+                Create a student account and access
+                the placement preparation resources.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                2
+            </div>
+
+            <h3>
+                Learn
+            </h3>
+
+            <p>
+                Study aptitude, coding, interview and
+                resume preparation materials.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                3
+            </div>
+
+            <h3>
+                Practice
+            </h3>
+
+            <p>
+                Use the available preparation sections
+                to strengthen your placement skills.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                4
+            </div>
+
+            <h3>
+                Prepare
+            </h3>
+
+            <p>
+                Use your improved skills and knowledge
+                when attending placement recruitment drives.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= BENEFITS ================= -->
+
+<section class="benefits">
+
+    <h2>
+        🌟 Why Use the RGUKT Placement Portal?
+    </h2>
+
+    <p>
+        The portal provides a centralized preparation environment
+        where students can access different placement resources
+        from one platform. Instead of searching for aptitude,
+        coding, interview and resume resources separately,
+        students can use the portal to organize their preparation
+        and progress through the major stages of placement
+        preparation systematically.
+    </p>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Start Your Placement Preparation
+    </h2>
+
+    <p>
+        Build your aptitude, coding, interview and communication
+        skills and prepare yourself for campus placement opportunities.
+    </p>
+
+    <a href="resources.html" class="cta-btn">
+        EXPLORE RESOURCES
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>
+        RGUKT Placement Preparation Portal
+    </h3>
+
+    <p>
+        © 2026 Rajiv Gandhi University of Knowledge Technologies.
+        All Rights Reserved.
+    </p>
+
+</footer>
+<style>
+/* =========================================================
+   ABOUT PAGE - SAME RGUKT GRADIENT BACKGROUND
+   ========================================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.about-page {
+    margin: 0 !important;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(37, 99, 235, 0.90),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(124, 58, 237, 0.90),
+            transparent 32%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(219, 39, 119, 0.65),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(6, 182, 212, 0.65),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            135deg,
+            #123a91 0%,
+            #1e40af 25%,
+            #312e81 50%,
+            #581c87 75%,
+            #831843 100%
+        ) !important;
+
+    background-attachment: fixed !important;
+    background-size: 160% 160% !important;
+
+    color: white;
+}
+
+
+/* =========================================================
+   REMOVE WHITE BACKGROUNDS
+   ========================================================= */
+
+body.about-page main,
+body.about-page section,
+body.about-page .about-section,
+body.about-page .about-content,
+body.about-page .page-content,
+body.about-page .page-hero {
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   ABOUT HERO
+   ========================================================= */
+
+body.about-page .page-hero {
+    color: white !important;
+}
+
+body.about-page .page-hero h1,
+body.about-page .page-hero h2 {
+    color: white !important;
+}
+
+body.about-page .page-hero p {
+    color: #dbeafe !important;
+}
+
+
+/* =========================================================
+   ABOUT HEADINGS
+   ========================================================= */
+
+body.about-page h1,
+body.about-page h2 {
+    color: white !important;
+}
+
+body.about-page h3 {
+    color: #172554 !important;
+}
+
+
+/* =========================================================
+   ABOUT TEXT
+   ========================================================= */
+
+body.about-page section > p,
+body.about-page .about-text > p {
+    color: #dbeafe !important;
+}
+
+
+/* =========================================================
+   ABOUT CARDS
+   ========================================================= */
+
+body.about-page .card,
+body.about-page .about-card,
+body.about-page .info-card {
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    color: #172554 !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.20);
+
+    transition: 0.3s ease;
+}
+
+body.about-page .card:hover,
+body.about-page .about-card:hover,
+body.about-page .info-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.28);
+}
+
+body.about-page .card p,
+body.about-page .about-card p,
+body.about-page .info-card p {
+    color: #64748b !important;
+}
+
+
+/* =========================================================
+   ABOUT LIST
+   ========================================================= */
+
+body.about-page li {
+    color: #dbeafe;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+body.about-page footer {
+    background: rgba(7, 18, 52, 0.95) !important;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+   ========================================================= */
+
+body.about-page::before {
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    left: -150px;
+    top: 35%;
+
+    border-radius: 50%;
+
+    background: rgba(56, 189, 248, 0.12);
+
+    filter: blur(60px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+body.about-page::after {
+    content: "";
+
+    position: fixed;
+
+    width: 400px;
+    height: 400px;
+
+    right: -180px;
+    bottom: 5%;
+
+    border-radius: 50%;
+
+    background: rgba(217, 70, 239, 0.12);
+
+    filter: blur(70px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+</style>
+
+
+</body>
+</html>

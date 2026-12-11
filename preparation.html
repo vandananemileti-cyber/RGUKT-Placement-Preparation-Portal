@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Preparation | RGUKT Placement Preparation Portal</title>
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            min-height: 100vh;
+
+            color: #ffffff;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(37, 99, 235, 0.90),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 15%,
+                    rgba(124, 58, 237, 0.90),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(219, 39, 119, 0.65),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 15% 85%,
+                    rgba(6, 182, 212, 0.65),
+                    transparent 32%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #123a91 0%,
+                    #1e40af 25%,
+                    #312e81 50%,
+                    #581c87 75%,
+                    #831843 100%
+                );
+
+            background-attachment: fixed;
+
+            background-size: 160% 160%;
+
+            overflow-x: hidden;
+
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-main,
+        .nav-links {
+
+            font-family: "Poppins", sans-serif;
+
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+
+        /* =====================================================
+           TOP LINE
+        ====================================================== */
+
+        .top-space {
+
+            height: 8px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #7c3aed,
+                    #ec4899,
+                    #06b6d4
+                );
+
+        }
+
+
+
+        /* =====================================================
+           NAVBAR
+        ====================================================== */
+
+        .nav {
+
+            width: 100%;
+
+            min-height: 78px;
+
+            background: rgba(255, 255, 255, 0.97);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 12px 6%;
+
+            box-shadow:
+                0 5px 25px rgba(0, 0, 0, 0.12);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .brand-mark {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background: white;
+
+            border: 2px solid #e7eaff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .brand-mark img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+        }
+
+
+        .brand-main {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: #172b8f;
+
+        }
+
+
+        .brand-sub {
+
+            font-size: 8px;
+
+            line-height: 1.4;
+
+            font-weight: 700;
+
+            color: #59627c;
+
+            letter-spacing: .3px;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #333b55;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            transition: all .25s ease;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #253cb3;
+
+            background: #f0f3ff;
+
+        }
+
+
+        .nav-links a.active {
+
+            color: #ffffff !important;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #293fc1,
+                    #633dcc
+                );
+
+            box-shadow:
+                0 6px 18px rgba(76, 61, 205, 0.30);
+
+        }
+
+
+        .nav-links .login {
+
+            border: 1px solid #3148c8;
+
+            color: #3148c8;
+
+        }
+
+
+        .nav-links .login:hover {
+
+            background: #3148c8;
+
+            color: white;
+
+        }
+
+
+        .nav-links .register {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #293fc1,
+                    #673ed0
+                );
+
+        }
+
+
+        .nav-links .register:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #6d28d9
+                );
+
+            color: white;
+
+        }
+
+
+        .menu {
+
+            display: none;
+
+            border: none;
+
+            background: none;
+
+            font-size: 28px;
+
+            color: #253aab;
+
+            cursor: pointer;
+
+        }
+
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
+
+        .hero {
+
+            padding: 80px 7% 65px;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 320px;
+
+            height: 320px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(59, 130, 246, 0.18);
+
+            top: -150px;
+
+            left: -120px;
+
+            filter: blur(20px);
+
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 350px;
+
+            height: 350px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(217, 70, 239, 0.15);
+
+            bottom: -180px;
+
+            right: -130px;
+
+            filter: blur(30px);
+
+        }
+
+
+        .hero-badge {
+
+            display: inline-block;
+
+            padding: 9px 20px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            border: 1px solid
+                rgba(255, 255, 255, 0.35);
+
+            color: #ffffff;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 20px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(38px, 5vw, 62px);
+
+            line-height: 1.1;
+
+            color: white;
+
+            margin-bottom: 20px;
+
+            position: relative;
+
+            z-index: 2;
+
+            text-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.18);
+
+        }
+
+
+        .hero h1 span {
+
+            display: inline-block;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #67e8f9,
+                    #c4b5fd,
+                    #f9a8d4
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+
+        .hero p {
+
+            max-width: 780px;
+
+            margin: auto;
+
+            color: #dbeafe;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .main {
+
+            max-width: 1400px;
+
+            margin: auto;
+
+            padding: 25px 7% 80px;
+
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+
+        }
+
+
+        .mini-tag {
+
+            color: #fef08a;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .section-title h2 {
+
+            font-size: 34px;
+
+            color: #ffffff;
+
+            margin-bottom: 10px;
+
+            text-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.15);
+
+        }
+
+
+        .section-title p {
+
+            color: #dbeafe;
+
+            font-size: 15px;
+
+        }
+
+
+
+        /* =====================================================
+           PREPARATION GRID
+        ====================================================== */
+
+        .prep-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 28px;
+
+        }
+
+
+
+        /* =====================================================
+           PREPARATION CARDS
+        ====================================================== */
+
+        .prep-card {
+
+            background:
+                rgba(255, 255, 255, 0.97);
+
+            border-radius: 22px;
+
+            border: 1px solid
+                rgba(255, 255, 255, 0.70);
+
+            box-shadow:
+                0 18px 45px
+                rgba(0, 0, 0, 0.22);
+
+            padding: 30px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+
+        }
+
+
+        .prep-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #7c3aed,
+                    #ec4899
+                );
+
+        }
+
+
+        .prep-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 25px 55px
+                rgba(0, 0, 0, 0.30);
+
+        }
+
+
+
+        /* =====================================================
+           CARD TOP
+        ====================================================== */
+
+        .prep-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .prep-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            border-radius: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 32px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dbeafe,
+                    #ede9fe
+                );
+
+            border: 1px solid #e0e7ff;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .prep-number {
+
+            color: #4f46e5;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .prep-top h3 {
+
+            font-size: 23px;
+
+            color: #172554;
+
+        }
+
+
+        .prep-card > p {
+
+            color: #64748b;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        /* =====================================================
+           TOPIC LIST
+        ====================================================== */
+
+        .topic-list {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 9px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .topic {
+
+            background: #f5f7ff;
+
+            border: 1px solid #e1e7ff;
+
+            border-radius: 9px;
+
+            padding: 10px;
+
+            color: #374477;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: all .2s ease;
+
+        }
+
+
+        .topic:hover {
+
+            background: #eef2ff;
+
+            border-color: #a5b4fc;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        .topic::before {
+
+            content: "✓";
+
+            color: #2563eb;
+
+            font-weight: 900;
+
+            margin-right: 5px;
+
+        }
+
+
+
+        /* =====================================================
+           CARD BUTTON
+        ====================================================== */
+
+        .card-button {
+
+            display: inline-block;
+
+            padding: 12px 20px;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                ) !important;
+
+            color: #ffffff !important;
+
+            font-size: 12px;
+
+            font-weight: 800 !important;
+
+            opacity: 1 !important;
+
+            visibility: visible !important;
+
+            text-shadow: none !important;
+
+            border: none;
+
+            cursor: pointer;
+
+            transition: all .25s ease;
+
+            box-shadow:
+                0 7px 18px
+                rgba(59, 130, 246, 0.25);
+
+        }
+
+
+        .card-button:hover {
+
+            transform: translateY(-3px);
+
+            color: #ffffff !important;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #6d28d9
+                ) !important;
+
+            box-shadow:
+                0 10px 25px
+                rgba(76, 61, 205, 0.40);
+
+        }
+
+
+
+        /* =====================================================
+           EXTRA BUTTON VISIBILITY FIX
+        ====================================================== */
+
+        body.preparation-page .prep-card .card-button,
+        body.preparation-page .preparation-card .card-button,
+        body.preparation-page .card .card-button,
+        main .btn,
+        main a.btn {
+
+            color: #ffffff !important;
+
+            opacity: 1 !important;
+
+            visibility: visible !important;
+
+            text-shadow: none !important;
+
+        }
+
+
+
+        /* =====================================================
+           STUDY PLAN
+        ====================================================== */
+
+        .study-plan {
+
+            margin-top: 55px;
+
+            padding: 50px;
+
+            border-radius: 25px;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(59, 130, 246, 0.35),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(168, 85, 247, 0.35),
+                    transparent 35%
+                ),
+
+                rgba(8, 20, 65, 0.72);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.16);
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.22);
+
+        }
+
+
+        .study-plan::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            right: -100px;
+
+            top: -130px;
+
+            background:
+                rgba(255,255,255,.05);
+
+        }
+
+
+        .study-plan h2 {
+
+            font-size: 31px;
+
+            margin-bottom: 12px;
+
+            color: white;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .study-plan > p {
+
+            color: #dbeafe;
+
+            line-height: 1.7;
+
+            max-width: 720px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .plan-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-top: 30px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .plan-item {
+
+            padding: 22px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.09);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            transition: .25s ease;
+
+        }
+
+
+        .plan-item:hover {
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            transform: translateY(-4px);
+
+        }
+
+
+        .plan-number {
+
+            color: #93c5fd;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .plan-item h3 {
+
+            font-size: 16px;
+
+            color: white;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .plan-item p {
+
+            color: #d2d8f3;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        /* =====================================================
+           TIPS
+        ====================================================== */
+
+        .tips-section {
+
+            margin-top: 55px;
+
+        }
+
+
+        .tips-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .tip {
+
+            background:
+                rgba(255, 255, 255, 0.96);
+
+            border:
+                1px solid
+                rgba(255,255,255,.65);
+
+            border-radius: 17px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.17);
+
+            transition: .25s ease;
+
+        }
+
+
+        .tip:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 20px 45px
+                rgba(0, 0, 0, 0.25);
+
+        }
+
+
+        .tip-icon {
+
+            font-size: 28px;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .tip h3 {
+
+            color: #172554;
+
+            font-size: 17px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .tip p {
+
+            color: #64748b;
+
+            line-height: 1.7;
+
+            font-size: 13px;
+
+        }
+
+
+
+        /* =====================================================
+           CTA
+        ====================================================== */
+
+        .cta {
+
+            margin-top: 55px;
+
+            padding: 50px 30px;
+
+            border-radius: 22px;
+
+            text-align: center;
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(59,130,246,0.40),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(168,85,247,0.40),
+                    transparent 35%
+                ),
+
+                rgba(255,255,255,0.10);
+
+            border:
+                1px solid
+                rgba(255,255,255,.20);
+
+            box-shadow:
+                0 18px 45px
+                rgba(0,0,0,.18);
+
+        }
+
+
+        .cta h2 {
+
+            font-size: 30px;
+
+            color: white;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .cta p {
+
+            color: #dbeafe;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .cta-button {
+
+            display: inline-block;
+
+            padding: 13px 25px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white !important;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 8px 20px
+                rgba(59,130,246,.30);
+
+            transition: .25s ease;
+
+        }
+
+
+        .cta-button:hover {
+
+            color: white !important;
+
+            transform: translateY(-3px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #6d28d9
+                );
+
+        }
+
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+
+            margin-top: 60px;
+
+            padding: 45px 7% 25px;
+
+            background:
+                rgba(7, 18, 52, 0.96);
+
+            color: white;
+
+        }
+
+
+        .footer-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 40px;
+
+            padding-bottom: 30px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.12);
+
+        }
+
+
+        .footer-brand h3 {
+
+            font-size: 24px;
+
+            color: white;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .footer-brand p {
+
+            color: #aeb7d5;
+
+            max-width: 420px;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .footer-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+            align-items: center;
+
+        }
+
+
+        .footer-links a {
+
+            color: #cbd2ec;
+
+            font-size: 13px;
+
+            transition: .2s;
+
+        }
+
+
+        .footer-links a:hover {
+
+            color: #ffffff;
+
+        }
+
+
+        .copyright {
+
+            padding-top: 22px;
+
+            color: #858eae;
+
+            text-align: center;
+
+            font-size: 12px;
+
+        }
+
+
+
+        /* =====================================================
+           MOBILE MENU
+        ====================================================== */
+
+        @media(max-width: 1100px) {
+
+            .nav-links a {
+
+                font-size: 10px;
+
+                padding: 8px 7px;
+
+            }
+
+
+            .plan-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .tips-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+
+        @media(max-width: 800px) {
+
+            .menu {
+
+                display: block;
+
+            }
+
+
+            .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 82px;
+
+                left: 5%;
+
+                right: 5%;
+
+                background: white;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 15px;
+
+                border-radius: 14px;
+
+                box-shadow:
+                    0 15px 40px
+                    rgba(0,0,0,.20);
+
+            }
+
+
+            .nav-links.show {
+
+                display: flex;
+
+            }
+
+
+            .nav-links a {
+
+                text-align: center;
+
+                padding: 12px;
+
+                font-size: 12px;
+
+            }
+
+
+            .prep-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .plan-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .tips-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .study-plan {
+
+                padding: 35px 25px;
+
+            }
+
+
+            .footer-top {
+
+                flex-direction: column;
+
+            }
+
+        }
+
+
+
+        @media(max-width: 500px) {
+
+            .brand-sub {
+
+                display: none;
+
+            }
+
+
+            .brand-main {
+
+                font-size: 18px;
+
+            }
+
+
+            .brand-mark {
+
+                width: 44px;
+
+                height: 44px;
+
+            }
+
+
+            .hero {
+
+                padding: 60px 5% 50px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 38px;
+
+            }
+
+
+            .hero p {
+
+                font-size: 14px;
+
+            }
+
+
+            .topic-list {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .section-title h2 {
+
+                font-size: 27px;
+
+            }
+
+
+            .prep-card {
+
+                padding: 22px;
+
+            }
+
+
+            .prep-top h3 {
+
+                font-size: 20px;
+
+            }
+
+
+            .card-button {
+
+                font-size: 11px;
+
+                padding: 11px 15px;
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           BACKGROUND GLOW
+        ====================================================== */
+
+        body.preparation-page::before {
+
+            content: "";
+
+            position: fixed;
+
+            width: 350px;
+
+            height: 350px;
+
+            left: -150px;
+
+            top: 35%;
+
+            border-radius: 50%;
+
+            background:
+                rgba(56, 189, 248, 0.12);
+
+            filter: blur(60px);
+
+            pointer-events: none;
+
+            z-index: -1;
+
+        }
+
+
+        body.preparation-page::after {
+
+            content: "";
+
+            position: fixed;
+
+            width: 400px;
+
+            height: 400px;
+
+            right: -180px;
+
+            bottom: 5%;
+
+            border-radius: 50%;
+
+            background:
+                rgba(217, 70, 239, 0.12);
+
+            filter: blur(70px);
+
+            pointer-events: none;
+
+            z-index: -1;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="preparation-page">
+
+
+    <!-- =====================================================
+         TOP LINE
+    ====================================================== -->
+
+    <div class="top-space"></div>
+
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="nav">
+
+
+        <a href="index.html" class="brand">
+
+
+            <div class="brand-mark">
+
+                <img
+                    src="assets/rgukt-logo.png"
+                    alt="RGUKT Logo">
+
+            </div>
+
+
+            <div>
+
+                <div class="brand-main">
+                    RGUKT
+                </div>
+
+
+                <div class="brand-sub">
+
+                    RAJIV GANDHI UNIVERSITY OF<br>
+                    KNOWLEDGE TECHNOLOGIES
+
+                </div>
+
+            </div>
+
+
+        </a>
+
+
+
+        <div class="nav-links" id="navLinks">
+
+
+            <a href="index.html">
+                HOME
+            </a>
+
+
+            <a href="resources.html">
+                RESOURCES
+            </a>
+
+
+            <a href="about.html">
+                ABOUT
+            </a>
+
+
+            <a
+                href="preparation.html"
+                class="active">
+
+                PREPARATION
+
+            </a>
+
+
+            <a href="companies.html">
+                COMPANIES
+            </a>
+
+
+            <a href="index.html#contact">
+                CONTACT
+            </a>
+
+
+            <a
+                href="login.html"
+                class="login">
+
+                STUDENT LOGIN
+
+            </a>
+
+
+            <a
+                href="register.html"
+                class="register">
+
+                REGISTER
+
+            </a>
+
+
+        </div>
+
+
+
+        <button
+            class="menu"
+            onclick="toggleMenu()"
+            type="button">
+
+            ☰
+
+        </button>
+
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+
+        <div class="hero-badge">
+
+            COMPLETE PLACEMENT PREPARATION
+
+        </div>
+
+
+        <h1>
+
+            Prepare Smart.
+            <span>Get Placement Ready.</span>
+
+        </h1>
+
+
+        <p>
+
+            Follow a structured preparation path covering
+            aptitude, coding, technical interviews, HR
+            interviews and resume building — all designed
+            to help RGUKT students prepare for campus
+            placement opportunities.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- =================================================
+             SECTION TITLE
+        ================================================== -->
+
+        <div class="section-title">
+
+
+            <div class="mini-tag">
+
+                FOUR KEY AREAS
+
+            </div>
+
+
+            <h2>
+
+                Choose Your Preparation Area
+
+            </h2>
+
+
+            <p>
+
+                Build your skills step-by-step before
+                attending placement drives.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             PREPARATION CARDS
+        ================================================== -->
+
+        <div class="prep-grid">
+
+
+
+            <!-- =============================================
+                 APTITUDE
+            ============================================== -->
+
+            <article class="prep-card">
+
+
+                <div class="prep-top">
+
+
+                    <div class="prep-icon">
+                        📊
+                    </div>
+
+
+                    <div>
+
+                        <div class="prep-number">
+
+                            PREPARATION 01
+
+                        </div>
+
+
+                        <h3>
+
+                            Aptitude
+
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+                <p>
+
+                    Improve your speed and accuracy in
+                    quantitative aptitude, logical reasoning
+                    and verbal ability.
+
+                </p>
+
+
+                <div class="topic-list">
+
+
+                    <div class="topic">
+                        Quantitative Aptitude
+                    </div>
+
+
+                    <div class="topic">
+                        Logical Reasoning
+                    </div>
+
+
+                    <div class="topic">
+                        Verbal Ability
+                    </div>
+
+
+                    <div class="topic">
+                        Percentages
+                    </div>
+
+
+                    <div class="topic">
+                        Time & Work
+                    </div>
+
+
+                    <div class="topic">
+                        Probability
+                    </div>
+
+
+                    <div class="topic">
+                        Number Systems
+                    </div>
+
+
+                    <div class="topic">
+                        Data Interpretation
+                    </div>
+
+
+                </div>
+
+
+                <a
+                    href="aptitude.html"
+                    class="card-button">
+
+                    START APTITUDE PRACTICE →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =============================================
+                 CODING
+            ============================================== -->
+
+            <article class="prep-card">
+
+
+                <div class="prep-top">
+
+
+                    <div class="prep-icon">
+                        💻
+                    </div>
+
+
+                    <div>
+
+                        <div class="prep-number">
+
+                            PREPARATION 02
+
+                        </div>
+
+
+                        <h3>
+
+                            Coding
+
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+                <p>
+
+                    Strengthen your programming and
+                    problem-solving skills through practice
+                    in popular languages and SQL.
+
+                </p>
+
+
+                <div class="topic-list">
+
+
+                    <div class="topic">
+                        Python
+                    </div>
+
+
+                    <div class="topic">
+                        C
+                    </div>
+
+
+                    <div class="topic">
+                        C++
+                    </div>
+
+
+                    <div class="topic">
+                        Java
+                    </div>
+
+
+                    <div class="topic">
+                        SQL
+                    </div>
+
+
+                    <div class="topic">
+                        Data Structures
+                    </div>
+
+
+                    <div class="topic">
+                        Algorithms
+                    </div>
+
+
+                    <div class="topic">
+                        Problem Solving
+                    </div>
+
+
+                </div>
+
+
+                <a
+                    href="coding.html"
+                    class="card-button">
+
+                    START CODING PRACTICE →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =============================================
+                 INTERVIEW
+            ============================================== -->
+
+            <article class="prep-card">
+
+
+                <div class="prep-top">
+
+
+                    <div class="prep-icon">
+                        🗣️
+                    </div>
+
+
+                    <div>
+
+                        <div class="prep-number">
+
+                            PREPARATION 03
+
+                        </div>
+
+
+                        <h3>
+
+                            Interview
+
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+                <p>
+
+                    Prepare for HR, technical and common
+                    interview questions while improving your
+                    communication and confidence.
+
+                </p>
+
+
+                <div class="topic-list">
+
+
+                    <div class="topic">
+                        HR Questions
+                    </div>
+
+
+                    <div class="topic">
+                        Technical Questions
+                    </div>
+
+
+                    <div class="topic">
+                        OOP
+                    </div>
+
+
+                    <div class="topic">
+                        DBMS
+                    </div>
+
+
+                    <div class="topic">
+                        Operating Systems
+                    </div>
+
+
+                    <div class="topic">
+                        Computer Networks
+                    </div>
+
+
+                    <div class="topic">
+                        Communication
+                    </div>
+
+
+                    <div class="topic">
+                        Mock Interview
+                    </div>
+
+
+                </div>
+
+
+                <a
+                    href="interview.html"
+                    class="card-button">
+
+                    START INTERVIEW PREP →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =============================================
+                 RESUME
+            ============================================== -->
+
+            <article class="prep-card">
+
+
+                <div class="prep-top">
+
+
+                    <div class="prep-icon">
+                        📄
+                    </div>
+
+
+                    <div>
+
+                        <div class="prep-number">
+
+                            PREPARATION 04
+
+                        </div>
+
+
+                        <h3>
+
+                            Resume
+
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+                <p>
+
+                    Create a professional, clear and
+                    placement-ready resume that highlights
+                    your skills, projects and achievements.
+
+                </p>
+
+
+                <div class="topic-list">
+
+
+                    <div class="topic">
+                        Resume Structure
+                    </div>
+
+
+                    <div class="topic">
+                        Career Objective
+                    </div>
+
+
+                    <div class="topic">
+                        Technical Skills
+                    </div>
+
+
+                    <div class="topic">
+                        Projects
+                    </div>
+
+
+                    <div class="topic">
+                        Certifications
+                    </div>
+
+
+                    <div class="topic">
+                        Achievements
+                    </div>
+
+
+                    <div class="topic">
+                        ATS Tips
+                    </div>
+
+
+                    <div class="topic">
+                        Resume Review
+                    </div>
+
+
+                </div>
+
+
+                <a
+                    href="resume.html"
+                    class="card-button">
+
+                    BUILD YOUR RESUME →
+
+                </a>
+
+
+            </article>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             STUDY PLAN
+        ================================================== -->
+
+        <section class="study-plan">
+
+
+            <h2>
+
+                Recommended Placement Preparation Plan
+
+            </h2>
+
+
+            <p>
+
+                Follow these stages regularly instead of
+                preparing only a few days before a placement
+                drive.
+
+            </p>
+
+
+
+            <div class="plan-grid">
+
+
+                <div class="plan-item">
+
+
+                    <div class="plan-number">
+
+                        WEEK 01
+
+                    </div>
+
+
+                    <h3>
+
+                        Build Fundamentals
+
+                    </h3>
+
+
+                    <p>
+
+                        Start with aptitude basics,
+                        programming fundamentals and
+                        resume preparation.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="plan-item">
+
+
+                    <div class="plan-number">
+
+                        WEEK 02
+
+                    </div>
+
+
+                    <h3>
+
+                        Practice
+
+                    </h3>
+
+
+                    <p>
+
+                        Solve aptitude questions,
+                        coding problems and technical
+                        interview questions.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="plan-item">
+
+
+                    <div class="plan-number">
+
+                        WEEK 03
+
+                    </div>
+
+
+                    <h3>
+
+                        Mock Tests
+
+                    </h3>
+
+
+                    <p>
+
+                        Attempt timed aptitude tests,
+                        coding practice and mock interview
+                        sessions.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="plan-item">
+
+
+                    <div class="plan-number">
+
+                        WEEK 04
+
+                    </div>
+
+
+                    <h3>
+
+                        Final Preparation
+
+                    </h3>
+
+
+                    <p>
+
+                        Revise important topics, improve
+                        your resume and practice HR answers.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             TIPS
+        ================================================== -->
+
+        <section class="tips-section">
+
+
+            <div class="section-title">
+
+
+                <div class="mini-tag">
+
+                    PLACEMENT TIPS
+
+                </div>
+
+
+                <h2>
+
+                    Prepare Consistently
+
+                </h2>
+
+
+                <p>
+
+                    Small daily improvements can make your
+                    preparation stronger.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="tips-grid">
+
+
+                <div class="tip">
+
+
+                    <div class="tip-icon">
+                        ⏰
+                    </div>
+
+
+                    <h3>
+
+                        Practice Daily
+
+                    </h3>
+
+
+                    <p>
+
+                        Set aside dedicated time every day
+                        for aptitude and coding practice.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="tip">
+
+
+                    <div class="tip-icon">
+                        🎯
+                    </div>
+
+
+                    <h3>
+
+                        Focus on Accuracy
+
+                    </h3>
+
+
+                    <p>
+
+                        Do not concentrate only on speed.
+                        Understand your mistakes and improve.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="tip">
+
+
+                    <div class="tip-icon">
+                        🧠
+                    </div>
+
+
+                    <h3>
+
+                        Revise Fundamentals
+
+                    </h3>
+
+
+                    <p>
+
+                        Regularly revise programming,
+                        DBMS, OS, networks and OOP concepts.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="tip">
+
+
+                    <div class="tip-icon">
+                        📝
+                    </div>
+
+
+                    <h3>
+
+                        Improve Your Resume
+
+                    </h3>
+
+
+                    <p>
+
+                        Keep your projects, skills,
+                        certifications and achievements
+                        updated.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="tip">
+
+
+                    <div class="tip-icon">
+                        🗣️
+                    </div>
+
+
+                    <h3>
+
+                        Practice Communication
+
+                    </h3>
+
+
+                    <p>
+
+                        Practice introducing yourself and
+                        answering common HR questions clearly.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="tip">
+
+
+                    <div class="tip-icon">
+                        🏆
+                    </div>
+
+
+                    <h3>
+
+                        Take Mock Tests
+
+                    </h3>
+
+
+                    <p>
+
+                        Use timed tests to become comfortable
+                        with placement-test pressure.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CTA
+        ================================================== -->
+
+        <section class="cta">
+
+
+            <h2>
+
+                Start Your Placement Preparation Today
+
+            </h2>
+
+
+            <p>
+
+                Choose a preparation area and start
+                practicing through the RGUKT Placement
+                Preparation Portal.
+
+            </p>
+
+
+            <a
+                href="aptitude.html"
+                class="cta-button">
+
+                START PREPARATION →
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+
+                <h3>
+                    RGUKT
+                </h3>
+
+
+                <p>
+
+                    RGUKT Placement Preparation Portal —
+                    helping students prepare for aptitude,
+                    coding, interviews, resumes and
+                    placement opportunities.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="footer-links">
+
+
+                <a href="index.html">
+                    Home
+                </a>
+
+
+                <a href="resources.html">
+                    Resources
+                </a>
+
+
+                <a href="about.html">
+                    About
+                </a>
+
+
+                <a href="preparation.html">
+                    Preparation
+                </a>
+
+
+                <a href="companies.html">
+                    Companies
+                </a>
+
+
+                <a href="login.html">
+                    Student Login
+                </a>
+
+
+                <a href="register.html">
+                    Register
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 Rajiv Gandhi University of Knowledge Technologies
+            · Placement Preparation Portal
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const navLinks =
+                document.getElementById("navLinks");
+
+            navLinks.classList.toggle("show");
+
+        }
+
+
+        /* Close mobile menu after selecting a page */
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(function(link) {
+
+                link.addEventListener(
+                    "click",
+                    function() {
+
+                        const nav =
+                            document.getElementById("navLinks");
+
+                        if (nav) {
+
+                            nav.classList.remove("show");
+
+                        }
+
+                    }
+                );
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>

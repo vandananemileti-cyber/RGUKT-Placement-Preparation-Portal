@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Settings | RGUKT Placement Portal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #f3f5fb;
+            --card: #ffffff;
+            --text: #17245c;
+            --muted: #68708a;
+            --border: #e2e7f0;
+            --primary: #3949ab;
+            --primary-light: #eef0ff;
+            --danger: #dc2626;
+            --input: #ffffff;
+        }
+
+        body.dark {
+            --background: #101426;
+            --card: #1b2238;
+            --text: #f1f4ff;
+            --muted: #b4bdd4;
+            --border: #343d58;
+            --primary: #9ba9ff;
+            --primary-light: #2a3150;
+            --input: #151b2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Header */
+
+        header {
+            background: #111a4a;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: white;
+            font-family: "Poppins", sans-serif;
+            font-weight: 800;
+            font-size: 21px;
+        }
+
+        .brand span {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            color: #cbd3f5;
+            margin-top: 3px;
+        }
+
+        .back-link {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 13px;
+        }
+
+        /* Main layout */
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-family: "Poppins", sans-serif;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: var(--text);
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Settings cards */
+
+        .settings-content {
+            display: grid;
+            gap: 20px;
+        }
+
+        .settings-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 26px;
+            box-shadow: 0 5px 20px rgba(20, 35, 80, 0.04);
+        }
+
+        .settings-card h2 {
+            font-family: "Poppins", sans-serif;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            background: var(--input);
+            color: var(--text);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group input:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            border: none;
+            background: #3949ab;
+            color: white;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        /* Toggle rows */
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-row h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .setting-row p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .switch {
+            width: 48px;
+            height: 26px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            width: 0;
+            height: 0;
+            opacity: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #aab1c2;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .slider::before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.25s;
+        }
+
+        .switch input:checked + .slider {
+            background: #3949ab;
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(22px);
+        }
+
+        .switch input:focus-visible + .slider {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .status {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .status.success {
+            display: block;
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .status.error {
+            display: block;
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .security-note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+            }
+
+            .sidebar a {
+                margin: 0;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .settings-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .setting-row {
+                align-items: flex-start;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="student_dashboard.html" class="brand">
+        RGUKT
+        <span>PLACEMENT PREPARATION PORTAL</span>
+    </a>
+
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>⚙️ Student Settings</h1>
+        <p>Manage your account, preferences, and security.</p>
+    </div>
+
+    <div class="settings-layout">
+
+        <!-- Settings navigation -->
+
+        <nav class="sidebar" aria-label="Settings navigation">
+            <a href="#profile" class="active">👤 Profile Settings</a>
+            <a href="#security">🔒 Password & Security</a>
+            <a href="#notifications">🔔 Notifications</a>
+            <a href="#appearance">🎨 Appearance</a>
+            <a href="#account">🚪 Account</a>
+        </nav>
+
+        <div class="settings-content">
+
+            <!-- Profile -->
+
+            <section class="settings-card" id="profile">
+                <h2>Profile Settings</h2>
+                <p class="description">
+                    View your account information. Profile changes must be
+                    saved through a connected backend.
+                </p>
+
+                <form id="profileForm">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="full_name"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number</label>
+                        <input
+                            type="text"
+                            id="rollNumber"
+                            name="roll_number"
+                            placeholder="Your roll number"
+                            disabled
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="mobile"
+                            placeholder="Your mobile number"
+                            autocomplete="tel"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Save Profile
+                    </button>
+
+                    <div id="profileStatus" class="status" role="status"></div>
+                </form>
+            </section>
+
+            <!-- Password -->
+
+            <section class="settings-card" id="security">
+                <h2>Password & Security</h2>
+                <p class="description">
+                    Change your password to help keep your account secure.
+                </p>
+
+                <form id="passwordForm">
+
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input
+                            type="password"
+                            id="newPassword"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Change Password
+                    </button>
+
+                    <div id="passwordStatus" class="status" role="status"></div>
+
+                    <p class="security-note">
+                        Password changes require a secure backend endpoint
+                        that verifies your current password and stores only
+                        a password hash. This form will not send your password
+                        until that endpoint is connected.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Notifications -->
+
+            <section class="settings-card" id="notifications">
+                <h2>Notification Settings</h2>
+                <p class="description">
+                    Choose your notification preferences for this browser.
+                </p>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Email Notifications</h3>
+                        <p>Preference for placement announcements by email.</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="emailNotifications">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Placement Updates</h3>
+                        <p>Preference for placement-related announcements.</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="placementNotifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div id="notificationStatus" class="status" role="status"></div>
+            </section>
+
+            <!-- Appearance -->
+
+            <section class="settings-card" id="appearance">
+                <h2>Appearance</h2>
+                <p class="description">
+                    Customize how the settings page looks on this browser.
+                </p>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Dark Mode</h3>
+                        <p>Use a darker background to view this page.</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="darkMode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div id="appearanceStatus" class="status" role="status"></div>
+            </section>
+
+            <!-- Account -->
+
+            <section class="settings-card" id="account">
+                <h2>Account</h2>
+                <p class="description">
+                    Sign out of your student account on this device.
+                </p>
+
+                <button type="button" class="btn btn-danger" id="logoutButton">
+                    Logout
+                </button>
+
+                <p class="security-note">
+                    You will be returned to the student login page.
+                </p>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 RGUKT Placement Preparation Portal. All Rights Reserved.
+</footer>
+
+<script>
+    /*
+      SETTINGS PAGE
+
+      Dark mode and notification preferences are saved locally in this
+      browser. Profile and password changes need backend endpoints before
+      they can update the database.
+    */
+
+    function showStatus(elementId, message, type) {
+        const element = document.getElementById(elementId);
+        element.textContent = message;
+        element.className = "status " + type;
+    }
+
+    // Load the student's saved appearance and notification preferences.
+    const darkMode = document.getElementById("darkMode");
+    const emailNotifications = document.getElementById("emailNotifications");
+    const placementNotifications = document.getElementById("placementNotifications");
+
+    darkMode.checked = localStorage.getItem("rgukt_dark_mode") === "true";
+    emailNotifications.checked =
+        localStorage.getItem("rgukt_email_notifications") === "true";
+
+    const savedPlacementNotifications =
+        localStorage.getItem("rgukt_placement_notifications");
+
+    placementNotifications.checked =
+        savedPlacementNotifications === null
+            ? true
+            : savedPlacementNotifications === "true";
+
+    function applyDarkMode() {
+        document.body.classList.toggle("dark", darkMode.checked);
+        localStorage.setItem("rgukt_dark_mode", String(darkMode.checked));
+
+        showStatus(
+            "appearanceStatus",
+            "Appearance preference saved in this browser.",
+            "success"
+        );
+    }
+
+    darkMode.addEventListener("change", applyDarkMode);
+
+    // Apply saved dark mode on page load.
+    document.body.classList.toggle("dark", darkMode.checked);
+
+    // Save notification preferences in this browser.
+    function saveNotificationPreferences() {
+        localStorage.setItem(
+            "rgukt_email_notifications",
+            String(emailNotifications.checked)
+        );
+
+        localStorage.setItem(
+            "rgukt_placement_notifications",
+            String(placementNotifications.checked)
+        );
+
+        showStatus(
+            "notificationStatus",
+            "Notification preferences saved in this browser. Actual email notifications require backend support.",
+            "success"
+        );
+    }
+
+    emailNotifications.addEventListener(
+        "change",
+        saveNotificationPreferences
+    );
+
+    placementNotifications.addEventListener(
+        "change",
+        saveNotificationPreferences
+    );
+
+    // Load student information from the existing login session, if available.
+    // These keys match the example student response from your project.
+    try {
+        const student = JSON.parse(
+            localStorage.getItem("rgukt_student") || "{}"
+        );
+
+        document.getElementById("fullName").value =
+            student.full_name || "";
+
+        document.getElementById("rollNumber").value =
+            student.roll_number || "";
+
+        document.getElementById("email").value =
+            student.email || "";
+
+        document.getElementById("mobile").value =
+            student.mobile || "";
+    } catch (error) {
+        console.error("Could not read saved student information:", error);
+    }
+
+    // Profile updates are not sent to the server until an API is configured.
+    document.getElementById("profileForm").addEventListener(
+        "submit",
+        function(event) {
+            event.preventDefault();
+
+            showStatus(
+                "profileStatus",
+                "Profile saving is not connected yet. A Flask API endpoint is needed to update the student database.",
+                "error"
+            );
+        }
+    );
+
+    // Do not send or save passwords until a secure backend endpoint exists.
+    document.getElementById("passwordForm").addEventListener(
+        "submit",
+        function(event) {
+            event.preventDefault();
+
+            const currentPassword =
+                document.getElementById("currentPassword").value;
+
+            const newPassword =
+                document.getElementById("newPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showStatus(
+                    "passwordStatus",
+                    "Please fill in all password fields.",
+                    "error"
+                );
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                showStatus(
+                    "passwordStatus",
+                    "Your new password must contain at least 8 characters.",
+                    "error"
+                );
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showStatus(
+                    "passwordStatus",
+                    "The new password and confirmation do not match.",
+                    "error"
+                );
+                return;
+            }
+
+            showStatus(
+                "passwordStatus",
+                "Password changing is not connected yet. A secure Flask endpoint must verify your current password and update its hash in the database.",
+                "error"
+            );
+        }
+    );
+
+    // Logout: clear the example student-session key and return to login.
+    document.getElementById("logoutButton").addEventListener(
+        "click",
+        function() {
+            const confirmed = confirm("Are you sure you want to log out?");
+
+            if (!confirmed) {
+                return;
+            }
+
+            /*
+              Update this section if your existing login system uses a
+              different student-session key or a Flask logout endpoint.
+            */
+            localStorage.removeItem("rgukt_student");
+
+            window.location.href = "login.html";
+        }
+    );
+</script>
+
+</body>
+</html>

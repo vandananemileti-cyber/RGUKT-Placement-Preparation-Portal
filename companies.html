@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Companies | RGUKT Placement Preparation Portal</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =========================================
+           GENERAL
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            /*
+             * DARK BACKGROUND
+             * Same style as Preparation section
+             */
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #101b4d 0%,
+                    #17245c 45%,
+                    #39206b 100%
+                );
+
+            color: #17213c;
+
+            min-height: 100vh;
+
+            background-attachment: fixed;
+
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .logo,
+        .nav-link {
+
+            font-family: "Poppins", sans-serif;
+
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+
+        /* =========================================
+           TOP SPACE
+        ========================================= */
+
+        .top-space {
+
+            height: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #1428a0,
+                    #5b35d5,
+                    #8e44ad
+                );
+
+        }
+
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .nav {
+
+            width: 100%;
+
+            min-height: 78px;
+
+            background: rgba(255, 255, 255, 0.97);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 12px 6%;
+
+            box-shadow:
+                0 4px 20px rgba(30, 40, 80, 0.08);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .brand-mark {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            background: #ffffff;
+
+            border: 2px solid #e7eaff;
+
+        }
+
+
+        .brand-mark img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+        }
+
+
+        .brand-main {
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: #172b8f;
+
+        }
+
+
+        .brand-sub {
+
+            font-size: 8px;
+
+            line-height: 1.4;
+
+            font-weight: 700;
+
+            color: #59627c;
+
+            letter-spacing: .3px;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #333b55;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            transition: .25s ease;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #253cb3;
+
+            background: #f0f3ff;
+
+        }
+
+
+        .nav-links a.active {
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #293fc1,
+                    #633dcc
+                );
+
+        }
+
+
+        .nav-links .login {
+
+            border: 1px solid #3148c8;
+
+            color: #3148c8;
+
+            margin-left: 5px;
+
+        }
+
+
+        .nav-links .login:hover {
+
+            background: #3148c8;
+
+            color: white;
+
+        }
+
+
+        .nav-links .register {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #293fc1,
+                    #673ed0
+                );
+
+        }
+
+
+        .menu {
+
+            display: none;
+
+            border: none;
+
+            background: none;
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+        }
+
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            padding: 85px 7% 75px;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #101b4d,
+                    #17245c,
+                    #39206b
+                );
+
+            color: white;
+
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+
+            height: 280px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(91, 103, 220, 0.12);
+
+            top: -130px;
+
+            left: -110px;
+
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(130, 75, 215, 0.10);
+
+            right: -120px;
+
+            bottom: -150px;
+
+        }
+
+
+        .hero-badge {
+
+            display: inline-block;
+
+            padding: 9px 18px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.18);
+
+            color: #cdd5ff;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 18px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(36px, 5vw, 62px);
+
+            line-height: 1.1;
+
+            color: white;
+
+            margin-bottom: 18px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .hero h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #8ea0ff,
+                    #c18cff
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+
+        .hero p {
+
+            max-width: 720px;
+
+            margin: auto;
+
+            color: #dce1ff;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* =========================================
+           COMPANY SECTION
+        ========================================= */
+
+        .companies-section {
+
+            padding: 25px 7% 80px;
+
+            max-width: 1400px;
+
+            margin: auto;
+
+            position: relative;
+
+        }
+
+
+        .companies-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+
+            height: 220px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(91, 104, 220, 0.08);
+
+            top: 80px;
+
+            left: -120px;
+
+            filter: blur(5px);
+
+            pointer-events: none;
+
+        }
+
+
+        .companies-section::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+
+            height: 260px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(126, 75, 211, 0.08);
+
+            bottom: 250px;
+
+            right: -140px;
+
+            filter: blur(5px);
+
+            pointer-events: none;
+
+        }
+
+
+
+        /* =========================================
+           SECTION TITLE
+        ========================================= */
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 42px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .section-title .mini-tag {
+
+            color: #aeb9ff;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .section-title h2 {
+
+            font-size: 34px;
+
+            color: white;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .section-title p {
+
+            color: #cbd3f5;
+
+        }
+
+
+
+        /* =========================================
+           COMPANY GRID
+        ========================================= */
+
+        .company-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 24px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* =========================================
+           COMPANY CARD
+        ========================================= */
+
+        .company-card {
+
+            background:
+                rgba(255, 255, 255, 0.98);
+
+            border-radius: 20px;
+
+            padding: 28px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.4);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.18);
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .company-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2e43c3,
+                    #7743ce
+                );
+
+        }
+
+
+        .company-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, .25);
+
+        }
+
+
+        .company-logo {
+
+            width: 70px;
+
+            height: 70px;
+
+            border-radius: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef1ff,
+                    #f8f7ff
+                );
+
+            color: #2d43bb;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .company-card h3 {
+
+            font-size: 21px;
+
+            color: #18245d;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .company-card p {
+
+            color: #69728a;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            min-height: 65px;
+
+        }
+
+
+        .company-tags {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin: 18px 0;
+
+        }
+
+
+        .company-tags span {
+
+            background: #f0f3ff;
+
+            color: #3549b9;
+
+            border-radius: 20px;
+
+            padding: 6px 9px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+        }
+
+
+        .company-button {
+
+            display: inline-block;
+
+            width: 100%;
+
+            text-align: center;
+
+            padding: 11px;
+
+            border-radius: 9px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2b43c1,
+                    #683dca
+                );
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: .25s ease;
+
+        }
+
+
+        .company-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px rgba(53, 64, 180, .25);
+
+        }
+
+
+
+        /* =========================================
+           PREPARATION SECTION
+        ========================================= */
+
+        .prepare-section {
+
+            margin-top: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #17245c,
+                    #292a75,
+                    #4a2d82
+                );
+
+            border-radius: 25px;
+
+            padding: 55px 50px;
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+
+            z-index: 2;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.20);
+
+        }
+
+
+        .prepare-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+
+            height: 250px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, .04);
+
+            left: -100px;
+
+            bottom: -100px;
+
+        }
+
+
+        .prepare-section::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            right: -100px;
+
+            top: -100px;
+
+        }
+
+
+        .prepare-section h2 {
+
+            font-size: 31px;
+
+            margin-bottom: 12px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .prepare-section > p {
+
+            color: #dce1ff;
+
+            line-height: 1.7;
+
+            max-width: 700px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .prepare-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-top: 30px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .prepare-item {
+
+            background:
+                rgba(255,255,255,.09);
+
+            border:
+                1px solid rgba(255,255,255,.13);
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            transition: .3s ease;
+
+        }
+
+
+        .prepare-item:hover {
+
+            background:
+                rgba(255,255,255,.14);
+
+            transform:
+                translateY(-4px);
+
+        }
+
+
+        .prepare-item .number {
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            color: #aeb8ff;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .prepare-item h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .prepare-item p {
+
+            font-size: 12px;
+
+            color: #d4d9f4;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        /* =========================================
+           NOTICE
+        ========================================= */
+
+        .notice {
+
+            margin-top: 35px;
+
+            padding: 18px 20px;
+
+            border-radius: 12px;
+
+            background: #fff8e8;
+
+            border: 1px solid #f2dfaa;
+
+            color: #765b16;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            margin-top: 70px;
+
+            padding: 45px 7% 25px;
+
+            background: #101938;
+
+            color: white;
+
+        }
+
+
+        .footer-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 40px;
+
+            padding-bottom: 30px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.12);
+
+        }
+
+
+        .footer-brand h3 {
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 24px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .footer-brand p {
+
+            color: #aeb7d5;
+
+            font-size: 13px;
+
+            max-width: 400px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .footer-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+            align-items: center;
+
+        }
+
+
+        .footer-links a {
+
+            color: #cbd2ec;
+
+            font-size: 13px;
+
+            transition: .2s;
+
+        }
+
+
+        .footer-links a:hover {
+
+            color: white;
+
+        }
+
+
+        .copyright {
+
+            padding-top: 22px;
+
+            color: #858eae;
+
+            font-size: 12px;
+
+            text-align: center;
+
+        }
+
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .company-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .prepare-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .nav-links a {
+
+                padding: 8px 7px;
+
+                font-size: 10px;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 800px) {
+
+            .nav {
+
+                padding: 12px 5%;
+
+            }
+
+
+            .menu {
+
+                display: block;
+
+                color: #253aab;
+
+            }
+
+
+            .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 82px;
+
+                left: 5%;
+
+                right: 5%;
+
+                background: white;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 15px;
+
+                border-radius: 14px;
+
+                box-shadow:
+                    0 15px 40px rgba(0,0,0,.15);
+
+            }
+
+
+            .nav-links.show {
+
+                display: flex;
+
+            }
+
+
+            .nav-links a {
+
+                text-align: center;
+
+                padding: 12px;
+
+            }
+
+
+            .hero {
+
+                padding: 65px 6%;
+
+            }
+
+
+            .company-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .prepare-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .prepare-section {
+
+                padding: 35px 25px;
+
+            }
+
+
+            .footer-top {
+
+                flex-direction: column;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 500px) {
+
+            .brand-sub {
+
+                display: none;
+
+            }
+
+
+            .brand-main {
+
+                font-size: 18px;
+
+            }
+
+
+            .brand-mark {
+
+                width: 44px;
+
+                height: 44px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 37px;
+
+            }
+
+
+            .section-title h2 {
+
+                font-size: 27px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <!-- =========================================
+         TOP LINE
+    ========================================== -->
+
+    <div class="top-space"></div>
+
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="nav">
+
+
+        <a href="index.html" class="brand">
+
+
+            <div class="brand-mark">
+
+                <img
+                    src="assets/rgukt-logo.png"
+                    alt="RGUKT Logo">
+
+            </div>
+
+
+            <div>
+
+                <div class="brand-main">
+                    RGUKT
+                </div>
+
+                <div class="brand-sub">
+
+                    RAJIV GANDHI UNIVERSITY OF<br>
+                    KNOWLEDGE TECHNOLOGIES
+
+                </div>
+
+            </div>
+
+
+        </a>
+
+
+
+        <div class="nav-links" id="navLinks">
+
+
+            <a href="index.html">
+                HOME
+            </a>
+
+
+            <a href="resources.html">
+                RESOURCES
+            </a>
+
+
+            <a href="about.html">
+                ABOUT
+            </a>
+
+
+            <a href="index.html#preparation">
+                PREPARATION
+            </a>
+
+
+            <a href="companies.html" class="active">
+                COMPANIES
+            </a>
+
+
+            <a href="index.html#contact">
+                CONTACT
+            </a>
+
+
+            <a href="login.html" class="login">
+                STUDENT LOGIN
+            </a>
+
+
+            <a href="register.html" class="register">
+                REGISTER
+            </a>
+
+
+        </div>
+
+
+
+        <button
+            class="menu"
+            onclick="toggleMenu()"
+            type="button">
+
+            ☰
+
+        </button>
+
+
+    </nav>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero">
+
+
+        <div class="hero-badge">
+
+            PLACEMENT OPPORTUNITIES
+
+        </div>
+
+
+        <h1>
+
+            Explore Your
+            <span>Dream Companies</span>
+
+        </h1>
+
+
+        <p>
+
+            Explore major recruiters, understand the skills
+            commonly used in technology roles, and prepare
+            systematically for aptitude, coding and interviews.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         COMPANIES
+    ========================================== -->
+
+    <main class="companies-section">
+
+
+        <div class="section-title">
+
+
+            <div class="mini-tag">
+
+                TOP RECRUITERS
+
+            </div>
+
+
+            <h2>
+                Companies to Prepare For
+            </h2>
+
+
+            <p>
+
+                Select a company to learn about preparation
+                areas and visit its official careers page.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="company-grid">
+
+
+
+            <!-- =====================================
+                 TCS
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    TCS
+                </div>
+
+
+                <h3>
+                    Tata Consultancy Services
+                </h3>
+
+
+                <p>
+
+                    Prepare for software, technology and
+                    graduate opportunities by building
+                    programming, aptitude and communication skills.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>Aptitude</span>
+                    <span>Coding</span>
+                    <span>Interview</span>
+
+                </div>
+
+
+                <a
+                    href="https://www.tcs.com/careers/india"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT TCS CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 INFOSYS
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    INFY
+                </div>
+
+
+                <h3>
+                    Infosys
+                </h3>
+
+
+                <p>
+
+                    Build strong fundamentals in programming,
+                    problem solving, communication and
+                    technical concepts.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>Programming</span>
+                    <span>Reasoning</span>
+                    <span>Technical</span>
+
+                </div>
+
+
+                <a
+                    href="https://www.infosys.com/careers.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT INFOSYS CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 WIPRO
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    W
+                </div>
+
+
+                <h3>
+                    Wipro
+                </h3>
+
+
+                <p>
+
+                    Focus on aptitude, logical reasoning,
+                    coding fundamentals, communication
+                    and interview preparation.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>Aptitude</span>
+                    <span>Logic</span>
+                    <span>Coding</span>
+
+                </div>
+
+
+                <a
+                    href="https://careers.wipro.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT WIPRO CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 ACCENTURE
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    A
+                </div>
+
+
+                <h3>
+                    Accenture
+                </h3>
+
+
+                <p>
+
+                    Develop programming, analytical thinking,
+                    communication and technology skills for
+                    early-career opportunities.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>Technology</span>
+                    <span>Coding</span>
+                    <span>Communication</span>
+
+                </div>
+
+
+                <a
+                    href="https://www.accenture.com/in-en/careers"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT ACCENTURE CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 COGNIZANT
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    C
+                </div>
+
+
+                <h3>
+                    Cognizant
+                </h3>
+
+
+                <p>
+
+                    Strengthen coding fundamentals, aptitude,
+                    technical knowledge and communication
+                    for entry-level technology roles.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>Programming</span>
+                    <span>DBMS</span>
+                    <span>Interview</span>
+
+                </div>
+
+
+                <a
+                    href="https://careers.cognizant.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT COGNIZANT CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 DELOITTE
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    D
+                </div>
+
+
+                <h3>
+                    Deloitte
+                </h3>
+
+
+                <p>
+
+                    Prepare with programming fundamentals,
+                    analytical reasoning, communication,
+                    teamwork and technical knowledge.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>Analytical</span>
+                    <span>Technology</span>
+                    <span>HR</span>
+
+                </div>
+
+
+                <a
+                    href="https://www.deloitte.com/careers"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT DELOITTE CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 AMAZON
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    A
+                </div>
+
+
+                <h3>
+                    Amazon
+                </h3>
+
+
+                <p>
+
+                    Focus strongly on data structures,
+                    algorithms, problem solving,
+                    coding and behavioural interview preparation.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>DSA</span>
+                    <span>Algorithms</span>
+                    <span>Interview</span>
+
+                </div>
+
+
+                <a
+                    href="https://www.amazon.jobs/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT AMAZON JOBS →
+
+                </a>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 MICROSOFT
+            ====================================== -->
+
+            <article class="company-card">
+
+
+                <div class="company-logo">
+                    MS
+                </div>
+
+
+                <h3>
+                    Microsoft
+                </h3>
+
+
+                <p>
+
+                    Develop strong computer science fundamentals,
+                    coding, algorithms, problem solving and
+                    project skills.
+
+                </p>
+
+
+                <div class="company-tags">
+
+                    <span>DSA</span>
+                    <span>Software</span>
+                    <span>Projects</span>
+
+                </div>
+
+
+                <a
+                    href="https://careers.microsoft.com/v2/global/en/students"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="company-button">
+
+                    VISIT MICROSOFT CAREERS →
+
+                </a>
+
+
+            </article>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             PREPARATION GUIDE
+        ========================================== -->
+
+        <section class="prepare-section">
+
+
+            <h2>
+                How to Prepare for Company Placements
+            </h2>
+
+
+            <p>
+
+                Use the RGUKT Placement Preparation Portal
+                to prepare step-by-step before applying
+                for company opportunities.
+
+            </p>
+
+
+
+            <div class="prepare-grid">
+
+
+                <div class="prepare-item">
+
+                    <div class="number">
+                        STEP 01
+                    </div>
+
+                    <h3>
+                        Aptitude
+                    </h3>
+
+                    <p>
+
+                        Practice quantitative aptitude,
+                        logical reasoning and verbal ability.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="prepare-item">
+
+                    <div class="number">
+                        STEP 02
+                    </div>
+
+                    <h3>
+                        Coding
+                    </h3>
+
+                    <p>
+
+                        Practice programming questions,
+                        DSA and SQL.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="prepare-item">
+
+                    <div class="number">
+                        STEP 03
+                    </div>
+
+                    <h3>
+                        Technical Interview
+                    </h3>
+
+                    <p>
+
+                        Revise DBMS, OS, Computer Networks,
+                        OOP and programming concepts.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="prepare-item">
+
+                    <div class="number">
+                        STEP 04
+                    </div>
+
+                    <h3>
+                        HR Interview
+                    </h3>
+
+                    <p>
+
+                        Practice introduction, behavioural
+                        questions and communication.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             NOTICE
+        ========================================== -->
+
+        <div class="notice">
+
+            <strong>Important:</strong>
+
+            Company eligibility criteria, job openings,
+            application deadlines and selection processes
+            can change. Always verify the latest information
+            on the company's official careers website before
+            applying.
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+                <h3>
+                    RGUKT
+                </h3>
+
+
+                <p>
+
+                    RGUKT Placement Preparation Portal —
+                    helping students prepare for aptitude,
+                    coding, interviews and placement opportunities.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-links">
+
+
+                <a href="index.html">
+                    Home
+                </a>
+
+
+                <a href="resources.html">
+                    Resources
+                </a>
+
+
+                <a href="about.html">
+                    About
+                </a>
+
+
+                <a href="index.html#preparation">
+                    Preparation
+                </a>
+
+
+                <a href="companies.html">
+                    Companies
+                </a>
+
+
+                <a href="login.html">
+                    Student Login
+                </a>
+
+
+                <a href="register.html">
+                    Register
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 Rajiv Gandhi University of Knowledge Technologies
+            · Placement Preparation Portal
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        function toggleMenu() {
+
+            const navLinks =
+                document.getElementById("navLinks");
+
+            navLinks.classList.toggle("show");
+
+        }
+
+
+        // Close mobile menu after clicking a link
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(function(link) {
+
+                link.addEventListener(
+                    "click",
+                    function() {
+
+                        document
+                            .getElementById("navLinks")
+                            .classList
+                            .remove("show");
+
+                    }
+                );
+
+            });
+
+
+    </script>
+
+
+</body>
+
+</html>

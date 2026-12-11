@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Interview Questions - RGUKT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f3ea;color:#333}
+.header{background:#8f1719;color:#fff;padding:20px 30px;display:flex;justify-content:space-between;align-items:center}
+.header h1{margin:0;font-size:24px}
+.back-btn{background:#fff;color:#8f1719;border:0;padding:10px 18px;font-weight:bold;cursor:pointer;border-radius:4px}
+.container{max-width:1200px;margin:35px auto;padding:0 20px}
+h2{color:#8f1719;margin-bottom:8px}.description{color:#666;margin-bottom:25px}
+.form-box,.questions-box{background:#fff;border:1px solid #e5ddd0;padding:25px;margin-bottom:25px;border-radius:6px}
+label{display:block;font-weight:bold;margin-top:15px;margin-bottom:6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;font-size:15px;border-radius:4px}
+textarea{min-height:100px;resize:vertical}
+.btn{margin-top:20px;padding:12px 22px;border:0;background:#8f1719;color:#fff;font-weight:bold;cursor:pointer;border-radius:4px}
+.cancel-btn{background:#777;margin-left:10px}
+.question-card{border:1px solid #ddd;padding:20px;margin-bottom:15px;background:#fafafa;border-radius:5px}
+.category-title{color:#8f1719;font-weight:bold;font-size:18px;border-bottom:2px solid #8f1719;padding-bottom:8px;margin:25px 0 15px}
+.category-title:first-child{margin-top:0}.question-card h4{margin:8px 0 12px}.options{line-height:1.8}
+.answer{font-weight:bold;color:green;margin-top:10px;white-space:pre-wrap}
+.edit-btn{background:#555;margin-right:8px}.delete-btn{background:#a00000}
+.message{padding:15px;margin-bottom:20px;background:#fff;border:1px solid #ddd;border-radius:4px}
+.success{color:green;border-color:#b7dfb7;background:#f0fff0}.error{color:#a00000;border-color:#e5aaaa;background:#fff0f0}
+.loading{text-align:center;padding:20px;color:#777}.badge{display:inline-block;background:#8f1719;color:#fff;padding:5px 10px;font-size:12px;border-radius:3px}
+.hidden{display:none!important}
+@media(max-width:600px){.header{flex-direction:column;gap:15px;text-align:center}.container{padding:0 10px}.form-box,.questions-box{padding:15px}.btn{width:100%;margin-left:0;margin-right:0}.cancel-btn{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="header">
+    <h1>RGUKT PLACEMENT PORTAL</h1>
+    <button class="back-btn" onclick="goBack()">← ADMIN PANEL</button>
+</header>
+
+<main class="container">
+    <h2>🎤 Manage Interview Questions</h2>
+    <p class="description">Add, edit and delete HR, Technical, Common and Communication interview questions.</p>
+
+    <div id="message" class="message hidden"></div>
+
+    <div class="form-box">
+        <h3 id="formTitle">➕ Add New Question</h3>
+        <input type="hidden" id="questionId">
+
+        <label for="category">Category</label>
+        <select id="category" onchange="toggleAnswerFields()">
+            <option value="HR">HR</option>
+            <option value="Technical">Technical</option>
+            <option value="Common">Common</option>
+            <option value="Communication">Communication</option>
+        </select>
+
+        <label for="question">Question</label>
+        <textarea id="question" placeholder="Enter interview question"></textarea>
+
+        <!-- HR: FULL ANSWER ONLY -->
+        <div id="hrAnswerField">
+            <label for="hrAnswer">Answer</label>
+            <textarea id="hrAnswer" placeholder="Enter the complete HR answer"></textarea>
+        </div>
+
+        <!-- OTHER CATEGORIES: MCQ -->
+        <div id="mcqFields" class="hidden">
+            <label for="optionA">Option A</label>
+            <input id="optionA" type="text" placeholder="Enter option A">
+
+            <label for="optionB">Option B</label>
+            <input id="optionB" type="text" placeholder="Enter option B">
+
+            <label for="optionC">Option C</label>
+            <input id="optionC" type="text" placeholder="Enter option C">
+
+            <label for="optionD">Option D</label>
+            <input id="optionD" type="text" placeholder="Enter option D">
+
+            <label for="correctAnswer">Correct Answer</label>
+            <select id="correctAnswer">
+                <option value="">Select correct answer</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+        </div>
+
+        <button class="btn" id="saveBtn" onclick="saveQuestion()">ADD QUESTION</button>
+        <button class="btn cancel-btn hidden" id="cancelBtn" onclick="cancelEdit()">CANCEL</button>
+    </div>
+
+    <div class="questions-box">
+        <h3>📚 Existing Interview Questions</h3>
+        <div id="questionsList"><div class="loading">Loading questions...</div></div>
+    </div>
+</main>
+
+<script>
+if (localStorage.getItem("rgukt_admin") !== "true") {
+    window.location.href = "admin_login.html";
+}
+
+const adminToken = localStorage.getItem("rgukt_admin_token");
+const messageBox = document.getElementById("message");
+const questionsList = document.getElementById("questionsList");
+const categories = ["HR", "Technical", "Common", "Communication"];
+
+function esc(value) {
+    const div = document.createElement("div");
+    div.textContent = value == null ? "" : String(value);
+    return div.innerHTML;
+}
+
+function getOptions(value) {
+    if (Array.isArray(value)) return value;
+    if (typeof value === "string") {
+        try {
+            const parsed = JSON.parse(value);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            return [];
+        }
+    }
+    return [];
+}
+
+function showMessage(text, type = "success") {
+    messageBox.textContent = text;
+    messageBox.className = "message " + type;
+    messageBox.classList.remove("hidden");
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function goBack() {
+    window.location.href = "admin_panel.html";
+}
+
+function toggleAnswerFields() {
+    const category = document.getElementById("category").value;
+    const hrAnswerField = document.getElementById("hrAnswerField");
+    const mcqFields = document.getElementById("mcqFields");
+
+    if (category === "HR") {
+        hrAnswerField.classList.remove("hidden");
+        mcqFields.classList.add("hidden");
+    } else {
+        hrAnswerField.classList.add("hidden");
+        mcqFields.classList.remove("hidden");
+    }
+}
+
+async function loadQuestions() {
+    questionsList.innerHTML = '<div class="loading">Loading questions...</div>';
+
+    try {
+        const response = await fetch("/api/admin/interview", {
+            headers: {"X-Admin-Token": adminToken}
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to load questions.");
+        }
+
+        displayQuestions(data.questions || []);
+    } catch (error) {
+        questionsList.innerHTML = '<div class="message error">❌ ' + esc(error.message) + '</div>';
+    }
+}
+
+function displayQuestions(questions) {
+    questionsList.innerHTML = "";
+
+    categories.forEach(category => {
+        const list = questions.filter(q => q.category === category);
+        const section = document.createElement("section");
+
+        section.innerHTML =
+            '<div class="category-title">' + esc(category) +
+            ' <span>(' + list.length + ' Questions)</span></div>';
+
+        if (list.length === 0) {
+            section.innerHTML += '<div class="message">No questions in this category.</div>';
+            questionsList.appendChild(section);
+            return;
+        }
+
+        list.forEach((q, index) => {
+            const options = getOptions(q.options);
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            let html =
+                '<span class="badge">' + esc(category) + '</span>' +
+                '<h4>Question ' + (index + 1) + ': ' + esc(q.question) + '</h4>';
+
+            if (category === "HR") {
+                html +=
+                    '<div class="answer"><strong>Answer:</strong><br>' +
+                    esc(q.answer || "") + '</div>';
+            } else {
+                html +=
+                    '<div class="options">' +
+                    '<div><strong>A.</strong> ' + esc(options[0] || "") + '</div>' +
+                    '<div><strong>B.</strong> ' + esc(options[1] || "") + '</div>' +
+                    '<div><strong>C.</strong> ' + esc(options[2] || "") + '</div>' +
+                    '<div><strong>D.</strong> ' + esc(options[3] || "") + '</div>' +
+                    '</div>' +
+                    '<div class="answer">Correct Answer: ' + esc(q.answer || "") + '</div>';
+            }
+
+            html +=
+                '<button class="btn edit-btn" onclick="editQuestion(' + q.id + ')">EDIT</button>' +
+                '<button class="btn delete-btn" onclick="deleteQuestion(' + q.id + ')">DELETE</button>';
+
+            card.innerHTML = html;
+            section.appendChild(card);
+        });
+
+        questionsList.appendChild(section);
+    });
+}
+
+async function saveQuestion() {
+    const id = document.getElementById("questionId").value.trim();
+    const category = document.getElementById("category").value.trim();
+    const question = document.getElementById("question").value.trim();
+
+    let options = [];
+    let answer = "";
+
+    if (!question) {
+        showMessage("❌ Please enter the question.", "error");
+        return;
+    }
+
+    if (category === "HR") {
+        answer = document.getElementById("hrAnswer").value.trim();
+
+        if (!answer) {
+            showMessage("❌ Please enter the HR answer.", "error");
+            return;
+        }
+
+        options = [];
+    } else {
+        options = [
+            document.getElementById("optionA").value.trim(),
+            document.getElementById("optionB").value.trim(),
+            document.getElementById("optionC").value.trim(),
+            document.getElementById("optionD").value.trim()
+        ];
+
+        answer = document.getElementById("correctAnswer").value;
+
+        if (options.some(option => !option)) {
+            showMessage("❌ Please provide all 4 options.", "error");
+            return;
+        }
+
+        if (!answer) {
+            showMessage("❌ Please select the correct answer.", "error");
+            return;
+        }
+    }
+
+    const payload = {category, question, options, answer};
+    const url = id ? "/api/admin/interview/" + id : "/api/admin/interview";
+    const method = id ? "PUT" : "POST";
+
+    try {
+        const response = await fetch(url, {
+            method,
+            headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Token": adminToken
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to save question.");
+        }
+
+        showMessage("✅ " + (data.message || "Question added successfully!"), "success");
+        cancelEdit();
+
+        // Immediately reload the list so the new question appears below.
+        await loadQuestions();
+    } catch (error) {
+        console.error("SAVE INTERVIEW ERROR:", error);
+        showMessage("❌ " + error.message, "error");
+    }
+}
+
+async function editQuestion(id) {
+    try {
+        const response = await fetch("/api/admin/interview/" + id, {
+            headers: {"X-Admin-Token": adminToken}
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to load question.");
+        }
+
+        const q = data.question;
+        const options = getOptions(q.options);
+
+        document.getElementById("formTitle").textContent = "✏️ Edit Interview Question";
+        document.getElementById("questionId").value = q.id;
+        document.getElementById("category").value = q.category;
+        document.getElementById("question").value = q.question || "";
+        document.getElementById("hrAnswer").value = "";
+        document.getElementById("optionA").value = options[0] || "";
+        document.getElementById("optionB").value = options[1] || "";
+        document.getElementById("optionC").value = options[2] || "";
+        document.getElementById("optionD").value = options[3] || "";
+        document.getElementById("correctAnswer").value = q.answer || "";
+
+        if (q.category === "HR") {
+            document.getElementById("hrAnswer").value = q.answer || "";
+        }
+
+        document.getElementById("saveBtn").textContent = "UPDATE QUESTION";
+        document.getElementById("cancelBtn").classList.remove("hidden");
+        toggleAnswerFields();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    } catch (error) {
+        showMessage("❌ " + error.message, "error");
+    }
+}
+
+async function deleteQuestion(id) {
+    if (!confirm("Delete this interview question?")) return;
+
+    try {
+        const response = await fetch("/api/admin/interview/" + id, {
+            method: "DELETE",
+            headers: {"X-Admin-Token": adminToken}
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to delete question.");
+        }
+
+        showMessage("✅ " + data.message, "success");
+        await loadQuestions();
+    } catch (error) {
+        showMessage("❌ " + error.message, "error");
+    }
+}
+
+function cancelEdit() {
+    document.getElementById("formTitle").textContent = "➕ Add New Question";
+    document.getElementById("questionId").value = "";
+    document.getElementById("question").value = "";
+    document.getElementById("hrAnswer").value = "";
+    document.getElementById("optionA").value = "";
+    document.getElementById("optionB").value = "";
+    document.getElementById("optionC").value = "";
+    document.getElementById("optionD").value = "";
+    document.getElementById("correctAnswer").value = "";
+    document.getElementById("saveBtn").textContent = "ADD QUESTION";
+    document.getElementById("cancelBtn").classList.add("hidden");
+    toggleAnswerFields();
+}
+
+toggleAnswerFields();
+loadQuestions();
+</script>
+</body>
+</html>

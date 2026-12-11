@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration - RGUKT</title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: "Inter", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(37, 99, 235, 0.35),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(124, 58, 237, 0.35),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #111827,
+                    #1e1b4b
+                );
+
+            color: #ffffff;
+        }
+
+
+        .page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+
+        .register-card {
+
+            width: 100%;
+
+            max-width: 720px;
+
+            background: #ffffff;
+
+            color: #1f2937;
+
+            border-radius: 18px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.35);
+        }
+
+
+        .logo {
+
+            text-align: center;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            color: #d4a017;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .title {
+
+            text-align: center;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 32px;
+
+            font-weight: 800;
+
+            color: #991b1b;
+
+            margin-bottom: 8px;
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #4b5563;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group.full {
+
+            grid-column: 1 / -1;
+        }
+
+
+        label {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #374151;
+
+            margin-bottom: 7px;
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding: 0 14px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            font-family: "Inter", sans-serif;
+
+            font-size: 14px;
+
+            outline: none;
+        }
+
+
+        input::placeholder {
+
+            color: #9ca3af;
+
+            opacity: 1;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 99, 235, 0.12);
+        }
+
+
+        /* PASSWORD */
+
+        .password-wrapper {
+
+            position: relative;
+
+            width: 100%;
+        }
+
+
+        .password-wrapper input {
+
+            padding-right: 50px;
+        }
+
+
+        .eye-btn {
+
+            position: absolute;
+
+            right: 5px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 40px !important;
+
+            height: 40px !important;
+
+            padding: 0 !important;
+
+            margin: 0 !important;
+
+            background: transparent !important;
+
+            border: none !important;
+
+            color: #64748b !important;
+
+            box-shadow: none !important;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .eye-btn:hover {
+
+            transform: translateY(-50%) !important;
+
+            background: #f1f5f9 !important;
+
+            color: #2563eb !important;
+
+            box-shadow: none !important;
+        }
+
+
+        /* SEND OTP */
+
+        .otp-button {
+
+            width: 100%;
+
+            height: 48px;
+
+            margin-top: 20px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f766e,
+                    #0891b2
+                );
+
+            color: white;
+
+            font-family: "Poppins", sans-serif;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        .otp-button:hover {
+
+            box-shadow:
+                0 8px 20px
+                rgba(8, 145, 178, .25);
+        }
+
+
+        .otp-button:disabled {
+
+            opacity: .6;
+
+            cursor: not-allowed;
+        }
+
+
+        /* OTP AREA */
+
+        .otp-area {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+        }
+
+
+        .otp-area.show {
+
+            display: block;
+        }
+
+
+        .otp-title {
+
+            color: #1e293b;
+
+            font-family: "Poppins", sans-serif;
+
+            font-weight: 700;
+
+            font-size: 15px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .otp-info {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 15px;
+        }
+
+
+        .otp-input {
+
+            letter-spacing: 5px;
+
+            text-align: center;
+
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+
+        /* REGISTER */
+
+        .register-btn {
+
+            width: 100%;
+
+            height: 50px;
+
+            margin-top: 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: #ffffff;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .register-btn:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(37, 99, 235, 0.25);
+        }
+
+
+        .register-btn:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* MESSAGE */
+
+        .message {
+
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 12px 15px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            text-align: center;
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            border: 1px solid #86efac;
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border: 1px solid #fca5a5;
+        }
+
+
+        /* DEMO OTP */
+
+        .demo-otp {
+
+            display: none;
+
+            margin-top: 12px;
+
+            padding: 12px;
+
+            background: #fef3c7;
+
+            color: #92400e;
+
+            border: 1px solid #fcd34d;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+
+        .demo-otp.show {
+
+            display: block;
+        }
+
+
+        /* LINKS */
+
+        .bottom-text {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #4b5563;
+
+            font-size: 14px;
+        }
+
+
+        .bottom-text a {
+
+            color: #2563eb;
+
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+
+        .bottom-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .home-link {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 15px;
+
+            color: #991b1b;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+
+        .home-link:hover {
+
+            color: #7f1d1d;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .register-card {
+
+                padding: 25px 20px;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-group.full {
+
+                grid-column: auto;
+            }
+
+
+            .title {
+
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <div class="register-card">
+
+
+        <!-- =====================================
+             LOGO
+        ====================================== -->
+
+        <div class="logo">
+
+            RGUKT PLACEMENT PORTAL
+
+        </div>
+
+
+        <!-- =====================================
+             TITLE
+        ====================================== -->
+
+        <h1 class="title">
+
+            Student Registration
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Create your account to begin placement preparation.
+
+        </p>
+
+
+        <!-- =====================================
+             REGISTRATION FORM
+        ====================================== -->
+
+        <form id="registerForm">
+
+
+            <div class="form-grid">
+
+
+                <!-- FULL NAME -->
+
+                <div class="form-group full">
+
+                    <label for="fullName">
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ROLL NUMBER -->
+
+                <div class="form-group">
+
+                    <label for="rollNumber">
+
+                        Roll Number
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="rollNumber"
+                        placeholder="Enter roll number"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email
+
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MOBILE -->
+
+                <div class="form-group">
+
+                    <label for="mobile">
+
+                        Mobile Number
+
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        placeholder="Enter 10-digit mobile number"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="form-group">
+
+                    <label for="department">
+
+                        Department
+
+                    </label>
+
+                    <select
+                        id="department"
+                        required
+                    >
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option value="CSE">
+                            CSE
+                        </option>
+
+                        <option value="ECE">
+                            ECE
+                        </option>
+
+                        <option value="EEE">
+                            EEE
+                        </option>
+
+                        <option value="ME">
+                            ME
+                        </option>
+
+                        <option value="CE">
+                            CE
+                        </option>
+
+                        <option value="CHEM">
+                            CHEM
+                        </option>
+
+                        <option value="MME">
+                            MME
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- YEAR -->
+
+                <div class="form-group">
+
+                    <label for="year">
+
+                        Year
+
+                    </label>
+
+                    <select
+                        id="year"
+                        required
+                    >
+
+                        <option value="">
+                            Select Year
+                        </option>
+
+                        <option value="1">
+                            1st Year
+                        </option>
+
+                        <option value="2">
+                            2nd Year
+                        </option>
+
+                        <option value="3">
+                            3rd Year
+                        </option>
+
+                        <option value="4">
+                            4th Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            id="eyePassword"
+                            onclick="togglePassword(
+                                'password',
+                                'eyePassword'
+                            )"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+
+                        Confirm Password
+
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            id="eyeConfirmPassword"
+                            onclick="togglePassword(
+                                'confirmPassword',
+                                'eyeConfirmPassword'
+                            )"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================
+                 SEND REGISTRATION OTP
+            ================================== -->
+
+            <button
+                type="button"
+                class="otp-button"
+                id="sendRegisterOtpBtn"
+                onclick="sendRegistrationOTP()"
+            >
+
+                SEND REGISTRATION OTP
+
+            </button>
+
+
+            <!-- =================================
+                 OTP AREA
+            ================================== -->
+
+            <div
+                class="otp-area"
+                id="otpArea"
+            >
+
+                <div class="otp-title">
+
+                    Verify Your Registration
+
+                </div>
+
+
+                <div class="otp-info">
+
+                    An OTP has been generated for your
+                    registered email/mobile number.
+                    Enter the OTP below to complete
+                    your registration.
+
+                </div>
+
+
+                <label for="registrationOtp">
+
+                    Enter Registration OTP
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="registrationOtp"
+                    class="otp-input"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    placeholder="------"
+                >
+
+            </div>
+
+
+            <!-- =================================
+                 DEMO OTP
+            ================================== -->
+
+            <div
+                class="demo-otp"
+                id="demoOtp"
+            ></div>
+
+
+            <!-- =================================
+                 CREATE ACCOUNT
+            ================================== -->
+
+            <button
+                type="submit"
+                class="register-btn"
+                id="registerBtn"
+                disabled
+            >
+
+                VERIFY OTP & CREATE ACCOUNT
+
+            </button>
+
+
+        </form>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <!-- LOGIN -->
+
+        <div class="bottom-text">
+
+            Already have an account?
+
+            <a href="login.html">
+
+                Student Login
+
+            </a>
+
+        </div>
+
+
+        <!-- HOME -->
+
+        <a
+            href="index.html"
+            class="home-link"
+        >
+
+            ← Back to Home
+
+        </a>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* =================================================
+   GLOBAL
+================================================= */
+
+let registrationOtpSent = false;
+
+
+
+/* =================================================
+   SHOW / HIDE PASSWORD
+================================================= */
+
+function togglePassword(inputId, buttonId) {
+
+
+    const input =
+        document.getElementById(inputId);
+
+
+    const button =
+        document.getElementById(buttonId);
+
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        button.textContent = "🙈";
+
+        button.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+    }
+
+    else {
+
+        input.type = "password";
+
+        button.textContent = "👁️";
+
+        button.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+
+
+/* =================================================
+   SHOW MESSAGE
+================================================= */
+
+function showMessage(text, type) {
+
+
+    const message =
+        document.getElementById("message");
+
+
+    message.textContent = text;
+
+
+    message.className =
+        "message " + type;
+
+}
+
+
+
+/* =================================================
+   GET FORM DATA
+================================================= */
+
+function getRegistrationData() {
+
+
+    return {
+
+        full_name:
+            document
+                .getElementById("fullName")
+                .value
+                .trim(),
+
+        roll_number:
+            document
+                .getElementById("rollNumber")
+                .value
+                .trim(),
+
+        email:
+            document
+                .getElementById("email")
+                .value
+                .trim(),
+
+        mobile:
+            document
+                .getElementById("mobile")
+                .value
+                .trim(),
+
+        department:
+            document
+                .getElementById("department")
+                .value,
+
+        year:
+            document
+                .getElementById("year")
+                .value,
+
+        password:
+            document
+                .getElementById("password")
+                .value,
+
+        confirm_password:
+            document
+                .getElementById("confirmPassword")
+                .value
+
+    };
+
+}
+
+
+
+/* =================================================
+   VALIDATE FORM
+================================================= */
+
+function validateRegistrationForm() {
+
+
+    const data =
+        getRegistrationData();
+
+
+    if (!data.full_name) {
+
+        showMessage(
+            "Please enter your full name.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!data.roll_number) {
+
+        showMessage(
+            "Please enter your roll number.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!data.email) {
+
+        showMessage(
+            "Please enter your email.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!data.mobile) {
+
+        showMessage(
+            "Please enter your mobile number.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!/^[0-9]{10}$/.test(data.mobile)) {
+
+        showMessage(
+            "Please enter a valid 10-digit mobile number.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!data.department) {
+
+        showMessage(
+            "Please select your department.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!data.year) {
+
+        showMessage(
+            "Please select your year.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (!data.password) {
+
+        showMessage(
+            "Please create a password.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (data.password.length < 6) {
+
+        showMessage(
+            "Password must contain at least 6 characters.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    if (
+        data.password !==
+        data.confirm_password
+    ) {
+
+        showMessage(
+            "Passwords do not match.",
+            "error"
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+
+/* =================================================
+   SEND REGISTRATION OTP
+================================================= */
+
+async function sendRegistrationOTP() {
+
+
+    /* ---------------------------------------------
+       Validate details first
+    --------------------------------------------- */
+
+    if (!validateRegistrationForm()) {
+
+        return;
+
+    }
+
+
+    const data =
+        getRegistrationData();
+
+
+    const button =
+        document.getElementById(
+            "sendRegisterOtpBtn"
+        );
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "GENERATING OTP...";
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/api/send-register-otp",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        email:
+                            data.email,
+
+                        mobile:
+                            data.mobile
+
+                    })
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "REGISTRATION OTP RESPONSE:",
+            result
+        );
+
+
+        /* -----------------------------------------
+           SUCCESS
+        ----------------------------------------- */
+
+        if (
+            response.ok &&
+            result.success === true
+        ) {
+
+
+            registrationOtpSent = true;
+
+
+            showMessage(
+
+                result.message ||
+                "Registration OTP generated successfully. Check your email.",
+
+                "success"
+
+            );
+
+
+            /* -------------------------------------
+               SHOW OTP AREA
+            ------------------------------------- */
+
+            document
+                .getElementById("otpArea")
+                .classList
+                .add("show");
+
+
+            /* -------------------------------------
+               SHOW DEMO OTP IF BACKEND RETURNS IT
+            ------------------------------------- */
+
+            if (result.demo_otp) {
+
+
+                const demo =
+                    document.getElementById(
+                        "demoOtp"
+                    );
+
+
+                demo.textContent =
+                    "Demo Registration OTP: " +
+                    result.demo_otp;
+
+
+                demo.classList.add("show");
+
+
+                document
+                    .getElementById(
+                        "registrationOtp"
+                    )
+                    .value =
+                        result.demo_otp;
+
+            }
+
+
+            /* -------------------------------------
+               ENABLE REGISTER BUTTON
+            ------------------------------------- */
+
+            document
+                .getElementById("registerBtn")
+                .disabled = false;
+
+
+            /* -------------------------------------
+               FOCUS OTP
+            ------------------------------------- */
+
+            document
+                .getElementById(
+                    "registrationOtp"
+                )
+                .focus();
+
+        }
+
+        else {
+
+
+            showMessage(
+
+                result.error ||
+                result.message ||
+                "Could not generate registration OTP.",
+
+                "error"
+
+            );
+
+        }
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(
+            "REGISTRATION OTP ERROR:",
+            error
+        );
+
+
+        showMessage(
+
+            "Cannot connect to Flask server. Make sure Flask is running.",
+
+            "error"
+
+        );
+
+    }
+
+
+    button.disabled = false;
+
+    button.textContent =
+        "SEND REGISTRATION OTP";
+
+}
+
+
+
+/* =================================================
+   COMPLETE REGISTRATION
+================================================= */
+
+document
+    .getElementById("registerForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+
+            event.preventDefault();
+
+
+            /* -------------------------------------
+               OTP MUST BE SENT FIRST
+            ------------------------------------- */
+
+            if (!registrationOtpSent) {
+
+                showMessage(
+
+                    "Please click SEND REGISTRATION OTP first.",
+
+                    "error"
+
+                );
+
+                return;
+
+            }
+
+
+            /* -------------------------------------
+               VALIDATE FORM
+            ------------------------------------- */
+
+            if (!validateRegistrationForm()) {
+
+                return;
+
+            }
+
+
+            const data =
+                getRegistrationData();
+
+
+            const otp =
+                document
+                    .getElementById(
+                        "registrationOtp"
+                    )
+                    .value
+                    .trim();
+
+
+            /* -------------------------------------
+               CHECK OTP
+            ------------------------------------- */
+
+            if (!otp) {
+
+                showMessage(
+
+                    "Please enter the registration OTP.",
+
+                    "error"
+
+                );
+
+                return;
+
+            }
+
+
+            if (!/^[0-9]{6}$/.test(otp)) {
+
+                showMessage(
+
+                    "OTP must contain 6 digits.",
+
+                    "error"
+
+                );
+
+                return;
+
+            }
+
+
+            const registerButton =
+                document.getElementById(
+                    "registerBtn"
+                );
+
+
+            registerButton.disabled = true;
+
+            registerButton.textContent =
+                "VERIFYING OTP...";
+
+
+            try {
+
+
+                /* =================================
+                   SEND COMPLETE REGISTRATION
+                ================================= */
+
+                const response =
+                    await fetch(
+                        "/api/register",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body: JSON.stringify({
+
+                                full_name:
+                                    data.full_name,
+
+                                roll_number:
+                                    data.roll_number,
+
+                                email:
+                                    data.email,
+
+                                mobile:
+                                    data.mobile,
+
+                                department:
+                                    data.department,
+
+                                year:
+                                    data.year,
+
+                                password:
+                                    data.password,
+
+                                otp:
+                                    otp
+
+                            })
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                console.log(
+                    "REGISTRATION RESPONSE:",
+                    result
+                );
+
+
+                /* =================================
+                   SUCCESS
+                ================================= */
+
+                if (
+                    response.ok &&
+                    result.success === true
+                ) {
+
+
+                    showMessage(
+
+                        "Registration successful! Redirecting to Student Login...",
+
+                        "success"
+
+                    );
+
+
+                    console.log(
+                        "STUDENT REGISTERED SUCCESSFULLY"
+                    );
+
+
+                    /*
+                     * Wait a little so the user
+                     * can see success message.
+                     */
+
+                    setTimeout(
+
+                        function() {
+
+                            window.location.href =
+                                "login.html";
+
+                        },
+
+                        1500
+
+                    );
+
+                }
+
+
+                /* =================================
+                   DUPLICATE
+                ================================= */
+
+                else if (
+                    response.status === 409
+                ) {
+
+
+                    showMessage(
+
+                        result.error ||
+                        "Roll number or email already registered.",
+
+                        "error"
+
+                    );
+
+                }
+
+
+                /* =================================
+                   INVALID OTP
+                ================================= */
+
+                else if (
+                    response.status === 401
+                ) {
+
+
+                    showMessage(
+
+                        result.error ||
+                        "Incorrect OTP.",
+
+                        "error"
+
+                    );
+
+                }
+
+
+                /* =================================
+                   OTHER ERROR
+                ================================= */
+
+                else {
+
+
+                    showMessage(
+
+                        result.error ||
+                        result.message ||
+                        "Registration failed.",
+
+                        "error"
+
+                    );
+
+                }
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(
+                    "REGISTRATION ERROR:",
+                    error
+                );
+
+
+                showMessage(
+
+                    "Cannot connect to Flask server. Make sure Flask is running.",
+
+                    "error"
+
+                );
+
+            }
+
+
+            registerButton.disabled = false;
+
+            registerButton.textContent =
+                "VERIFY OTP & CREATE ACCOUNT";
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

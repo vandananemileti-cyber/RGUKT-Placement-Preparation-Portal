@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login - RGUKT</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            font-family: "Inter", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(37, 99, 235, .35),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(124, 58, 237, .35),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #111827,
+                    #1e1b4b
+                );
+        }
+
+
+        .login-card {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,.35);
+        }
+
+
+        .logo {
+
+            text-align: center;
+
+            color: #d4a017;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 15px;
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            color: #991b1b;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .description {
+
+            text-align: center;
+
+            color: #4b5563;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 14px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+            color: #111827;
+
+            background: white;
+
+            font-size: 14px;
+
+            outline: none;
+        }
+
+
+        input::placeholder {
+
+            color: #9ca3af;
+
+            opacity: 1;
+        }
+
+
+        input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37,99,235,.12);
+        }
+
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        button {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            font-family: "Poppins", sans-serif;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        button:disabled {
+
+            opacity: .6;
+
+            cursor: not-allowed;
+        }
+
+
+        .otp-area {
+
+            display: none;
+
+            margin-top: 20px;
+        }
+
+
+        .otp-area.show {
+
+            display: block;
+        }
+
+
+        .message {
+
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            color: #166534;
+
+            background: #dcfce7;
+
+            border: 1px solid #86efac;
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            color: #991b1b;
+
+            background: #fee2e2;
+
+            border: 1px solid #fca5a5;
+        }
+
+
+        .demo-otp {
+
+            display: none;
+
+            margin-top: 12px;
+
+            padding: 10px;
+
+            background: #fef3c7;
+
+            color: #92400e;
+
+            border-radius: 7px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+
+        .demo-otp.show {
+
+            display: block;
+        }
+
+
+        .links {
+
+            margin-top: 25px;
+
+            text-align: center;
+        }
+
+
+        .links a {
+
+            display: block;
+
+            margin-top: 12px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        .links a:hover {
+
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-card">
+
+
+    <!-- =====================================
+         LOGO
+    ====================================== -->
+
+    <div class="logo">
+
+        RGUKT PLACEMENT PORTAL
+
+    </div>
+
+
+    <!-- =====================================
+         TITLE
+    ====================================== -->
+
+    <h1>
+
+        Student Login
+
+    </h1>
+
+
+    <p class="description">
+
+        Enter your registered email or mobile number
+        to receive an OTP.
+
+    </p>
+
+
+    <!-- =====================================
+         EMAIL / MOBILE
+    ====================================== -->
+
+    <div class="form-group">
+
+        <label for="login">
+
+            Email / Mobile Number
+
+        </label>
+
+        <input
+            type="text"
+            id="login"
+            placeholder="Enter registered email or mobile number"
+            autocomplete="username"
+        >
+
+    </div>
+
+
+    <!-- =====================================
+         SEND OTP
+    ====================================== -->
+
+    <button
+        id="sendOtpBtn"
+        type="button"
+        onclick="sendOTP()"
+    >
+
+        SEND OTP
+
+    </button>
+
+
+    <!-- =====================================
+         OTP AREA
+    ====================================== -->
+
+    <div
+        class="otp-area"
+        id="otpArea"
+    >
+
+        <div class="form-group">
+
+            <label for="otp">
+
+                Enter OTP
+
+            </label>
+
+            <input
+                type="text"
+                id="otp"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                placeholder="Enter 6-digit OTP"
+            >
+
+        </div>
+
+
+        <button
+            id="verifyOtpBtn"
+            type="button"
+            onclick="verifyOTP()"
+        >
+
+            VERIFY OTP
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         DEMO OTP
+    ====================================== -->
+
+    <div
+        id="demoOtp"
+        class="demo-otp"
+    ></div>
+
+
+    <!-- =====================================
+         MESSAGE
+    ====================================== -->
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <!-- =====================================
+         LINKS
+    ====================================== -->
+
+    <div class="links">
+
+        <a href="register.html">
+
+            Don't have an account? Register
+
+        </a>
+
+
+        <a href="index.html">
+
+            ← Back to Home
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =================================================
+   CURRENT LOGIN
+================================================= */
+
+let currentLogin = "";
+
+
+
+/* =================================================
+   SHOW MESSAGE
+================================================= */
+
+function showMessage(text, type) {
+
+    const message =
+        document.getElementById("message");
+
+
+    message.textContent = text;
+
+
+    message.className =
+        "message " + type;
+}
+
+
+
+/* =================================================
+   SEND OTP
+================================================= */
+
+async function sendOTP() {
+
+
+    const loginInput =
+        document.getElementById("login");
+
+
+    const login =
+        loginInput.value.trim();
+
+
+    /* ---------------------------------------------
+       VALIDATE LOGIN
+    --------------------------------------------- */
+
+    if (!login) {
+
+        showMessage(
+            "Please enter your email or mobile number.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    /* ---------------------------------------------
+       SAVE CURRENT LOGIN
+    --------------------------------------------- */
+
+    currentLogin = login;
+
+
+    const button =
+        document.getElementById("sendOtpBtn");
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "SENDING OTP...";
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/api/send-otp",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        login: login
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "SEND OTP RESPONSE:",
+            data
+        );
+
+
+        /* -----------------------------------------
+           SUCCESS
+        ----------------------------------------- */
+
+        if (
+            response.ok &&
+            data.success !== false
+        ) {
+
+
+            showMessage(
+
+                data.message ||
+                "OTP sent successfully.",
+
+                "success"
+
+            );
+
+
+            /* -------------------------------------
+               SHOW OTP AREA
+            ------------------------------------- */
+
+            document
+                .getElementById("otpArea")
+                .classList
+                .add("show");
+
+
+            /* -------------------------------------
+               DEMO OTP
+            ------------------------------------- */
+
+            if (data.demo_otp) {
+
+
+                const demo =
+                    document.getElementById(
+                        "demoOtp"
+                    );
+
+
+                demo.textContent =
+                    "Demo OTP: " +
+                    data.demo_otp;
+
+
+                demo.classList.add("show");
+
+
+                /*
+                 * Automatically put demo OTP
+                 * into OTP input.
+                 */
+
+                document
+                    .getElementById("otp")
+                    .value =
+                        data.demo_otp;
+
+            }
+
+
+            /* -------------------------------------
+               FOCUS OTP
+            ------------------------------------- */
+
+            document
+                .getElementById("otp")
+                .focus();
+
+        }
+
+
+        /* -----------------------------------------
+           ERROR
+        ----------------------------------------- */
+
+        else {
+
+
+            showMessage(
+
+                data.error ||
+                "Could not send OTP.",
+
+                "error"
+
+            );
+
+        }
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(
+            "SEND OTP ERROR:",
+            error
+        );
+
+
+        showMessage(
+
+            "Cannot connect to Flask server.",
+
+            "error"
+
+        );
+
+    }
+
+
+    button.disabled = false;
+
+    button.textContent =
+        "SEND OTP";
+
+}
+
+
+
+/* =================================================
+   VERIFY OTP
+================================================= */
+
+async function verifyOTP() {
+
+
+    const otpInput =
+        document.getElementById("otp");
+
+
+    const otp =
+        otpInput.value.trim();
+
+
+    /* ---------------------------------------------
+       CHECK LOGIN
+    --------------------------------------------- */
+
+    if (!currentLogin) {
+
+
+        showMessage(
+
+            "Please request OTP first.",
+
+            "error"
+
+        );
+
+
+        return;
+
+    }
+
+
+    /* ---------------------------------------------
+       CHECK OTP
+    --------------------------------------------- */
+
+    if (!otp) {
+
+
+        showMessage(
+
+            "Please enter OTP.",
+
+            "error"
+
+        );
+
+
+        return;
+
+    }
+
+
+    const button =
+        document.getElementById(
+            "verifyOtpBtn"
+        );
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "VERIFYING...";
+
+
+    try {
+
+
+        /* =========================================
+           SEND OTP TO FLASK
+        ========================================= */
+
+        const response =
+            await fetch(
+                "/api/verify-otp",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        login:
+                            currentLogin,
+
+                        otp:
+                            otp
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "VERIFY OTP RESPONSE:",
+            data
+        );
+
+
+        /* =========================================
+           LOGIN SUCCESS
+        ========================================= */
+
+        if (
+            response.ok &&
+            data.success === true
+        ) {
+
+
+            /*
+             * IMPORTANT:
+             *
+             * Flask returns the actual
+             * student record from MySQL:
+             *
+             * data.student
+             */
+
+            const student =
+                data.student;
+
+
+            /* -------------------------------------
+               CHECK STUDENT OBJECT
+            ------------------------------------- */
+
+            if (!student) {
+
+
+                console.error(
+                    "No student object received:",
+                    data
+                );
+
+
+                showMessage(
+
+                    "Student information was not received from the server.",
+
+                    "error"
+
+                );
+
+
+                return;
+
+            }
+
+
+            /* =====================================
+               DISPLAY IN CONSOLE
+            ===================================== */
+
+            console.log(
+                "ACTUAL LOGGED-IN STUDENT:",
+                student
+            );
+
+
+            console.log(
+                "Student ID:",
+                student.id
+            );
+
+
+            console.log(
+                "Student Name:",
+                student.full_name
+            );
+
+
+            console.log(
+                "Roll Number:",
+                student.roll_number
+            );
+
+
+            console.log(
+                "Email:",
+                student.email
+            );
+
+
+            console.log(
+                "Mobile:",
+                student.mobile
+            );
+
+
+            console.log(
+                "Department:",
+                student.department
+            );
+
+
+            console.log(
+                "Year:",
+                student.year
+            );
+
+
+
+            /* =====================================
+               SAVE COMPLETE STUDENT OBJECT
+            ===================================== */
+
+            localStorage.setItem(
+
+                "rgukt_student",
+
+                JSON.stringify(student)
+
+            );
+
+
+            /*
+             * IMPORTANT:
+             *
+             * We are NOT storing:
+             *
+             * Student 4
+             * N200004
+             * student_4@rgukt.ac.in
+             *
+             * The actual MySQL student returned
+             * by Flask is being stored.
+             */
+
+
+            /* =====================================
+               OPTIONAL INDIVIDUAL VALUES
+            ===================================== */
+
+            localStorage.setItem(
+                "student_id",
+                student.id || ""
+            );
+
+
+            localStorage.setItem(
+                "student_name",
+                student.full_name || ""
+            );
+
+
+            localStorage.setItem(
+                "student_roll_number",
+                student.roll_number || ""
+            );
+
+
+            localStorage.setItem(
+                "student_email",
+                student.email || ""
+            );
+
+
+            localStorage.setItem(
+                "student_mobile",
+                student.mobile || ""
+            );
+
+
+            localStorage.setItem(
+                "student_department",
+                student.department || ""
+            );
+
+
+            localStorage.setItem(
+                "student_year",
+                student.year || ""
+            );
+
+
+            /* =====================================
+               SUCCESS MESSAGE
+            ===================================== */
+
+            showMessage(
+
+                "Login successful! Opening dashboard...",
+
+                "success"
+
+            );
+
+
+            /* =====================================
+               OPEN DASHBOARD
+            ===================================== */
+
+            setTimeout(
+
+                function () {
+
+                    window.location.href =
+                        "dashboard.html";
+
+                },
+
+                700
+
+            );
+
+        }
+
+
+        /* =========================================
+           LOGIN FAILED
+        ========================================= */
+
+        else {
+
+
+            showMessage(
+
+                data.error ||
+                data.message ||
+                "Invalid OTP.",
+
+                "error"
+
+            );
+
+        }
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(
+            "VERIFY OTP ERROR:",
+            error
+        );
+
+
+        showMessage(
+
+            "Cannot connect to Flask server.",
+
+            "error"
+
+        );
+
+    }
+
+
+    button.disabled = false;
+
+    button.textContent =
+        "VERIFY OTP";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | RGUKT Placement Preparation Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #333;
+        }
+
+        header {
+            background: #123b70;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #0b2c55;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #123b70;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #123b70;
+            box-shadow: 0 0 4px rgba(18,59,112,0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #123b70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0b2c55;
+        }
+
+        button:disabled {
+            background: #777;
+            cursor: not-allowed;
+        }
+
+        #responseMessage {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        footer {
+            background: #123b70;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 25px auto;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>RGUKT Placement Preparation Portal</h1>
+        <p>Student Support and Feedback</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/contact.html">Contact Us</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Contact Us</h2>
+
+        <p class="description">
+            Have questions or suggestions?
+            Send us your message. Our team will review it.
+        </p>
+
+        <form id="contactForm">
+
+            <div class="form-group">
+                <label for="student_name">Student Name *</label>
+                <input
+                    type="text"
+                    id="student_name"
+                    name="student_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="roll_number">Roll Number</label>
+                <input
+                    type="text"
+                    id="roll_number"
+                    name="roll_number"
+                    placeholder="Enter your roll number"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter message subject"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message *</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" id="submitButton">
+                Submit Message
+            </button>
+
+            <div id="responseMessage" role="status"></div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        <p>
+            &copy; 2026 RGUKT Placement Preparation Portal.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const responseMessage = document.getElementById("responseMessage");
+        const submitButton = document.getElementById("submitButton");
+
+        contactForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const studentName =
+                document.getElementById("student_name").value.trim();
+
+            const rollNumber =
+                document.getElementById("roll_number").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const subject =
+                document.getElementById("subject").value.trim();
+
+            const message =
+                document.getElementById("message").value.trim();
+
+            if (!studentName || !email || !subject || !message) {
+                responseMessage.textContent =
+                    "Please fill in all required fields.";
+
+                responseMessage.className = "error";
+                return;
+            }
+
+            const formData = {
+                student_name: studentName,
+                roll_number: rollNumber,
+                email: email,
+                subject: subject,
+                message: message,
+                complaint: message
+            };
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+            responseMessage.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/contact", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || result.success === false) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "Unable to submit your message."
+                    );
+                }
+
+                responseMessage.textContent =
+                    result.message || "Your message was submitted successfully!";
+
+                responseMessage.className = "success";
+
+                contactForm.reset();
+
+            } catch (error) {
+
+                console.error("Contact form error:", error);
+
+                responseMessage.textContent =
+                    error.message ||
+                    "Something went wrong. Please try again.";
+
+                responseMessage.className = "error";
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Message";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

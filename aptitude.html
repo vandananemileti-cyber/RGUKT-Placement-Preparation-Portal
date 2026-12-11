@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aptitude Preparation - RGUKT</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+<style>
+
+/* =========================================================
+   PAGE BACKGROUND
+========================================================= */
+
+body {
+
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+
+    background:
+        linear-gradient(
+            120deg,
+            #2563eb 0%,
+            #2459d8 35%,
+            #3730a3 70%,
+            #6d28d9 100%
+        );
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.nav {
+
+    height: 58px;
+
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    box-sizing: border-box;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+.brand-mark {
+
+    display: none;
+
+}
+
+
+.brand-main {
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    color: #b91c1c;
+
+}
+
+
+.brand-sub {
+
+    display: none;
+
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 26px;
+
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: #172554;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: 0.3s;
+
+}
+
+
+.nav-links a:hover {
+
+    color: #4f46e5;
+
+}
+
+
+.nav-links a.active {
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: #ffffff;
+
+    padding: 9px 14px;
+
+    border-radius: 7px;
+
+}
+
+
+.nav-links .login {
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 7px;
+
+}
+
+
+.nav-links .register {
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 7px;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+
+    min-height: calc(100vh - 58px);
+
+    padding: 42px 7% 70px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+}
+
+
+.intro-heading {
+
+    text-align: center;
+
+    margin-bottom: 38px;
+
+}
+
+
+.mini-tag {
+
+    display: inline-block;
+
+    padding: 6px 18px;
+
+    border: 1px solid rgba(255,255,255,0.45);
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.10);
+
+    color: #ffe66d;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.intro-heading h1 {
+
+    margin: 0 0 12px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+}
+
+
+.intro-heading p {
+
+    margin: 0;
+
+    color: #e0e7ff;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================================
+   CATEGORY CARDS
+========================================================= */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.cards article {
+
+    background: #ffffff;
+
+    min-height: 255px;
+
+    padding: 22px;
+
+    border-radius: 3px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.12);
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.card-icon {
+
+    color: #dc2626;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    margin-bottom: 18px;
+
+}
+
+
+.cards article h3 {
+
+    margin: 0 0 14px;
+
+    color: #172554;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+
+.cards article p {
+
+    color: #475569;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin: 0;
+
+    flex: 1;
+
+}
+
+
+.cards article button {
+
+    align-self: flex-start;
+
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: #ffffff;
+
+    padding: 9px 13px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+.cards article button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(79,70,229,0.35);
+
+}
+
+
+/* =========================================================
+   QUESTION AREA
+========================================================= */
+
+#questionArea {
+
+    max-width: 700px;
+
+    margin: 70px auto 0;
+
+}
+
+
+#topicTitle {
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+    margin: 0 0 15px;
+
+}
+
+
+.question-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.35);
+
+    padding-bottom: 14px;
+
+    margin-bottom: 16px;
+
+}
+
+
+.back-button {
+
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #7c3aed
+    );
+
+    color: white;
+
+    padding: 9px 15px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   QUESTION CARD
+========================================================= */
+
+.practice-card {
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.22);
+
+}
+
+
+.practice-card h3 {
+
+    margin: 0 0 20px;
+
+    color: #dc2626;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+.question-text {
+
+    color: #172554 !important;
+
+    font-size: 20px !important;
+
+    font-weight: 800 !important;
+
+    line-height: 1.6;
+
+    margin-bottom: 24px;
+
+}
+
+
+/* =========================================================
+   OPTIONS
+========================================================= */
+
+.option-btn {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 13px 16px;
+
+    margin: 10px 0;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: #ffffff !important;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+}
+
+
+.option-btn:hover {
+
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        135deg,
+        #1d4ed8,
+        #6d28d9
+    );
+
+    box-shadow:
+        0 8px 18px rgba(37,99,235,0.25);
+
+}
+
+
+.option-btn:disabled {
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================================
+   ANSWER MESSAGE
+========================================================= */
+
+#answerMessage {
+
+    margin-top: 18px;
+
+    padding: 12px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.correct-message {
+
+    background: #dcfce7;
+
+    color: #15803d !important;
+
+}
+
+
+.wrong-message {
+
+    background: #fee2e2;
+
+    color: #b91c1c !important;
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.result-card {
+
+    background: #ffffff;
+
+    padding: 35px;
+
+    text-align: center;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.22);
+
+}
+
+
+.result-card h2 {
+
+    color: #172554;
+
+    font-family: "Poppins", sans-serif;
+
+}
+
+
+.result-card h3 {
+
+    color: #4f46e5;
+
+}
+
+
+.result-card p {
+
+    color: #475569;
+
+}
+
+
+.result-card strong {
+
+    color: #172554;
+
+}
+
+
+.result-card button {
+
+    margin-top: 15px;
+
+    padding: 11px 20px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-message {
+
+    background: #ffffff;
+
+    color: #dc2626;
+
+    padding: 25px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    background: #07143d;
+
+    text-align: center;
+
+    padding: 28px 20px;
+
+}
+
+
+footer h3 {
+
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-family: "Poppins", sans-serif;
+
+}
+
+
+footer p {
+
+    margin: 5px 0;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .nav {
+
+        padding: 0 20px;
+
+    }
+
+    .nav-links {
+
+        gap: 10px;
+
+    }
+
+    .nav-links a {
+
+        font-size: 10px;
+
+    }
+
+    .nav-links .login,
+    .nav-links .register {
+
+        padding: 7px 9px;
+
+    }
+
+    main {
+
+        padding: 35px 20px 60px;
+
+    }
+
+    .intro-heading h1 {
+
+        font-size: 30px;
+
+    }
+
+    .cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #questionArea {
+
+        margin-top: 50px;
+
+    }
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="nav">
+
+    <div class="brand">
+
+        <div class="brand-main">
+            RGUKT
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            HOME
+        </a>
+
+        <a href="about.html">
+            ABOUT
+        </a>
+
+        <a href="aptitude.html" class="active">
+            APTITUDE
+        </a>
+
+        <a href="coding.html">
+            CODING
+        </a>
+
+        <a href="companies.html">
+            COMPANIES
+        </a>
+
+        <a href="index.html#contact">
+            CONTACT
+        </a>
+
+        <a href="login.html" class="login">
+            STUDENT LOGIN
+        </a>
+
+        <a href="register.html" class="register">
+            REGISTER
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+<section class="intro">
+
+
+<!-- =====================================================
+     PAGE HEADING
+===================================================== -->
+
+<div class="intro-heading">
+
+    <div class="mini-tag">
+        RGUKT PLACEMENT PREPARATION
+    </div>
+
+    <h1>
+        Aptitude Preparation
+    </h1>
+
+    <p>
+        Practice quantitative aptitude, logical reasoning
+        and verbal ability for campus placements.
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     CATEGORY CARDS
+===================================================== -->
+
+<div class="cards">
+
+
+    <!-- QUANTITATIVE -->
+
+    <article>
+
+        <div class="card-icon">
+            01
+        </div>
+
+        <h3>
+            QUANTITATIVE APTITUDE
+        </h3>
+
+        <p>
+            Practice percentages, profit and loss,
+            averages, ratios, time and work,
+            speed and distance.
+        </p>
+
+        <button onclick="showTopic('quantitative')">
+            Start Practice →
+        </button>
+
+    </article>
+
+
+    <!-- REASONING -->
+
+    <article>
+
+        <div class="card-icon">
+            02
+        </div>
+
+        <h3>
+            LOGICAL REASONING
+        </h3>
+
+        <p>
+            Practice number series, coding-decoding,
+            blood relations, directions and
+            logical puzzles.
+        </p>
+
+        <button onclick="showTopic('reasoning')">
+            Start Practice →
+        </button>
+
+    </article>
+
+
+    <!-- VERBAL -->
+
+    <article>
+
+        <div class="card-icon">
+            03
+        </div>
+
+        <h3>
+            VERBAL ABILITY
+        </h3>
+
+        <p>
+            Practice grammar, vocabulary,
+            synonyms, antonyms, sentence correction
+            and reading comprehension.
+        </p>
+
+        <button onclick="showTopic('verbal')">
+            Start Practice →
+        </button>
+
+    </article>
+
+
+    <!-- MOCK TEST -->
+
+    <article>
+
+        <div class="card-icon">
+            04
+        </div>
+
+        <h3>
+            MOCK TEST
+        </h3>
+
+        <p>
+            Take a placement-style mock test
+            containing questions from all
+            aptitude categories.
+        </p>
+
+        <button onclick="startMockTest()">
+            Start Test →
+        </button>
+
+    </article>
+
+</div>
+
+
+<!-- =====================================================
+     QUESTION AREA
+===================================================== -->
+
+<section id="questionArea" style="display:none;">
+
+    <div class="question-header">
+
+        <h2 id="topicTitle">
+            Practice Questions
+        </h2>
+
+        <button
+            class="back-button"
+            onclick="hideQuestions()">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+
+    <div id="questionBox"></div>
+
+</section>
+
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <h3>
+        RGUKT Placement Preparation Portal
+    </h3>
+
+    <p>
+        Prepare smarter. Build skills. Get placement ready.
+    </p>
+
+    <p>
+        © 2026 RGUKT Placement Preparation Portal
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+const questions = {
+
+
+    /* =====================================================
+       QUANTITATIVE
+    ===================================================== */
+
+    quantitative: [
+
+        {
+            id: "q1",
+            question: "What is 20% of 250?",
+            options: ["40", "50", "60", "70"],
+            answer: "50"
+        },
+
+        {
+            id: "q2",
+            question: "What is 15% of 200?",
+            options: ["20", "25", "30", "35"],
+            answer: "30"
+        },
+
+        {
+            id: "q3",
+            question: "A number is increased from 100 to 120. What is the percentage increase?",
+            options: ["10%", "15%", "20%", "25%"],
+            answer: "20%"
+        },
+
+        {
+            id: "q4",
+            question: "What is the average of 10, 20, 30, 40 and 50?",
+            options: ["20", "25", "30", "35"],
+            answer: "30"
+        },
+
+        {
+            id: "q5",
+            question: "If a pen costs ₹20, how much will 5 pens cost?",
+            options: ["₹80", "₹90", "₹100", "₹120"],
+            answer: "₹100"
+        },
+
+        {
+            id: "q6",
+            question: "A shirt costs ₹800. If there is a 10% discount, what is the selling price?",
+            options: ["₹700", "₹720", "₹740", "₹760"],
+            answer: "₹720"
+        },
+
+        {
+            id: "q7",
+            question: "If 5 workers complete a job in 10 days, how many worker-days are required?",
+            options: ["15", "30", "50", "100"],
+            answer: "50"
+        },
+
+        {
+            id: "q8",
+            question: "What is the simple interest on ₹1000 at 10% per year for 2 years?",
+            options: ["₹100", "₹150", "₹200", "₹250"],
+            answer: "₹200"
+        },
+
+        {
+            id: "q9",
+            question: "A car travels 60 km in 2 hours. What is its speed?",
+            options: ["20 km/h", "30 km/h", "40 km/h", "60 km/h"],
+            answer: "30 km/h"
+        },
+
+        {
+            id: "q10",
+            question: "What is the ratio of 20 to 40?",
+            options: ["1:2", "2:3", "3:4", "4:5"],
+            answer: "1:2"
+        }
+
+    ],
+
+
+    /* =====================================================
+       REASONING
+    ===================================================== */
+
+    reasoning: [
+
+        {
+            id: "r1",
+            question: "Find the next number: 2, 4, 6, 8, ?",
+            options: ["9", "10", "12", "14"],
+            answer: "10"
+        },
+
+        {
+            id: "r2",
+            question: "Find the next number: 5, 10, 15, 20, ?",
+            options: ["22", "25", "30", "35"],
+            answer: "25"
+        },
+
+        {
+            id: "r3",
+            question: "Find the odd one out.",
+            options: ["Apple", "Mango", "Banana", "Carrot"],
+            answer: "Carrot"
+        },
+
+        {
+            id: "r4",
+            question: "If CAT is coded as DBU, how is DOG coded?",
+            options: ["EPH", "EOG", "DPH", "FPH"],
+            answer: "EPH"
+        },
+
+        {
+            id: "r5",
+            question: "Find the next number: 1, 4, 9, 16, ?",
+            options: ["20", "25", "30", "36"],
+            answer: "25"
+        },
+
+        {
+            id: "r6",
+            question: "If Monday is coded as 1, Tuesday as 2, what number represents Friday?",
+            options: ["4", "5", "6", "7"],
+            answer: "5"
+        },
+
+        {
+            id: "r7",
+            question: "Which number is different from the others?",
+            options: ["2", "4", "6", "9"],
+            answer: "9"
+        },
+
+        {
+            id: "r8",
+            question: "Find the next number: 3, 6, 12, 24, ?",
+            options: ["36", "42", "48", "50"],
+            answer: "48"
+        },
+
+        {
+            id: "r9",
+            question: "If all roses are flowers and some flowers are red, which statement is definitely true?",
+            options: [
+                "All roses are flowers",
+                "All flowers are roses",
+                "All roses are red",
+                "No roses are flowers"
+            ],
+            answer: "All roses are flowers"
+        },
+
+        {
+            id: "r10",
+            question: "A is taller than B. B is taller than C. Who is the shortest?",
+            options: ["A", "B", "C", "Cannot determine"],
+            answer: "C"
+        }
+
+    ],
+
+
+    /* =====================================================
+       VERBAL
+    ===================================================== */
+
+    verbal: [
+
+        {
+            id: "v1",
+            question: 'Choose the synonym of "Happy".',
+            options: ["Angry", "Joyful", "Sad", "Weak"],
+            answer: "Joyful"
+        },
+
+        {
+            id: "v2",
+            question: 'Choose the antonym of "Strong".',
+            options: ["Powerful", "Weak", "Brave", "Hard"],
+            answer: "Weak"
+        },
+
+        {
+            id: "v3",
+            question: 'Choose the synonym of "Quick".',
+            options: ["Slow", "Fast", "Late", "Weak"],
+            answer: "Fast"
+        },
+
+        {
+            id: "v4",
+            question: 'Choose the antonym of "Early".',
+            options: ["Soon", "Fast", "Late", "Quick"],
+            answer: "Late"
+        },
+
+        {
+            id: "v5",
+            question: "Fill in the blank: She ___ to college every day.",
+            options: ["go", "goes", "going", "gone"],
+            answer: "goes"
+        },
+
+        {
+            id: "v6",
+            question: "Choose the correct spelling.",
+            options: ["Recieve", "Receive", "Receeve", "Receve"],
+            answer: "Receive"
+        },
+
+        {
+            id: "v7",
+            question: 'Choose the synonym of "Intelligent".',
+            options: ["Clever", "Weak", "Slow", "Lazy"],
+            answer: "Clever"
+        },
+
+        {
+            id: "v8",
+            question: 'Choose the antonym of "Difficult".',
+            options: ["Hard", "Easy", "Tough", "Complex"],
+            answer: "Easy"
+        },
+
+        {
+            id: "v9",
+            question: "Fill in the blank: They ___ playing cricket.",
+            options: ["is", "am", "are", "was"],
+            answer: "are"
+        },
+
+        {
+            id: "v10",
+            question: "Choose the correct sentence.",
+            options: [
+                "He go to school.",
+                "He goes to school.",
+                "He going school.",
+                "He gone school."
+            ],
+            answer: "He goes to school."
+        }
+
+    ]
+
+};
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let currentQuestions = [];
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let currentTopic = "";
+
+
+/* =========================================================
+   LOAD ADMIN QUESTIONS
+========================================================= */
+
+async function loadAdminQuestions() {
+
+    try {
+
+        const response = await fetch("/api/aptitude");
+
+        if (!response.ok) {
+
+            console.log(
+                "Aptitude API unavailable. Using built-in questions."
+            );
+
+            return;
+
+        }
+
+
+        const data = await response.json();
+
+
+        if (!data.success) {
+
+            console.log(
+                "Aptitude API returned no questions. Using built-in questions."
+            );
+
+            return;
+
+        }
+
+
+        const adminQuestions =
+            data.questions || [];
+
+
+        adminQuestions.forEach(function(q) {
+
+            const categoryKey =
+                getCategoryKey(q.category);
+
+
+            if (!categoryKey) {
+
+                return;
+
+            }
+
+
+            const options = [
+
+                q.option_a || "",
+
+                q.option_b || "",
+
+                q.option_c || "",
+
+                q.option_d || ""
+
+            ];
+
+
+            const answerLetter =
+                String(
+                    q.answer ||
+                    q.correct_answer ||
+                    ""
+                )
+                .trim()
+                .toUpperCase();
+
+
+            let answer = "";
+
+
+            if (answerLetter === "A") {
+
+                answer = options[0];
+
+            }
+
+            else if (answerLetter === "B") {
+
+                answer = options[1];
+
+            }
+
+            else if (answerLetter === "C") {
+
+                answer = options[2];
+
+            }
+
+            else if (answerLetter === "D") {
+
+                answer = options[3];
+
+            }
+
+            else {
+
+                /*
+                 * Some databases may already store
+                 * the actual answer text.
+                 */
+
+                answer =
+                    q.answer ||
+                    q.correct_answer ||
+                    "";
+
+            }
+
+
+            if (!q.question || !answer) {
+
+                return;
+
+            }
+
+
+            const duplicate =
+                questions[categoryKey].some(
+                    function(existing) {
+
+                        return (
+                            existing.question.trim()
+                            ===
+                            String(q.question).trim()
+                        );
+
+                    }
+                );
+
+
+            if (duplicate) {
+
+                return;
+
+            }
+
+
+            questions[categoryKey].push({
+
+                id: "admin-" + q.id,
+
+                question: q.question,
+
+                options: options,
+
+                answer: answer
+
+            });
+
+        });
+
+
+        console.log(
+            "Admin aptitude questions loaded."
+        );
+
+    }
+
+    catch (error) {
+
+        /*
+         * IMPORTANT:
+         * Do NOT show "Unable to Load Questions".
+         *
+         * If the API is unavailable, the existing
+         * built-in questions will still work.
+         */
+
+        console.log(
+            "Could not connect to aptitude API."
+        );
+
+        console.log(
+            "Using built-in aptitude questions."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+function getCategoryKey(category) {
+
+    if (!category) {
+
+        return null;
+
+    }
+
+
+    const value =
+        String(category)
+        .trim()
+        .toLowerCase();
+
+
+    if (
+        value === "quantitative" ||
+        value === "quantitative aptitude"
+    ) {
+
+        return "quantitative";
+
+    }
+
+
+    if (
+        value === "reasoning" ||
+        value === "logical reasoning"
+    ) {
+
+        return "reasoning";
+
+    }
+
+
+    if (
+        value === "verbal" ||
+        value === "verbal ability"
+    ) {
+
+        return "verbal";
+
+    }
+
+
+    return null;
+
+}
+
+
+/* =========================================================
+   START TOPIC
+========================================================= */
+
+function showTopic(topic) {
+
+    if (
+        !questions[topic] ||
+        questions[topic].length === 0
+    ) {
+
+        alert(
+            "No questions available for this category."
+        );
+
+        return;
+
+    }
+
+
+    currentTopic = topic;
+
+    currentQuestions =
+        questions[topic];
+
+    currentQuestion = 0;
+
+    score = 0;
+
+
+    document.getElementById(
+        "questionArea"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "topicTitle"
+    ).innerText =
+        topic === "quantitative"
+            ? "Quantitative Aptitude Practice"
+            : topic === "reasoning"
+                ? "Logical Reasoning Practice"
+                : "Verbal Ability Practice";
+
+
+    showQuestion();
+
+
+    document.getElementById(
+        "questionArea"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   SHOW QUESTION
+========================================================= */
+
+function showQuestion() {
+
+    const questionBox =
+        document.getElementById(
+            "questionBox"
+        );
+
+
+    if (
+        !currentQuestions ||
+        currentQuestions.length === 0
+    ) {
+
+        questionBox.innerHTML = `
+
+            <div class="error-message">
+
+                No questions are available.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const question =
+        currentQuestions[currentQuestion];
+
+
+    questionBox.innerHTML = `
+
+        <div class="practice-card">
+
+            <h3>
+                Question ${currentQuestion + 1}
+                of ${currentQuestions.length}
+            </h3>
+
+
+            <div class="question-text">
+
+                ${escapeHTML(question.question)}
+
+            </div>
+
+
+            <div>
+
+                ${question.options.map(
+                    function(option, index) {
+
+                        return `
+
+                            <button
+                                class="option-btn"
+                                onclick="selectAnswer(
+                                    this,
+                                    ${index}
+                                )">
+
+                                <strong>
+                                    ${String.fromCharCode(
+                                        65 + index
+                                    )}.
+                                </strong>
+
+                                ${escapeHTML(option)}
+
+                            </button>
+
+                        `;
+
+                    }
+                ).join("")}
+
+            </div>
+
+
+            <p id="answerMessage"></p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SELECT ANSWER
+========================================================= */
+
+function selectAnswer(
+    button,
+    selectedIndex
+) {
+
+    const question =
+        currentQuestions[currentQuestion];
+
+
+    const answerMessage =
+        document.getElementById(
+            "answerMessage"
+        );
+
+
+    const buttons =
+        document.querySelectorAll(
+            "#questionBox .option-btn"
+        );
+
+
+    buttons.forEach(
+        function(btn) {
+
+            btn.disabled = true;
+
+        }
+    );
+
+
+    const selectedAnswer =
+        question.options[selectedIndex];
+
+
+    if (
+        selectedAnswer === question.answer
+    ) {
+
+        score++;
+
+
+        button.style.background =
+            "#16a34a";
+
+
+        answerMessage.className =
+            "correct-message";
+
+
+        answerMessage.innerHTML =
+            "✓ Correct Answer!";
+
+    }
+
+    else {
+
+        button.style.background =
+            "#dc2626";
+
+
+        answerMessage.className =
+            "wrong-message";
+
+
+        answerMessage.innerHTML =
+            "✗ Wrong Answer! Correct answer: "
+            +
+            escapeHTML(question.answer);
+
+    }
+
+
+    setTimeout(
+        function() {
+
+            currentQuestion++;
+
+
+            if (
+                currentQuestion <
+                currentQuestions.length
+            ) {
+
+                showQuestion();
+
+            }
+
+            else {
+
+                showResult();
+
+            }
+
+        },
+        1200
+    );
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+function showResult() {
+
+    const total =
+        currentQuestions.length;
+
+
+    const percentage =
+        total > 0
+            ? Math.round(
+                (score / total) * 100
+            )
+            : 0;
+
+
+    let message;
+
+
+    if (percentage >= 80) {
+
+        message =
+            "Excellent! You are placement ready!";
+
+    }
+
+    else if (percentage >= 60) {
+
+        message =
+            "Good job! Keep practicing.";
+
+    }
+
+    else {
+
+        message =
+            "Keep practicing and improve your score.";
+
+    }
+
+
+    document.getElementById(
+        "questionBox"
+    ).innerHTML = `
+
+        <div class="result-card">
+
+            <h2>
+                🎉 Test Completed!
+            </h2>
+
+            <h3>
+                Your Score
+            </h3>
+
+            <p>
+
+                You scored
+
+                <strong>
+                    ${score}
+                </strong>
+
+                out of
+
+                <strong>
+                    ${total}
+                </strong>
+
+            </p>
+
+
+            <p>
+
+                Percentage:
+
+                <strong>
+                    ${percentage}%
+                </strong>
+
+            </p>
+
+
+            <p>
+                ${message}
+            </p>
+
+
+            <button
+                onclick="
+                    ${
+                        currentTopic === "mock"
+                        ? "startMockTest()"
+                        : `showTopic('${currentTopic}')`
+                    }
+                ">
+
+                Try Again
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   MOCK TEST
+========================================================= */
+
+function startMockTest() {
+
+    let allQuestions = [
+
+        ...questions.quantitative,
+
+        ...questions.reasoning,
+
+        ...questions.verbal
+
+    ];
+
+
+    allQuestions =
+        shuffleArray(allQuestions);
+
+
+    currentQuestions =
+        allQuestions.slice(0, 15);
+
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    currentTopic = "mock";
+
+
+    document.getElementById(
+        "questionArea"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "topicTitle"
+    ).innerText =
+        "Placement Mock Test - "
+        +
+        currentQuestions.length
+        +
+        " Questions";
+
+
+    showQuestion();
+
+
+    document.getElementById(
+        "questionArea"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+function hideQuestions() {
+
+    document.getElementById(
+        "questionArea"
+    ).style.display = "none";
+
+}
+
+
+/* =========================================================
+   SHUFFLE
+========================================================= */
+
+function shuffleArray(array) {
+
+    const copy =
+        [...array];
+
+
+    for (
+        let i = copy.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() *
+                (i + 1)
+            );
+
+
+        [
+            copy[i],
+            copy[j]
+        ] =
+        [
+            copy[j],
+            copy[i]
+        ];
+
+    }
+
+
+    return copy;
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        value == null
+            ? ""
+            : String(value);
+
+
+    return div.innerHTML;
+
+}
+
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadAdminQuestions();
+
+        console.log(
+            "Aptitude page ready."
+        );
+
+        console.log(
+            "Quantitative:",
+            questions.quantitative.length
+        );
+
+        console.log(
+            "Reasoning:",
+            questions.reasoning.length
+        );
+
+        console.log(
+            "Verbal:",
+            questions.verbal.length
+        );
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

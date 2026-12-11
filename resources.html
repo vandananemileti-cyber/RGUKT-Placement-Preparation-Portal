@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resources | RGUKT Placement Preparation Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7ff;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            text-decoration: none;
+            color: #1d4ed8;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-family: "Poppins", sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-text span {
+            font-size: 10px;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-family: "Poppins", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .login-btn {
+            background: #2563eb;
+            color: white !important;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #f8f5ff
+                );
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 8px 18px;
+            border-radius: 30px;
+
+            background: #dbeafe;
+            color: #1d4ed8;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: auto;
+
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* ================= RESOURCE CARDS ================= */
+
+        .resources-section {
+            padding: 65px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .resource-card {
+            background: white;
+
+            padding: 30px 22px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            box-shadow: 0 8px 25px rgba(15,23,42,0.07);
+
+            border: 1px solid #e2e8f0;
+
+            transition: 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 15px 35px rgba(37,99,235,0.15);
+        }
+
+        .resource-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            background: #eff6ff;
+        }
+
+        .resource-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+
+            color: #1e3a8a;
+        }
+
+        .resource-card p {
+            font-size: 14px;
+            line-height: 1.6;
+
+            color: #64748b;
+
+            margin-bottom: 20px;
+        }
+
+        .resource-btn {
+            display: inline-block;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+        .resource-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ================= BOOKS SECTION ================= */
+
+        .books-section {
+            background: white;
+
+            padding: 75px 7%;
+        }
+
+        .books-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .book-card {
+            display: flex;
+
+            gap: 20px;
+
+            background: #f8fafc;
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            border: 1px solid #e2e8f0;
+
+            transition: 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #bfdbfe;
+
+            box-shadow: 0 12px 30px rgba(37,99,235,0.10);
+        }
+
+        .book-icon {
+            min-width: 70px;
+            height: 90px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 34px;
+
+            box-shadow: 0 6px 15px rgba(37,99,235,0.2);
+        }
+
+        .book-content {
+            flex: 1;
+        }
+
+        .book-content h3 {
+            color: #172554;
+
+            font-size: 19px;
+
+            margin-bottom: 5px;
+        }
+
+        .book-author {
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+        .book-content p {
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+        .book-btn {
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #0f172a;
+
+            color: white;
+
+            padding: 9px 15px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #2563eb;
+        }
+
+        .pdf-btn {
+            background: #dc2626;
+        }
+
+        .pdf-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* ================= INFO BOX ================= */
+
+        .info-box {
+            max-width: 900px;
+
+            margin: 55px auto 0;
+
+            padding: 25px;
+
+            background: #eff6ff;
+
+            border-left: 5px solid #2563eb;
+
+            border-radius: 10px;
+        }
+
+        .info-box h3 {
+            color: #1e3a8a;
+
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #475569;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #0f172a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px 20px;
+
+            margin-top: 0;
+        }
+
+        footer h3 {
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 1000px) {
+
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .resource-grid,
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .book-card {
+                flex-direction: column;
+            }
+
+            .book-icon {
+                width: 70px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body class="resources-page">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <a href="index.html" class="logo">
+
+        <img src="assets/rgukt-logo.png" alt="RGUKT Logo">
+
+        <div class="logo-text">
+            <strong>RGUKT</strong>
+            <span>RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES</span>
+        </div>
+
+    </a>
+
+    <div class="nav-links">
+
+        <a href="index.html">HOME</a>
+
+        <a href="resources.html">RESOURCES</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="preparation.html">PREPARATION</a>
+
+        <a href="companies.html">COMPANIES</a>
+
+        <a href="contact.html">CONTACT</a>
+
+        <a href="login.html" class="login-btn">STUDENT LOGIN</a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+        📚 RGUKT PLACEMENT RESOURCES
+    </div>
+
+    <h1>Placement Preparation Resources</h1>
+
+    <p>
+        Explore useful preparation resources, books and free study
+        materials to strengthen your aptitude, coding, interview
+        and resume preparation.
+    </p>
+
+</section>
+
+
+
+
+
+<!-- ================= BOOKS ================= -->
+
+<section class="books-section">
+
+    <div class="section-title">
+
+        <h2>📚 Placement Preparation Books & PDFs</h2>
+
+        <p>
+            Recommended study materials for campus placement preparation.
+        </p>
+
+    </div>
+
+
+    <div class="books-grid">
+
+
+        <!-- BOOK 1 -->
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📘
+            </div>
+
+            <div class="book-content">
+
+                <h3>Quantitative Aptitude</h3>
+
+                <div class="book-author">
+                    R.S. Aggarwal
+                </div>
+
+                <p>
+                    Useful for percentages, profit and loss,
+                    ratio, time and work, probability,
+                    permutations and other quantitative topics.
+                </p>
+
+                <a
+                    href="https://www.schandpublishing.com/"
+                    target="_blank"
+                    class="book-btn">
+
+                    VIEW BOOK
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 2 -->
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📗
+            </div>
+
+            <div class="book-content">
+
+                <h3>Verbal & Non-Verbal Reasoning</h3>
+
+                <div class="book-author">
+                    R.S. Aggarwal
+                </div>
+
+                <p>
+                    Covers analogy, series, coding-decoding,
+                    blood relations, syllogisms and other
+                    logical reasoning topics.
+                </p>
+
+                <a
+                    href="https://www.schandpublishing.com/"
+                    target="_blank"
+                    class="book-btn">
+
+                    VIEW BOOK
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 3 -->
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📕
+            </div>
+
+            <div class="book-content">
+
+                <h3>Word Power Made Easy</h3>
+
+                <div class="book-author">
+                    Norman Lewis
+                </div>
+
+                <p>
+                    Useful for improving vocabulary and English
+                    language skills required for verbal ability
+                    and communication rounds.
+                </p>
+
+                <a
+                    href="https://www.penguinrandomhouse.com/"
+                    target="_blank"
+                    class="book-btn">
+
+                    VIEW BOOK
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 4 -->
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📙
+            </div>
+
+            <div class="book-content">
+
+                <h3>Campus Recruitment E-Book</h3>
+
+                <div class="book-author">
+                    Free Placement Preparation PDF
+                </div>
+
+                <p>
+                    Covers Quantitative Aptitude, Logical Reasoning,
+                    Verbal Ability, Technical Interview, HR Interview,
+                    Resume Preparation and more.
+                </p>
+
+                <a
+                    href="https://www.campusrecruitment.co.in/CampusRecruitmentBook.pdf"
+                    target="_blank"
+                    class="book-btn pdf-btn">
+
+                    📥 OPEN PDF
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 5 -->
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📓
+            </div>
+
+            <div class="book-content">
+
+                <h3>Campus Recruitment Training</h3>
+
+                <div class="book-author">
+                    Aptitude E-Book
+                </div>
+
+                <p>
+                    Free aptitude preparation material covering
+                    numerical reasoning, logical reasoning,
+                    verbal aptitude and data interpretation.
+                </p>
+
+                <a
+                    href="https://www.nrcmec.org/pdf/Placements/Materials/Aptitude%20E-book.pdf"
+                    target="_blank"
+                    class="book-btn pdf-btn">
+
+                    📥 OPEN PDF
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOK 6 -->
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📔
+            </div>
+
+            <div class="book-content">
+
+                <h3>Placement Interview PDFs</h3>
+
+                <div class="book-author">
+                    C • C++ • Java • Python • Aptitude
+                </div>
+
+                <p>
+                    Free preparation PDFs covering programming
+                    interview questions and aptitude preparation.
+                </p>
+
+                <a
+                    href="https://talentbattle.in/prepare/free-pdf-files-for-placement-preparation"
+                    target="_blank"
+                    class="book-btn">
+
+                    VIEW PDFs
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- INFO -->
+
+    <div class="info-box">
+
+        <h3>💡 How to use these resources</h3>
+
+        <p>
+            Start with aptitude fundamentals, then practice coding
+            regularly. Use the interview resources after building
+            your technical foundation, and prepare your resume before
+            applying for placement drives. Some books are commercial
+            publications, so the buttons for those books lead to
+            publisher information rather than unauthorized PDF copies.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>RGUKT Placement Preparation Portal</h3>
+
+    <p>
+        © 2026 Rajiv Gandhi University of Knowledge Technologies.
+        All Rights Reserved.
+    </p>
+
+</footer>
+<style>
+/* =========================================================
+   RESOURCES PAGE - FULL BLUE/PURPLE BACKGROUND
+   ========================================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.resources-page {
+    margin: 0 !important;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(37, 99, 235, 0.90),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(124, 58, 237, 0.90),
+            transparent 32%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(219, 39, 119, 0.65),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(6, 182, 212, 0.65),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            135deg,
+            #123a91 0%,
+            #1e40af 25%,
+            #312e81 50%,
+            #581c87 75%,
+            #831843 100%
+        ) !important;
+
+    background-attachment: fixed !important;
+    background-size: 160% 160% !important;
+}
+
+
+/* =========================================================
+   REMOVE WHITE BACKGROUNDS FROM RESOURCES PAGE
+   ========================================================= */
+
+body.resources-page main,
+body.resources-page section,
+body.resources-page .resources,
+body.resources-page .resources-section,
+body.resources-page .page-content,
+body.resources-page .content,
+body.resources-page .hero,
+body.resources-page .page-hero {
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   RESOURCES HERO
+   ========================================================= */
+
+body.resources-page .page-hero {
+    color: white !important;
+}
+
+body.resources-page .page-hero h1,
+body.resources-page .page-hero h2 {
+    color: white !important;
+}
+
+body.resources-page .page-hero p {
+    color: #dbeafe !important;
+}
+
+
+/* =========================================================
+   MAIN RESOURCE HEADING
+   ========================================================= */
+
+body.resources-page h1,
+body.resources-page h2 {
+    color: white !important;
+}
+
+body.resources-page section > h2 {
+    color: white !important;
+}
+
+
+/* =========================================================
+   RESOURCE DESCRIPTION TEXT
+   ========================================================= */
+
+body.resources-page section > p {
+    color: #dbeafe !important;
+}
+
+
+/* =========================================================
+   RESOURCE CARDS
+   KEEP CARDS WHITE FOR READABILITY
+   ========================================================= */
+
+body.resources-page .resource-card {
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+
+    border-radius: 18px !important;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.20) !important;
+
+    color: #172554 !important;
+
+    transition: all 0.3s ease;
+}
+
+body.resources-page .resource-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.resources-page .resource-card h3,
+body.resources-page .resource-card h4 {
+    color: #172554 !important;
+}
+
+body.resources-page .resource-card p {
+    color: #64748b !important;
+}
+
+body.resources-page .resource-card a {
+    color: #2563eb !important;
+}
+
+
+/* =========================================================
+   OTHER CARDS
+   ========================================================= */
+
+body.resources-page .card {
+    background: rgba(255, 255, 255, 0.97) !important;
+    color: #172554 !important;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+body.resources-page footer {
+    background: rgba(7, 18, 52, 0.95) !important;
+}
+
+
+/* =========================================================
+   NICE BACKGROUND GLOW
+   ========================================================= */
+
+body.resources-page::before {
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    left: -150px;
+    top: 35%;
+
+    border-radius: 50%;
+
+    background: rgba(56, 189, 248, 0.12);
+
+    filter: blur(60px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+body.resources-page::after {
+    content: "";
+
+    position: fixed;
+
+    width: 400px;
+    height: 400px;
+
+    right: -180px;
+    bottom: 5%;
+
+    border-radius: 50%;
+
+    background: rgba(217, 70, 239, 0.12);
+
+    filter: blur(70px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+</style>
+
+</body>
+</html>

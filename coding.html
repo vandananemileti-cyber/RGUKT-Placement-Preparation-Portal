@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coding Preparation - RGUKT</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at 8% 10%,
+                    rgba(37, 99, 235, 0.95),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 15%,
+                    rgba(124, 58, 237, 0.90),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(219, 39, 119, 0.70),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 15% 85%,
+                    rgba(6, 182, 212, 0.65),
+                    transparent 32%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #123a91 0%,
+                    #1e40af 25%,
+                    #312e81 50%,
+                    #581c87 75%,
+                    #831843 100%
+                );
+
+            background-attachment: fixed;
+            background-size: 160% 160%;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+
+            padding: 18px 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .logo {
+            font-family: "Poppins", sans-serif;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            color: #b91c1c;
+
+            text-decoration: none;
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+
+        .nav-links a {
+            text-decoration: none;
+
+            color: #172554;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+
+        .login-btn {
+            background: #2563eb;
+
+            color: white !important;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+        }
+
+
+        .register-btn {
+            background: #7c3aed;
+
+            color: white !important;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+        }
+
+
+        .menu-btn {
+            display: none;
+
+            border: none;
+
+            background: #2563eb;
+
+            color: white;
+
+            padding: 9px 13px;
+
+            border-radius: 7px;
+
+            font-size: 20px;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        main {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            text-align: center;
+
+            padding: 55px 20px 35px;
+        }
+
+
+        .hero-tag {
+            display: inline-block;
+
+            padding: 7px 18px;
+
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+
+            color: #fde68a;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero h1 {
+            font-family: "Poppins", sans-serif;
+
+            font-size: 42px;
+
+            font-weight: 800;
+
+            color: white;
+
+            margin-bottom: 10px;
+
+            text-shadow:
+                0 3px 15px rgba(0, 0, 0, 0.18);
+        }
+
+
+        .hero p {
+            color: #dbeafe;
+
+            font-size: 16px;
+
+            max-width: 700px;
+
+            margin: auto;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           LANGUAGE CARDS
+        ===================================================== */
+
+        .language-section {
+            width: 100%;
+
+            max-width: 1100px;
+
+            margin: 10px auto 60px;
+
+            padding: 0 20px;
+        }
+
+
+        .language-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .language-card {
+            background: #ffffff;
+
+            min-height: 280px;
+
+            padding: 22px 18px;
+
+            border-radius: 4px;
+
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.15);
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition: 0.3s ease;
+        }
+
+
+        .language-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 22px 45px rgba(0, 0, 0, 0.22);
+        }
+
+
+        /* =====================================================
+           CARD NUMBER
+        ===================================================== */
+
+        .card-number {
+            color: #dc2626;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =====================================================
+           LANGUAGE NAME
+        ===================================================== */
+
+        .language-card h2 {
+            font-family: "Poppins", sans-serif;
+
+            color: #172554 !important;
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            margin-bottom: 14px;
+
+            text-shadow: none !important;
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .language-card p {
+            color: #475569 !important;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =====================================================
+           PRACTICE BUTTON
+        ===================================================== */
+
+        .practice-btn {
+            display: inline-block;
+
+            width: fit-content;
+
+            margin-top: auto;
+
+            padding: 9px 13px;
+
+            border-radius: 7px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            border: none;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .practice-btn:hover {
+            transform: translateY(-2px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #9333ea
+                );
+
+            box-shadow:
+                0 7px 18px rgba(79, 70, 229, 0.35);
+        }
+
+
+        /* =====================================================
+           PRACTICE AREA
+        ===================================================== */
+
+        .practice-section {
+            max-width: 900px;
+
+            margin: 0 auto 80px;
+
+            padding: 0 20px;
+
+            display: none;
+        }
+
+
+        .practice-section.active {
+            display: block;
+        }
+
+
+        .practice-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom: 1px solid
+                rgba(255, 255, 255, 0.4);
+
+            padding-bottom: 18px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .practice-header h2 {
+            font-family: "Poppins", sans-serif;
+
+            font-size: 25px;
+
+            color: white;
+        }
+
+
+        .back-btn {
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            padding: 10px 17px;
+
+            border-radius: 8px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           QUESTION CARD
+        ===================================================== */
+
+        .question-card {
+            background: #ffffff;
+
+            color: #172554;
+
+            border-radius: 10px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.20);
+        }
+
+
+        .question-number {
+            color: #b91c1c;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+
+        .question-text {
+            color: #172554 !important;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+
+            text-shadow: none !important;
+        }
+
+
+        /* =====================================================
+           ANSWERS
+        ===================================================== */
+
+        .answers {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+
+        .answer-btn {
+            width: 100%;
+
+            text-align: left;
+
+            padding: 15px 18px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+
+        .answer-btn:hover {
+            transform: translateX(4px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #9333ea
+                );
+        }
+
+
+        .answer-btn.correct {
+            background: #16a34a !important;
+
+            color: white !important;
+        }
+
+
+        .answer-btn.wrong {
+            background: #dc2626 !important;
+
+            color: white !important;
+        }
+
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+        }
+
+
+        /* =====================================================
+           FEEDBACK
+        ===================================================== */
+
+        .feedback {
+            margin-top: 20px;
+
+            padding: 14px;
+
+            border-radius: 8px;
+
+            font-weight: 700;
+
+            display: none;
+        }
+
+
+        .feedback.correct-feedback {
+            display: block;
+
+            background: #dcfce7;
+
+            color: #166534;
+        }
+
+
+        .feedback.wrong-feedback {
+            display: block;
+
+            background: #fee2e2;
+
+            color: #991b1b;
+        }
+
+
+        /* =====================================================
+           NEXT BUTTON
+        ===================================================== */
+
+        .next-btn {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 12px 22px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background:
+                rgba(7, 18, 52, 0.96);
+
+            color: #cbd5e1;
+
+            text-align: center;
+
+            padding: 30px 20px;
+
+            margin-top: 30px;
+        }
+
+
+        footer h3 {
+            color: white;
+
+            margin-bottom: 8px;
+        }
+
+
+        footer p {
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .language-grid {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+
+            .menu-btn {
+                display: block;
+            }
+
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: white;
+
+                padding: 20px;
+
+                flex-direction: column;
+
+                gap: 18px;
+
+                box-shadow:
+                    0 10px 25px
+                    rgba(0, 0, 0, 0.15);
+            }
+
+
+            .nav-links.show {
+                display: flex;
+            }
+
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+
+            .language-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .language-card {
+                min-height: 220px;
+            }
+
+
+            .practice-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+
+            .question-card {
+                padding: 20px;
+            }
+
+
+            .question-text {
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            RGUKT
+        </a>
+
+
+        <button class="menu-btn"
+                onclick="toggleMenu()">
+            ☰
+        </button>
+
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">
+                HOME
+            </a>
+
+            <a href="about.html">
+                ABOUT
+            </a>
+
+            <a href="aptitude.html">
+                APTITUDE
+            </a>
+
+            <a href="coding.html">
+                CODING
+            </a>
+
+            <a href="companies.html">
+                COMPANIES
+            </a>
+
+            <a href="index.html#contact">
+                CONTACT
+            </a>
+
+            <a href="login.html"
+               class="login-btn">
+                STUDENT LOGIN
+            </a>
+
+            <a href="register.html"
+               class="register-btn">
+                REGISTER
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero">
+
+            <div class="hero-tag">
+                RGUKT PLACEMENT PREPARATION
+            </div>
+
+
+            <h1>
+                Coding Preparation
+            </h1>
+
+
+            <p>
+                Practice Python, C, C++, Java and SQL
+                for campus placements.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LANGUAGE CARDS
+        ================================================== -->
+
+        <section class="language-section">
+
+            <div class="language-grid">
+
+
+                <!-- PYTHON -->
+
+                <div class="language-card">
+
+                    <div class="card-number">
+                        01
+                    </div>
+
+                    <h2>
+                        PYTHON
+                    </h2>
+
+                    <p>
+                        Practice Python programming,
+                        basic syntax, logic, functions,
+                        lists and placement questions.
+                    </p>
+
+                    <button class="practice-btn"
+                            onclick="startPractice('Python')">
+                        Start Practice →
+                    </button>
+
+                </div>
+
+
+
+                <!-- C -->
+
+                <div class="language-card">
+
+                    <div class="card-number">
+                        02
+                    </div>
+
+                    <h2>
+                        C
+                    </h2>
+
+                    <p>
+                        Practice C programming, loops,
+                        arrays, functions, pointers and
+                        common placement questions.
+                    </p>
+
+                    <button class="practice-btn"
+                            onclick="startPractice('C')">
+                        Start Practice →
+                    </button>
+
+                </div>
+
+
+
+                <!-- C++ -->
+
+                <div class="language-card">
+
+                    <div class="card-number">
+                        03
+                    </div>
+
+                    <h2>
+                        C++
+                    </h2>
+
+                    <p>
+                        Practice C++ programming,
+                        OOP concepts, STL, functions
+                        and coding questions.
+                    </p>
+
+                    <button class="practice-btn"
+                            onclick="startPractice('C++')">
+                        Start Practice →
+                    </button>
+
+                </div>
+
+
+
+                <!-- JAVA -->
+
+                <div class="language-card">
+
+                    <div class="card-number">
+                        04
+                    </div>
+
+                    <h2>
+                        JAVA
+                    </h2>
+
+                    <p>
+                        Practice Java programming,
+                        OOP, classes, inheritance,
+                        methods and placement questions.
+                    </p>
+
+                    <button class="practice-btn"
+                            onclick="startPractice('Java')">
+                        Start Practice →
+                    </button>
+
+                </div>
+
+
+
+                <!-- SQL -->
+
+                <div class="language-card">
+
+                    <div class="card-number">
+                        05
+                    </div>
+
+                    <h2>
+                        SQL
+                    </h2>
+
+                    <p>
+                        Practice SQL queries, joins,
+                        aggregate functions, subqueries
+                        and database questions.
+                    </p>
+
+                    <button class="practice-btn"
+                            onclick="startPractice('SQL')">
+                        Start Practice →
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRACTICE SECTION
+        ================================================== -->
+
+        <section class="practice-section"
+                 id="practiceSection">
+
+
+            <div class="practice-header">
+
+                <h2 id="practiceTitle">
+                    Python Coding Practice
+                </h2>
+
+                <button class="back-btn"
+                        onclick="backToLanguages()">
+                    ← Back
+                </button>
+
+            </div>
+
+
+            <div class="question-card">
+
+
+                <div class="question-number"
+                     id="questionNumber">
+                    Question 1 of 5
+                </div>
+
+
+                <div class="question-text"
+                     id="questionText">
+                    What is the output of
+                    <strong>print(2 + 3)</strong>
+                    in Python?
+                </div>
+
+
+                <div class="answers"
+                     id="answers">
+
+                </div>
+
+
+                <div class="feedback"
+                     id="feedback">
+
+                </div>
+
+
+                <button class="next-btn"
+                        id="nextBtn"
+                        onclick="nextQuestion()">
+                    Next Question →
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <h3>
+            RGUKT Placement Preparation Portal
+        </h3>
+
+        <p>
+            Prepare smarter. Build skills. Get placement ready.
+        </p>
+
+        <p style="margin-top:10px;">
+            © 2026 RGUKT Placement Preparation Portal
+        </p>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* =================================================
+           QUESTION DATA
+        ================================================= */
+
+        const codingQuestions = {
+
+            Python: [
+
+                {
+                    question:
+                        "What is the output of print(2 + 3) in Python?",
+
+                    options: [
+                        "4",
+                        "5",
+                        "6",
+                        "23"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which keyword is used to define a function in Python?",
+
+                    options: [
+                        "function",
+                        "define",
+                        "def",
+                        "fun"
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "Which data type is used to store multiple values in a sequence?",
+
+                    options: [
+                        "list",
+                        "integer",
+                        "float",
+                        "boolean"
+                    ],
+
+                    answer: 0
+                },
+
+                {
+                    question:
+                        "Which symbol is used for comments in Python?",
+
+                    options: [
+                        "//",
+                        "/* */",
+                        "#",
+                        "<!-- -->"
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "What is the result of len('RGUKT')?",
+
+                    options: [
+                        "4",
+                        "5",
+                        "6",
+                        "7"
+                    ],
+
+                    answer: 1
+                }
+
+            ],
+
+
+            C: [
+
+                {
+                    question:
+                        "Which function is used to print output in C?",
+
+                    options: [
+                        "print()",
+                        "printf()",
+                        "display()",
+                        "output()"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which symbol is used to end a statement in C?",
+
+                    options: [
+                        ":",
+                        ".",
+                        ";",
+                        ","
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "Which data type stores an integer in C?",
+
+                    options: [
+                        "float",
+                        "char",
+                        "int",
+                        "double"
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "Which operator is used to get the address of a variable?",
+
+                    options: [
+                        "*",
+                        "&",
+                        "#",
+                        "%"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which loop executes at least once?",
+
+                    options: [
+                        "for",
+                        "while",
+                        "do-while",
+                        "if"
+                    ],
+
+                    answer: 2
+                }
+
+            ],
+
+
+            "C++": [
+
+                {
+                    question:
+                        "Which concept allows the same function name with different parameters?",
+
+                    options: [
+                        "Inheritance",
+                        "Polymorphism",
+                        "Encapsulation",
+                        "Abstraction"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which symbol is used for scope resolution in C++?",
+
+                    options: [
+                        ":",
+                        "::",
+                        ".",
+                        "->"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which keyword creates an object dynamically?",
+
+                    options: [
+                        "create",
+                        "malloc",
+                        "new",
+                        "object"
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "Which feature hides implementation details?",
+
+                    options: [
+                        "Abstraction",
+                        "Inheritance",
+                        "Compilation",
+                        "Looping"
+                    ],
+
+                    answer: 0
+                },
+
+                {
+                    question:
+                        "Which language is C++ based on?",
+
+                    options: [
+                        "Java",
+                        "C",
+                        "Python",
+                        "Pascal"
+                    ],
+
+                    answer: 1
+                }
+
+            ],
+
+
+            Java: [
+
+                {
+                    question:
+                        "Which keyword is used to create a class in Java?",
+
+                    options: [
+                        "class",
+                        "struct",
+                        "object",
+                        "define"
+                    ],
+
+                    answer: 0
+                },
+
+                {
+                    question:
+                        "Which method is the entry point of a Java program?",
+
+                    options: [
+                        "start()",
+                        "run()",
+                        "main()",
+                        "execute()"
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "Which keyword is used for inheritance in Java?",
+
+                    options: [
+                        "inherits",
+                        "extends",
+                        "implements",
+                        "super"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which data type stores true or false?",
+
+                    options: [
+                        "boolean",
+                        "bool",
+                        "logical",
+                        "bit"
+                    ],
+
+                    answer: 0
+                },
+
+                {
+                    question:
+                        "Java source files normally use which extension?",
+
+                    options: [
+                        ".class",
+                        ".java",
+                        ".jav",
+                        ".code"
+                    ],
+
+                    answer: 1
+                }
+
+            ],
+
+
+            SQL: [
+
+                {
+                    question:
+                        "Which command is used to retrieve data from a database?",
+
+                    options: [
+                        "GET",
+                        "FETCH",
+                        "SELECT",
+                        "READ"
+                    ],
+
+                    answer: 2
+                },
+
+                {
+                    question:
+                        "Which command is used to add a new row?",
+
+                    options: [
+                        "ADD",
+                        "INSERT",
+                        "CREATE",
+                        "PUT"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which command is used to remove rows?",
+
+                    options: [
+                        "REMOVE",
+                        "DELETE",
+                        "DROP",
+                        "CLEAR"
+                    ],
+
+                    answer: 1
+                },
+
+                {
+                    question:
+                        "Which SQL clause filters records?",
+
+                    options: [
+                        "WHERE",
+                        "FILTER",
+                        "CHECK",
+                        "HAVING"
+                    ],
+
+                    answer: 0
+                },
+
+                {
+                    question:
+                        "Which keyword sorts SQL results?",
+
+                    options: [
+                        "SORT BY",
+                        "ORDER BY",
+                        "GROUP BY",
+                        "ARRANGE"
+                    ],
+
+                    answer: 1
+                }
+
+            ]
+
+        };
+
+
+        /* =================================================
+           VARIABLES
+        ================================================= */
+
+        let currentLanguage = "Python";
+
+        let currentQuestion = 0;
+
+        let selectedQuestions = [];
+
+
+
+        /* =================================================
+           START PRACTICE
+        ================================================= */
+
+        function startPractice(language) {
+
+            currentLanguage = language;
+
+            currentQuestion = 0;
+
+            selectedQuestions =
+                codingQuestions[language] || [];
+
+            document
+                .getElementById("practiceTitle")
+                .textContent =
+                language + " Coding Practice";
+
+
+            document
+                .getElementById("practiceSection")
+                .classList.add("active");
+
+
+            document
+                .querySelector(".language-section")
+                .style.display = "none";
+
+
+            document
+                .querySelector(".hero")
+                .style.display = "none";
+
+
+            loadQuestion();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+
+        /* =================================================
+           LOAD QUESTION
+        ================================================= */
+
+        function loadQuestion() {
+
+            if (!selectedQuestions.length) {
+                return;
+            }
+
+
+            const question =
+                selectedQuestions[currentQuestion];
+
+
+            document
+                .getElementById("questionNumber")
+                .textContent =
+                "Question " +
+                (currentQuestion + 1) +
+                " of " +
+                selectedQuestions.length;
+
+
+            document
+                .getElementById("questionText")
+                .textContent =
+                question.question;
+
+
+            const answers =
+                document.getElementById("answers");
+
+
+            answers.innerHTML = "";
+
+
+            question.options.forEach(
+                (option, index) => {
+
+                    const button =
+                        document.createElement("button");
+
+
+                    button.className =
+                        "answer-btn";
+
+
+                    button.textContent =
+                        String.fromCharCode(65 + index) +
+                        ". " +
+                        option;
+
+
+                    button.onclick =
+                        function () {
+
+                            checkAnswer(
+                                index,
+                                button
+                            );
+
+                        };
+
+
+                    answers.appendChild(button);
+
+                }
+            );
+
+
+            const feedback =
+                document.getElementById("feedback");
+
+
+            feedback.className =
+                "feedback";
+
+
+            feedback.textContent = "";
+
+
+            document
+                .getElementById("nextBtn")
+                .style.display = "none";
+        }
+
+
+
+        /* =================================================
+           CHECK ANSWER
+        ================================================= */
+
+        function checkAnswer(
+            selectedIndex,
+            selectedButton
+        ) {
+
+            const question =
+                selectedQuestions[currentQuestion];
+
+
+            const allButtons =
+                document.querySelectorAll(
+                    ".answer-btn"
+                );
+
+
+            allButtons.forEach(
+                button => {
+                    button.disabled = true;
+                }
+            );
+
+
+            if (
+                selectedIndex ===
+                question.answer
+            ) {
+
+                selectedButton
+                    .classList
+                    .add("correct");
+
+
+                const feedback =
+                    document.getElementById(
+                        "feedback"
+                    );
+
+
+                feedback.textContent =
+                    "✓ Correct Answer!";
+
+
+                feedback.className =
+                    "feedback correct-feedback";
+
+            }
+
+            else {
+
+                selectedButton
+                    .classList
+                    .add("wrong");
+
+
+                allButtons[
+                    question.answer
+                ]
+                    .classList
+                    .add("correct");
+
+
+                const feedback =
+                    document.getElementById(
+                        "feedback"
+                    );
+
+
+                feedback.textContent =
+                    "✗ Wrong Answer. The correct answer is " +
+                    question.options[
+                        question.answer
+                    ];
+
+
+                feedback.className =
+                    "feedback wrong-feedback";
+            }
+
+
+            document
+                .getElementById("nextBtn")
+                .style.display = "inline-block";
+        }
+
+
+
+        /* =================================================
+           NEXT QUESTION
+        ================================================= */
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+
+            if (
+                currentQuestion >=
+                selectedQuestions.length
+            ) {
+
+                document
+                    .getElementById("questionText")
+                    .textContent =
+                    "🎉 You completed the " +
+                    currentLanguage +
+                    " coding practice!";
+
+
+                document
+                    .getElementById("questionNumber")
+                    .textContent =
+                    "Practice Completed";
+
+
+                document
+                    .getElementById("answers")
+                    .innerHTML = "";
+
+
+                document
+                    .getElementById("feedback")
+                    .className =
+                    "feedback";
+
+
+                document
+                    .getElementById("nextBtn")
+                    .style.display =
+                    "none";
+
+
+                return;
+            }
+
+
+            loadQuestion();
+        }
+
+
+
+        /* =================================================
+           BACK TO LANGUAGE CARDS
+        ================================================= */
+
+        function backToLanguages() {
+
+            document
+                .getElementById("practiceSection")
+                .classList
+                .remove("active");
+
+
+            document
+                .querySelector(".language-section")
+                .style.display = "block";
+
+
+            document
+                .querySelector(".hero")
+                .style.display = "block";
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+
+        /* =================================================
+           MOBILE MENU
+        ================================================= */
+
+        function toggleMenu() {
+
+            document
+                .getElementById("navLinks")
+                .classList
+                .toggle("show");
+        }
+
+    </script>
+
+</body>
+</html>

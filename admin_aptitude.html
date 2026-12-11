@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Aptitude Questions - RGUKT</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f3ea;
+            color: #333;
+        }
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        .header {
+            background: #8f1719;
+            color: white;
+            padding: 20px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #8f1719;
+            border: none;
+
+            padding: 10px 18px;
+
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ================================
+           CONTAINER
+        ================================= */
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #8f1719;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* ================================
+           BOXES
+        ================================= */
+
+        .form-box,
+        .questions-box {
+            background: white;
+
+            border: 1px solid #e5ddd0;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+        }
+
+        .form-box h3,
+        .questions-box h3 {
+            color: #8f1719;
+            margin-top: 0;
+        }
+
+        /* ================================
+           FORM
+        ================================= */
+
+        label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea,
+        select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            font-size: 15px;
+
+            border-radius: 4px;
+        }
+
+        textarea {
+
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+
+            outline: none;
+
+            border-color: #8f1719;
+        }
+
+        /* ================================
+           BUTTONS
+        ================================= */
+
+        .btn {
+
+            margin-top: 20px;
+
+            padding: 12px 22px;
+
+            border: none;
+
+            background: #8f1719;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .cancel-btn {
+            background: #777;
+            margin-left: 10px;
+        }
+
+        .edit-btn {
+            background: #555;
+            margin-right: 8px;
+        }
+
+        .delete-btn {
+            background: #a00000;
+        }
+
+        /* ================================
+           QUESTION CARD
+        ================================= */
+
+        .question-card {
+
+            border: 1px solid #ddd;
+
+            padding: 20px;
+
+            margin-bottom: 15px;
+
+            background: #fafafa;
+
+            border-radius: 5px;
+        }
+
+        .question-card h4 {
+
+            margin-top: 8px;
+
+            margin-bottom: 12px;
+
+            color: #333;
+
+            font-size: 17px;
+        }
+
+        /* ================================
+           CATEGORY
+        ================================= */
+
+        .category {
+
+            display: inline-block;
+
+            background: #8f1719;
+
+            color: white;
+
+            padding: 6px 12px;
+
+            font-size: 12px;
+
+            margin-bottom: 10px;
+
+            border-radius: 3px;
+        }
+
+        /* ================================
+           OPTIONS
+        ================================= */
+
+        .options {
+
+            margin: 12px 0;
+
+            line-height: 1.9;
+
+            background: white;
+
+            padding: 10px 15px;
+
+            border: 1px solid #eee;
+        }
+
+        /* ================================
+           ANSWER
+        ================================= */
+
+        .answer {
+
+            font-weight: bold;
+
+            color: green;
+
+            margin-top: 10px;
+        }
+
+        /* ================================
+           MESSAGE
+        ================================= */
+
+        .message {
+
+            padding: 15px;
+
+            margin-bottom: 20px;
+
+            background: white;
+
+            border: 1px solid #ddd;
+
+            border-radius: 4px;
+        }
+
+        .success {
+
+            color: green;
+
+            border-color: #b7dfb7;
+
+            background: #f0fff0;
+        }
+
+        .error {
+
+            color: #a00000;
+
+            border-color: #e5aaaa;
+
+            background: #fff0f0;
+        }
+
+        .loading {
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: #777;
+        }
+
+        /* ================================
+           CATEGORY GROUP
+        ================================= */
+
+        .category-section {
+
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+
+            color: #8f1719;
+
+            border-bottom: 2px solid #8f1719;
+
+            padding-bottom: 8px;
+
+            margin-bottom: 15px;
+        }
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            .header {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+            }
+
+            .container {
+
+                padding: 0 10px;
+            }
+
+            .form-box,
+            .questions-box {
+
+                padding: 15px;
+            }
+
+            .btn {
+
+                width: 100%;
+
+                margin-right: 0;
+
+                margin-left: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header class="header">
+
+    <h1>
+        RGUKT PLACEMENT PORTAL
+    </h1>
+
+    <button
+        class="back-btn"
+        onclick="goBack()">
+
+        ← ADMIN PANEL
+
+    </button>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main class="container">
+
+    <h2>
+        🧮 Manage Aptitude Questions
+    </h2>
+
+    <p class="description">
+
+        Add, edit and delete aptitude preparation
+        questions for students.
+
+    </p>
+
+
+    <!-- =================================================
+         MESSAGE
+    ================================================== -->
+
+    <div
+        id="message"
+        class="message"
+        style="display:none;">
+
+    </div>
+
+
+    <!-- =================================================
+         ADD / EDIT FORM
+    ================================================== -->
+
+    <div class="form-box">
+
+        <h3 id="formTitle">
+
+            ➕ Add New Question
+
+        </h3>
+
+
+        <!-- Hidden ID -->
+
+        <input
+            type="hidden"
+            id="questionId">
+
+
+        <!-- CATEGORY -->
+
+        <label>
+            Category
+        </label>
+
+        <select id="category">
+
+            <option value="quantitative">
+
+                Quantitative Aptitude
+
+            </option>
+
+            <option value="reasoning">
+
+                Logical Reasoning
+
+            </option>
+
+            <option value="verbal">
+
+                Verbal Ability
+
+            </option>
+
+        </select>
+
+
+        <!-- QUESTION -->
+
+        <label>
+            Question
+        </label>
+
+        <textarea
+            id="question"
+            placeholder="Enter aptitude question">
+        </textarea>
+
+
+        <!-- OPTION A -->
+
+        <label>
+            Option A
+        </label>
+
+        <input
+            type="text"
+            id="optionA"
+            placeholder="Enter option A">
+
+
+        <!-- OPTION B -->
+
+        <label>
+            Option B
+        </label>
+
+        <input
+            type="text"
+            id="optionB"
+            placeholder="Enter option B">
+
+
+        <!-- OPTION C -->
+
+        <label>
+            Option C
+        </label>
+
+        <input
+            type="text"
+            id="optionC"
+            placeholder="Enter option C">
+
+
+        <!-- OPTION D -->
+
+        <label>
+            Option D
+        </label>
+
+        <input
+            type="text"
+            id="optionD"
+            placeholder="Enter option D">
+
+
+        <!-- ANSWER -->
+
+        <label>
+            Correct Answer
+        </label>
+
+        <select id="answer">
+
+            <option value="">
+                Select correct answer
+            </option>
+
+            <option value="A">
+                A
+            </option>
+
+            <option value="B">
+                B
+            </option>
+
+            <option value="C">
+                C
+            </option>
+
+            <option value="D">
+                D
+            </option>
+
+        </select>
+
+
+        <!-- SAVE -->
+
+        <button
+            class="btn"
+            onclick="saveQuestion()"
+            id="saveBtn">
+
+            ADD QUESTION
+
+        </button>
+
+
+        <!-- CANCEL -->
+
+        <button
+            class="btn cancel-btn"
+            onclick="cancelEdit()"
+            id="cancelBtn"
+            style="display:none;">
+
+            CANCEL
+
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         EXISTING QUESTIONS
+    ================================================== -->
+
+    <div class="questions-box">
+
+        <h3>
+            📚 Existing Aptitude Questions
+        </h3>
+
+        <div id="questionsList">
+
+            <div class="loading">
+
+                Loading questions...
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+
+// =========================================================
+// CHECK ADMIN LOGIN
+// =========================================================
+
+if (
+    localStorage.getItem("rgukt_admin") !== "true"
+) {
+
+    window.location.href = "admin_login.html";
+
+}
+
+
+// =========================================================
+// GET ADMIN TOKEN
+// =========================================================
+
+const adminToken =
+    localStorage.getItem(
+        "rgukt_admin_token"
+    );
+
+
+// =========================================================
+// ELEMENTS
+// =========================================================
+
+const message =
+    document.getElementById("message");
+
+const questionsList =
+    document.getElementById("questionsList");
+
+
+// =========================================================
+// SHOW MESSAGE
+// =========================================================
+
+function showMessage(text, type) {
+
+    message.innerText = text;
+
+    message.className =
+        "message " + type;
+
+    message.style.display = "block";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =========================================================
+// LOAD QUESTIONS
+// =========================================================
+
+async function loadQuestions() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/aptitude",
+                {
+                    method: "GET",
+
+                    headers: {
+                        "X-Admin-Token":
+                            adminToken
+                    }
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to load questions."
+            );
+
+        }
+
+
+        displayQuestions(
+            data.questions || []
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "LOAD QUESTIONS ERROR:",
+            error
+        );
+
+        questionsList.innerHTML =
+
+            `<div class="message error">
+
+                ❌ ${escapeHTML(error.message)}
+
+            </div>`;
+
+    }
+
+}
+
+
+// =========================================================
+// DISPLAY QUESTIONS
+// =========================================================
+
+function displayQuestions(questions) {
+
+    questionsList.innerHTML = "";
+
+
+    if (!questions.length) {
+
+        questionsList.innerHTML =
+
+            `<div class="message">
+
+                No aptitude questions found.
+
+            </div>`;
+
+        return;
+
+    }
+
+
+    // ---------------------------------------------
+    // CATEGORY ORDER
+    // ---------------------------------------------
+
+    const categoryOrder = [
+
+        "Quantitative Aptitude",
+
+        "Logical Reasoning",
+
+        "Verbal Ability"
+
+    ];
+
+
+    // ---------------------------------------------
+    // GROUP QUESTIONS
+    // ---------------------------------------------
+
+    const grouped = {
+
+        "Quantitative Aptitude": [],
+
+        "Logical Reasoning": [],
+
+        "Verbal Ability": []
+
+    };
+
+
+    questions.forEach(function(q) {
+
+        let category =
+            normalizeCategory(q.category);
+
+
+        if (!grouped[category]) {
+
+            grouped[category] = [];
+
+        }
+
+
+        grouped[category].push(q);
+
+    });
+
+
+    // ---------------------------------------------
+    // DISPLAY EACH CATEGORY
+    // ---------------------------------------------
+
+    categoryOrder.forEach(function(category) {
+
+        if (
+            !grouped[category] ||
+            grouped[category].length === 0
+        ) {
+
+            return;
+
+        }
+
+
+        const section =
+            document.createElement("div");
+
+        section.className =
+            "category-section";
+
+
+        const title =
+            document.createElement("h3");
+
+        title.className =
+            "category-title";
+
+        title.innerText =
+            category +
+            " (" +
+            grouped[category].length +
+            " Questions)";
+
+
+        section.appendChild(title);
+
+
+        // -----------------------------------------
+        // QUESTIONS
+        // -----------------------------------------
+
+        grouped[category].forEach(function(q) {
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "question-card";
+
+
+            card.innerHTML = `
+
+                <span class="category">
+                    ${escapeHTML(
+                        normalizeCategory(q.category)
+                    )}
+                </span>
+
+                <h4>
+                    ${escapeHTML(
+                        q.question || ""
+                    )}
+                </h4>
+
+                <div class="options">
+
+                    <div>
+                        <strong>A.</strong>
+                        ${escapeHTML(
+                            q.option_a || ""
+                        )}
+                    </div>
+
+                    <div>
+                        <strong>B.</strong>
+                        ${escapeHTML(
+                            q.option_b || ""
+                        )}
+                    </div>
+
+                    <div>
+                        <strong>C.</strong>
+                        ${escapeHTML(
+                            q.option_c || ""
+                        )}
+                    </div>
+
+                    <div>
+                        <strong>D.</strong>
+                        ${escapeHTML(
+                            q.option_d || ""
+                        )}
+                    </div>
+
+                </div>
+
+                <div class="answer">
+
+                    Correct Answer:
+                    ${escapeHTML(
+                        q.answer || ""
+                    )}
+
+                </div>
+
+                <button
+                    class="btn edit-btn"
+                    onclick="editQuestion(${q.id})">
+
+                    ✏️ EDIT
+
+                </button>
+
+                <button
+                    class="btn delete-btn"
+                    onclick="deleteQuestion(${q.id})">
+
+                    🗑️ DELETE
+
+                </button>
+
+            `;
+
+
+            section.appendChild(card);
+
+        });
+
+
+        questionsList.appendChild(section);
+
+    });
+
+}
+
+
+// =========================================================
+// NORMALIZE CATEGORY
+// =========================================================
+
+function normalizeCategory(category) {
+
+    if (!category) {
+
+        return "Quantitative Aptitude";
+
+    }
+
+
+    const value =
+        String(category)
+        .trim()
+        .toLowerCase();
+
+
+    if (
+        value === "quantitative" ||
+        value === "quantitative aptitude"
+    ) {
+
+        return "Quantitative Aptitude";
+
+    }
+
+
+    if (
+        value === "reasoning" ||
+        value === "logical reasoning" ||
+        value === "logic and reasoning"
+    ) {
+
+        return "Logical Reasoning";
+
+    }
+
+
+    if (
+        value === "verbal" ||
+        value === "verbal ability"
+    ) {
+
+        return "Verbal Ability";
+
+    }
+
+
+    return category;
+
+}
+
+
+// =========================================================
+// CATEGORY VALUE FOR SELECT
+// =========================================================
+
+function getCategoryValue(category) {
+
+    const normalized =
+        normalizeCategory(category);
+
+
+    if (
+        normalized ===
+        "Quantitative Aptitude"
+    ) {
+
+        return "quantitative";
+
+    }
+
+
+    if (
+        normalized ===
+        "Logical Reasoning"
+    ) {
+
+        return "reasoning";
+
+    }
+
+
+    if (
+        normalized ===
+        "Verbal Ability"
+    ) {
+
+        return "verbal";
+
+    }
+
+
+    return "";
+
+}
+
+
+// =========================================================
+// SAVE QUESTION
+// =========================================================
+
+async function saveQuestion() {
+
+    const id =
+        document.getElementById(
+            "questionId"
+        ).value.trim();
+
+
+    const category =
+        document.getElementById(
+            "category"
+        ).value;
+
+
+    const question =
+        document.getElementById(
+            "question"
+        ).value.trim();
+
+
+    const optionA =
+        document.getElementById(
+            "optionA"
+        ).value.trim();
+
+
+    const optionB =
+        document.getElementById(
+            "optionB"
+        ).value.trim();
+
+
+    const optionC =
+        document.getElementById(
+            "optionC"
+        ).value.trim();
+
+
+    const optionD =
+        document.getElementById(
+            "optionD"
+        ).value.trim();
+
+
+    const answer =
+        document.getElementById(
+            "answer"
+        ).value;
+
+
+    // =================================================
+    // VALIDATION
+    // =================================================
+
+    if (!category) {
+
+        showMessage(
+            "Please select a category.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!question) {
+
+        showMessage(
+            "Please enter a question.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!optionA) {
+
+        showMessage(
+            "Please enter Option A.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!optionB) {
+
+        showMessage(
+            "Please enter Option B.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!optionC) {
+
+        showMessage(
+            "Please enter Option C.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!optionD) {
+
+        showMessage(
+            "Please enter Option D.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!answer) {
+
+        showMessage(
+            "Please select the correct answer.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    // =================================================
+    // PAYLOAD
+    // =================================================
+
+    const payload = {
+
+        category: category,
+
+        question: question,
+
+        option_a: optionA,
+
+        option_b: optionB,
+
+        option_c: optionC,
+
+        option_d: optionD,
+
+        answer: answer
+
+    };
+
+
+    try {
+
+        let url =
+            "/api/admin/aptitude";
+
+        let method =
+            "POST";
+
+
+        // ---------------------------------------------
+        // EDIT
+        // ---------------------------------------------
+
+        if (id) {
+
+            url =
+                "/api/admin/aptitude/" + id;
+
+            method =
+                "PUT";
+
+        }
+
+
+        console.log(
+            "Sending:",
+            payload
+        );
+
+
+        const response =
+            await fetch(
+                url,
+                {
+
+                    method: method,
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "X-Admin-Token":
+                            adminToken
+
+                    },
+
+                    body:
+                        JSON.stringify(payload)
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Server response:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to save question."
+            );
+
+        }
+
+
+        // =================================================
+        // CATEGORY NAME
+        // =================================================
+
+        const categoryName =
+            normalizeCategory(category);
+
+
+        // =================================================
+        // SUCCESS MESSAGE
+        // =================================================
+
+        if (id) {
+
+            showMessage(
+
+                "✅ Question updated successfully in " +
+                categoryName +
+                "!",
+
+                "success"
+
+            );
+
+        }
+
+        else {
+
+            showMessage(
+
+                "✅ Question added successfully to " +
+                categoryName +
+                "!",
+
+                "success"
+
+            );
+
+        }
+
+
+        // =================================================
+        // CLEAR FORM
+        // =================================================
+
+        clearForm();
+
+
+        // =================================================
+        // RELOAD QUESTIONS
+        // =================================================
+
+        await loadQuestions();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "SAVE QUESTION ERROR:",
+            error
+        );
+
+
+        showMessage(
+
+            "❌ " +
+            error.message,
+
+            "error"
+
+        );
+
+    }
+
+}
+
+
+// =========================================================
+// EDIT QUESTION
+// =========================================================
+
+async function editQuestion(id) {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/aptitude",
+                {
+
+                    method: "GET",
+
+                    headers: {
+
+                        "X-Admin-Token":
+                            adminToken
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to load questions."
+            );
+
+        }
+
+
+        const question =
+            data.questions.find(
+                q => String(q.id) === String(id)
+            );
+
+
+        if (!question) {
+
+            showMessage(
+                "❌ Question not found.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        // =================================================
+        // FILL FORM
+        // =================================================
+
+        document.getElementById(
+            "questionId"
+        ).value =
+            question.id;
+
+
+        document.getElementById(
+            "category"
+        ).value =
+            getCategoryValue(
+                question.category
+            );
+
+
+        document.getElementById(
+            "question"
+        ).value =
+            question.question || "";
+
+
+        document.getElementById(
+            "optionA"
+        ).value =
+            question.option_a || "";
+
+
+        document.getElementById(
+            "optionB"
+        ).value =
+            question.option_b || "";
+
+
+        document.getElementById(
+            "optionC"
+        ).value =
+            question.option_c || "";
+
+
+        document.getElementById(
+            "optionD"
+        ).value =
+            question.option_d || "";
+
+
+        document.getElementById(
+            "answer"
+        ).value =
+            question.answer || "";
+
+
+        // =================================================
+        // CHANGE FORM
+        // =================================================
+
+        document.getElementById(
+            "formTitle"
+        ).innerText =
+            "✏️ Edit Aptitude Question";
+
+
+        document.getElementById(
+            "saveBtn"
+        ).innerText =
+            "UPDATE QUESTION";
+
+
+        document.getElementById(
+            "cancelBtn"
+        ).style.display =
+            "inline-block";
+
+
+        // =================================================
+        // SCROLL TOP
+        // =================================================
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "EDIT QUESTION ERROR:",
+            error
+        );
+
+
+        showMessage(
+
+            "❌ " +
+            error.message,
+
+            "error"
+
+        );
+
+    }
+
+}
+
+
+// =========================================================
+// DELETE QUESTION
+// =========================================================
+
+async function deleteQuestion(id) {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to delete this question?"
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+
+                "/api/admin/aptitude/" +
+                id,
+
+                {
+
+                    method: "DELETE",
+
+                    headers: {
+
+                        "X-Admin-Token":
+                            adminToken
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Delete response:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                data.error ||
+                "Unable to delete question."
+
+            );
+
+        }
+
+
+        showMessage(
+
+            "✅ Question deleted successfully!",
+
+            "success"
+
+        );
+
+
+        // =================================================
+        // RELOAD QUESTIONS
+        // =================================================
+
+        await loadQuestions();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "DELETE QUESTION ERROR:",
+            error
+        );
+
+
+        showMessage(
+
+            "❌ " +
+            error.message,
+
+            "error"
+
+        );
+
+    }
+
+}
+
+
+// =========================================================
+// CLEAR FORM
+// =========================================================
+
+function clearForm() {
+
+    document.getElementById(
+        "questionId"
+    ).value = "";
+
+
+    document.getElementById(
+        "question"
+    ).value = "";
+
+
+    document.getElementById(
+        "optionA"
+    ).value = "";
+
+
+    document.getElementById(
+        "optionB"
+    ).value = "";
+
+
+    document.getElementById(
+        "optionC"
+    ).value = "";
+
+
+    document.getElementById(
+        "optionD"
+    ).value = "";
+
+
+    document.getElementById(
+        "answer"
+    ).value = "";
+
+
+    // Reset category
+
+    document.getElementById(
+        "category"
+    ).value =
+        "quantitative";
+
+
+    // Reset title
+
+    document.getElementById(
+        "formTitle"
+    ).innerText =
+        "➕ Add New Question";
+
+
+    // Reset button
+
+    document.getElementById(
+        "saveBtn"
+    ).innerText =
+        "ADD QUESTION";
+
+
+    // Hide cancel
+
+    document.getElementById(
+        "cancelBtn"
+    ).style.display =
+        "none";
+
+}
+
+
+// =========================================================
+// CANCEL EDIT
+// =========================================================
+
+function cancelEdit() {
+
+    clearForm();
+
+}
+
+
+// =========================================================
+// BACK TO ADMIN PANEL
+// =========================================================
+
+function goBack() {
+
+    window.location.href =
+        "admin_panel.html";
+
+}
+
+
+// =========================================================
+// ESCAPE HTML
+// =========================================================
+
+function escapeHTML(value) {
+
+    const div =
+        document.createElement("div");
+
+
+    div.textContent =
+        value == null
+            ? ""
+            : value;
+
+
+    return div.innerHTML;
+
+}
+
+
+// =========================================================
+// INITIAL LOAD
+// =========================================================
+
+loadQuestions();
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Registered Students - RGUKT</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f7f3ea;
+
+            color: #333;
+        }
+
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        .header {
+
+            background: #8f1719;
+
+            color: white;
+
+            padding: 20px 30px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .header h1 {
+
+            margin: 0;
+
+            font-size: 24px;
+        }
+
+
+        .back-btn {
+
+            background: white;
+
+            color: #8f1719;
+
+            border: none;
+
+            padding: 10px 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        /* ================================
+           MAIN
+        ================================= */
+
+        .container {
+
+            max-width: 1300px;
+
+            margin: 35px auto;
+
+            padding: 0 20px;
+        }
+
+
+        h2 {
+
+            color: #8f1719;
+
+            margin-bottom: 8px;
+        }
+
+
+        .description {
+
+            color: #666;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* ================================
+           SEARCH
+        ================================= */
+
+        .search-box {
+
+            background: white;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            border: 1px solid #e5ddd0;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ddd;
+
+            font-size: 15px;
+        }
+
+
+        /* ================================
+           TABLE
+        ================================= */
+
+        .table-container {
+
+            background: white;
+
+            border: 1px solid #e5ddd0;
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+        }
+
+
+        th {
+
+            background: #8f1719;
+
+            color: white;
+
+            padding: 14px;
+
+            text-align: left;
+        }
+
+
+        td {
+
+            padding: 13px;
+
+            border-bottom: 1px solid #eee;
+        }
+
+
+        tr:hover {
+
+            background: #faf5eb;
+        }
+
+
+        /* ================================
+           MESSAGE
+        ================================= */
+
+        .message {
+
+            padding: 15px;
+
+            background: white;
+
+            border: 1px solid #e5ddd0;
+
+            margin-bottom: 20px;
+
+            color: #666;
+        }
+
+
+        .error {
+
+            background: #fdeaea;
+
+            color: #a00000;
+
+            border: 1px solid #e5aaaa;
+        }
+
+
+        /* ================================
+           LOADING
+        ================================= */
+
+        .loading {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #777;
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            .header {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================
+     HEADER
+======================================= -->
+
+<header class="header">
+
+    <h1>
+        RGUKT PLACEMENT PORTAL
+    </h1>
+
+    <button
+        class="back-btn"
+        onclick="goBack()">
+
+        ← ADMIN PANEL
+
+    </button>
+
+</header>
+
+
+
+<!-- ======================================
+     MAIN
+======================================= -->
+
+<main class="container">
+
+    <h2>
+        👨‍🎓 Registered Students
+    </h2>
+
+    <p class="description">
+
+        View students registered in the
+        RGUKT Placement Portal.
+
+    </p>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name, roll number, email, department..."
+        >
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div
+        id="message"
+        class="message">
+
+        Loading students...
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Name
+                    </th>
+
+                    <th>
+                        Roll Number
+                    </th>
+
+                    <th>
+                        Email
+                    </th>
+
+                    <th>
+                        Mobile
+                    </th>
+
+                    <th>
+                        Department
+                    </th>
+
+                    <th>
+                        Year
+                    </th>
+
+                    <th>
+                        Registered At
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="studentTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+
+// ================================================
+// CHECK ADMIN LOGIN
+// ================================================
+
+if (
+    localStorage.getItem("rgukt_admin")
+    !== "true"
+) {
+
+    window.location.href =
+        "admin_login.html";
+
+}
+
+
+// ================================================
+// VARIABLES
+// ================================================
+
+let students = [];
+
+const studentTable =
+    document.getElementById(
+        "studentTable"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+const searchInput =
+    document.getElementById(
+        "searchInput"
+    );
+
+
+// ================================================
+// LOAD STUDENTS
+// ================================================
+
+async function loadStudents() {
+
+    try {
+
+        const adminToken =
+            localStorage.getItem("rgukt_admin_token");
+
+        if (!adminToken) {
+            window.location.href =
+                "admin_login.html";
+            return;
+        }
+
+        const response =
+            await fetch(
+                "/api/admin/students",
+                {
+                    method: "GET",
+                    headers: {
+                        "X-Admin-Token": adminToken
+                    }
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to load students."
+            );
+
+        }
+
+        students =
+            data.students || [];
+
+        displayStudents(students);
+
+        if (students.length === 0) {
+
+            message.innerText =
+                "No students registered yet.";
+
+        } else {
+
+            message.innerText =
+                students.length +
+                " student(s) registered.";
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        message.innerText =
+            error.message;
+
+        message.className =
+            "message error";
+
+    }
+
+}
+
+
+// ================================================
+// DISPLAY STUDENTS
+// ================================================
+
+function displayStudents(list) {
+
+    studentTable.innerHTML = "";
+
+
+    if (list.length === 0) {
+
+        studentTable.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="8"
+                    style="text-align:center;">
+
+                    No matching students found.
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+    }
+
+
+    list.forEach(function(student) {
+
+        const row =
+            document.createElement("tr");
+
+
+        row.innerHTML = `
+
+            <td>
+                ${student.id}
+            </td>
+
+            <td>
+                ${escapeHTML(student.full_name)}
+            </td>
+
+            <td>
+                ${escapeHTML(student.roll_number)}
+            </td>
+
+            <td>
+                ${escapeHTML(student.email)}
+            </td>
+
+            <td>
+                ${escapeHTML(student.mobile)}
+            </td>
+
+            <td>
+                ${escapeHTML(student.department || "")}
+            </td>
+
+            <td>
+                ${escapeHTML(student.year || "")}
+            </td>
+
+            <td>
+                ${student.created_at || ""}
+            </td>
+
+        `;
+
+
+        studentTable.appendChild(row);
+
+    });
+
+}
+
+
+// ================================================
+// SEARCH
+// ================================================
+
+searchInput.addEventListener(
+    "input",
+    function() {
+
+        const search =
+            this.value
+                .toLowerCase()
+                .trim();
+
+
+        const filtered =
+            students.filter(
+                function(student) {
+
+                    return (
+
+                        String(
+                            student.full_name
+                        )
+                        .toLowerCase()
+                        .includes(search)
+
+                        ||
+
+                        String(
+                            student.roll_number
+                        )
+                        .toLowerCase()
+                        .includes(search)
+
+                        ||
+
+                        String(
+                            student.email
+                        )
+                        .toLowerCase()
+                        .includes(search)
+
+                        ||
+
+                        String(
+                            student.department
+                        )
+                        .toLowerCase()
+                        .includes(search)
+
+                    );
+
+                }
+            );
+
+
+        displayStudents(
+            filtered
+        );
+
+    }
+);
+
+
+// ================================================
+// ESCAPE HTML
+// ================================================
+
+function escapeHTML(value) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value;
+
+    return div.innerHTML;
+
+}
+
+
+// ================================================
+// BACK TO ADMIN PANEL
+// ================================================
+
+function goBack() {
+
+    window.location.href =
+        "admin_panel.html";
+
+}
+
+
+// ================================================
+// LOAD DATA
+// ================================================
+
+loadStudents();
+
+
+</script>
+
+
+</body>
+
+</html>

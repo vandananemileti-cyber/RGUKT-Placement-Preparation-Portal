@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RGUKT Placement Preparation Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- NOTIFICATION CSS -->
+
+    <style>
+
+        .notification-container {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            font-size: 23px;
+            cursor: pointer;
+            padding: 8px;
+            color: #1e293b;
+        }
+
+        .notification-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: 0;
+            width: 320px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            z-index: 2000;
+            padding: 15px;
+            color: #1e293b;
+        }
+
+        .notification-container.show .notification-dropdown {
+            display: block;
+        }
+
+        .notification-dropdown h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #1d4ed8;
+        }
+
+        .notification-item {
+            padding: 13px 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+
+        .notification-empty {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .notification-footer {
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .notification-footer button {
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 768px) {
+
+            .notification-container {
+                display: inline-flex;
+            }
+
+            .notification-dropdown {
+                right: -90px;
+                width: 290px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- TOP SPACE -->
+
+    <header class="top-space"></header>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="nav">
+
+        <!-- BRAND -->
+
+        <a href="index.html" class="brand">
+
+            <div class="brand-mark">
+
+                <img src="assets/rgukt-logo.png" alt="RGUKT Logo">
+
+            </div>
+
+            <div>
+
+                <div class="brand-main">
+                    RGUKT
+                </div>
+
+                <div class="brand-sub">
+                    RAJIV GANDHI UNIVERSITY OF<br>
+                    KNOWLEDGE TECHNOLOGIES
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- NAV LINKS -->
+
+        <div class="nav-links" id="navLinks">
+
+            <a class="active" href="index.html">
+                HOME
+            </a>
+
+            <a href="resources.html" class="nav-link">
+                RESOURCES
+            </a>
+
+            <a href="about.html" class="nav-link">
+                ABOUT
+            </a>
+
+            <a href="preparation.html" class="nav-link">
+                PREPARATION
+            </a>
+
+            <a href="companies.html" class="nav-link">
+                COMPANIES
+            </a>
+
+            <a href="contact.html" class="nav-link">
+                CONTACT
+            </a>
+
+
+            <!-- NOTIFICATION ICON -->
+
+            <div class="notification-container" id="notificationContainer">
+
+                <button
+                    class="notification-btn"
+                    id="notificationBtn"
+                    type="button"
+                    onclick="toggleNotifications()"
+                    aria-label="Notifications"
+                    aria-expanded="false">
+
+                    🔔
+
+                    <span class="notification-count" id="notificationCount">
+                        3
+                    </span>
+
+                </button>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="notification-dropdown" id="notificationDropdown">
+
+                    <h3>🔔 Notifications</h3>
+
+                    <div id="notificationList">
+
+                        <div class="notification-item">
+                            📢 New aptitude questions added!
+                        </div>
+
+                        <div class="notification-item">
+                            💻 New coding practice available!
+                        </div>
+
+                        <div class="notification-item">
+                            🎯 Placement preparation updates available!
+                        </div>
+
+                    </div>
+
+                    <div class="notification-footer">
+
+                        <button type="button" onclick="clearNotifications()">
+                            Clear notifications
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT LOGIN -->
+
+            <a class="login" href="login.html">
+                STUDENT LOGIN
+            </a>
+
+
+            <!-- REGISTER -->
+
+            <a class="register" href="register.html">
+                REGISTER
+            </a>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+            class="menu"
+            onclick="toggleMenu()"
+            type="button">
+
+            ☰
+
+        </button>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-left">
+
+                <div class="tag">
+                    RAJIV GANDHI UNIVERSITY OF
+                    KNOWLEDGE TECHNOLOGIES
+                </div>
+
+                <h1>
+                    How to Prepare for<br>
+                    <span>Campus Placements:</span>
+                </h1>
+
+                <h2>
+                    Complete Preparation Portal for Students
+                </h2>
+
+                <p>
+                    Build your skills, practice coding, improve aptitude,
+                    prepare for interviews and discover placement
+                    opportunities — all in one place.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="preparation.html" class="primary">
+                        START PREPARATION
+                    </a>
+
+                    <a href="companies.html" class="secondary">
+                        VIEW OPPORTUNITIES
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO IMAGE -->
+
+            <div class="hero-right">
+
+                <div class="shape shape-one"></div>
+                <div class="shape shape-two"></div>
+
+                <div class="photo-card">
+
+                    <img
+                        src="assets/students.jpg"
+                        alt="Students preparing for campus placements">
+
+                    <div class="photo-label">
+                        PLACEMENT READY
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT / INTRODUCTION -->
+
+        <section class="intro">
+
+            <div class="intro-heading">
+
+                <div class="mini-tag">
+                    YOUR PLACEMENT JOURNEY
+                </div>
+
+                <h2>
+                    Prepare today. Perform tomorrow.
+                </h2>
+
+                <p>
+                    Everything RGUKT students need to become
+                    placement-ready.
+                </p>
+
+                <a href="about.html" class="primary">
+                    LEARN MORE ABOUT THE PORTAL
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREPARATION SECTION -->
+
+        <section class="intro">
+
+            <div class="intro-heading">
+
+                <div class="mini-tag">
+                    PREPARATION AREAS
+                </div>
+
+                <h2>
+                    Choose Your Preparation Area
+                </h2>
+
+                <p>
+                    Start preparing for aptitude, coding,
+                    interviews and resume building.
+                </p>
+
+            </div>
+
+
+            <div class="prep-cards">
+
+
+                <!-- APTITUDE -->
+
+                <article
+                    class="prep-card prep-card--aptitude"
+                    onclick="window.location.href='aptitude.html'">
+
+                    <div class="prep-card__img">
+
+                        <img src="assets/aptitude.png" alt="Aptitude Preparation">
+
+                    </div>
+
+                    <div class="prep-card__body">
+
+                        <span class="prep-card__number">01</span>
+
+                        <h3>APTITUDE</h3>
+
+                        <p>
+                            Quantitative aptitude, logical reasoning,
+                            verbal ability and timed practice.
+                        </p>
+
+                        <div class="prep-card__tags">
+
+                            <span>Quant</span>
+                            <span>Logical</span>
+                            <span>Verbal</span>
+
+                        </div>
+
+                        <span class="prep-card__cta">
+                            Explore Aptitude →
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CODING -->
+
+                <article
+                    class="prep-card prep-card--coding"
+                    onclick="window.location.href='coding.html'">
+
+                    <div class="prep-card__img">
+
+                        <img src="assets/coding.png" alt="Coding Practice">
+
+                    </div>
+
+                    <div class="prep-card__body">
+
+                        <span class="prep-card__number">02</span>
+
+                        <h3>CODING</h3>
+
+                        <p>
+                            Practice C, C++, Java, Python,
+                            SQL and placement coding questions.
+                        </p>
+
+                        <div class="prep-card__tags">
+
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>C++</span>
+                            <span>SQL</span>
+
+                        </div>
+
+                        <span class="prep-card__cta">
+                            Practice Coding →
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- INTERVIEW -->
+
+                <article
+                    class="prep-card prep-card--interview"
+                    onclick="window.location.href='interview.html'">
+
+                    <div class="prep-card__img">
+
+                        <img src="assets/interview.png" alt="Interview Preparation">
+
+                    </div>
+
+                    <div class="prep-card__body">
+
+                        <span class="prep-card__number">03</span>
+
+                        <h3>INTERVIEWS</h3>
+
+                        <p>
+                            Prepare for HR and technical rounds
+                            with interview questions.
+                        </p>
+
+                        <div class="prep-card__tags">
+
+                            <span>HR</span>
+                            <span>Technical</span>
+                            <span>Mock</span>
+
+                        </div>
+
+                        <span class="prep-card__cta">
+                            Prepare for Interview →
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RESUME -->
+
+                <article
+                    class="prep-card prep-card--resume"
+                    onclick="window.location.href='resume.html'">
+
+                    <div class="prep-card__img">
+
+                        <img src="assets/resume.png" alt="Resume Building">
+
+                    </div>
+
+                    <div class="prep-card__body">
+
+                        <span class="prep-card__number">04</span>
+
+                        <h3>RESUME</h3>
+
+                        <p>
+                            Create a professional resume and
+                            improve it with placement-focused tips.
+                        </p>
+
+                        <div class="prep-card__tags">
+
+                            <span>ATS</span>
+                            <span>Projects</span>
+                            <span>Skills</span>
+
+                        </div>
+
+                        <span class="prep-card__cta">
+                            Build Resume →
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div style="text-align:center; margin-top:35px;">
+
+                <a href="preparation.html" class="primary">
+                    VIEW COMPLETE PREPARATION
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPANIES SECTION -->
+
+        <section class="companies" id="companies">
+
+            <div class="mini-tag">
+                PLACEMENT OPPORTUNITIES
+            </div>
+
+            <h2>
+                Prepare for leading recruiters
+            </h2>
+
+            <p>
+                Company-focused preparation for your next
+                placement opportunity.
+            </p>
+
+            <div class="company-list">
+
+                <div>TCS</div>
+                <div>INFOSYS</div>
+                <div>WIPRO</div>
+                <div>ACCENTURE</div>
+                <div>COGNIZANT</div>
+                <div>DELOITTE</div>
+                <div>AMAZON</div>
+                <div>MICROSOFT</div>
+
+            </div>
+
+            <div style="text-align:center; margin-top:30px;">
+
+                <a href="companies.html" class="primary">
+                    VIEW ALL COMPANIES
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="cta">
+
+            <div>
+
+                <div class="mini-tag light">
+                    START YOUR JOURNEY
+                </div>
+
+                <h2>
+                    Ready to become placement-ready?
+                </h2>
+
+                <p>
+                    Register and start your personalized
+                    placement preparation journey.
+                </p>
+
+            </div>
+
+            <a class="primary light-btn" href="register.html">
+                CREATE STUDENT ACCOUNT
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FLOATING AI CHATBOT BUTTON -->
+
+    <button
+        class="chatbot-fab"
+        id="chatbotFab"
+        type="button"
+        aria-label="Open RGUKT AI Placement Assistant">
+
+        <span class="chatbot-fab-icon">
+            🤖
+        </span>
+
+        <span class="chatbot-fab-label">
+            AI Assistant
+        </span>
+
+    </button>
+
+
+    <!-- CHATBOT WINDOW -->
+
+    <div class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
+
+        <div class="chatbot-header">
+
+            <div class="chatbot-title-wrap">
+
+                <div class="chatbot-avatar">
+                    🤖
+                </div>
+
+                <div>
+
+                    <strong>
+                        RGUKT AI Placement Assistant
+                    </strong>
+
+                    <span>
+                        Online • Placement support
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                class="chatbot-close"
+                id="chatbotClose"
+                type="button"
+                aria-label="Close chatbot">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- CHAT MESSAGES -->
+
+        <div class="chatbot-messages" id="chatbotMessages">
+
+            <div class="chat-message bot">
+
+                <div class="chat-bubble">
+
+                    Hello! 👋 I’m your RGUKT Placement Assistant.
+
+                    <br><br>
+
+                    Ask me about coding, aptitude, interviews,
+                    resumes, or placement preparation.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK SUGGESTIONS -->
+
+        <div class="chatbot-chips" id="chatbotChips">
+
+            <button
+                type="button"
+                class="chatbot-chip"
+                onclick="sendQuickPrompt('TCS Preparation Guide')">
+
+                ⚡ TCS Prep
+
+            </button>
+
+            <button
+                type="button"
+                class="chatbot-chip"
+                onclick="sendQuickPrompt('Aptitude Formulas')">
+
+                📊 Quant Formulas
+
+            </button>
+
+            <button
+                type="button"
+                class="chatbot-chip"
+                onclick="sendQuickPrompt('Top Placement Coding Questions')">
+
+                💻 Coding Topics
+
+            </button>
+
+            <button
+                type="button"
+                class="chatbot-chip"
+                onclick="sendQuickPrompt('HR Interview Tips')">
+
+                🗣️ HR Interview
+
+            </button>
+
+            <button
+                type="button"
+                class="chatbot-chip"
+                onclick="sendQuickPrompt('Resume Building Tips')">
+
+                📄 Resume Prep
+
+            </button>
+
+        </div>
+
+
+        <!-- CHAT INPUT -->
+
+        <form class="chatbot-form" id="chatbotForm">
+
+            <input
+                id="chatbotInput"
+                type="text"
+                maxlength="4000"
+                autocomplete="off"
+                placeholder="Ask a placement question..."
+                aria-label="Chat message">
+
+            <button type="submit" aria-label="Send message">
+                ➤
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            <strong>RGUKT</strong>
+
+            <span>
+                Placement Preparation Portal
+            </span>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+            <a href="resources.html">Resources</a>
+            <a href="about.html">About</a>
+            <a href="preparation.html">Preparation</a>
+            <a href="companies.html">Companies</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Student Login</a>
+            <a href="register.html">Register</a>
+
+        </div>
+
+        <p>
+            © 2026 Rajiv Gandhi University of Knowledge Technologies
+            · Placement Preparation Portal
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* =====================================
+           MOBILE MENU
+        ===================================== */
+
+        function toggleMenu() {
+
+            document
+                .getElementById("navLinks")
+                .classList
+                .toggle("show");
+
+        }
+
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(function(link) {
+
+                link.addEventListener("click", function() {
+
+                    document
+                        .getElementById("navLinks")
+                        .classList
+                        .remove("show");
+
+                });
+
+            });
+
+
+        /* =====================================
+           NOTIFICATION SYSTEM
+        ===================================== */
+
+        const notificationContainer =
+            document.getElementById("notificationContainer");
+
+        const notificationBtn =
+            document.getElementById("notificationBtn");
+
+        const notificationCount =
+            document.getElementById("notificationCount");
+
+        const notificationList =
+            document.getElementById("notificationList");
+
+
+        // Open and close notification dropdown
+
+        function toggleNotifications() {
+
+            const isOpen =
+                notificationContainer.classList.toggle("show");
+
+            notificationBtn.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+        }
+
+
+        // Close notifications when clicking outside
+
+        document.addEventListener("click", function(event) {
+
+            if (!notificationContainer.contains(event.target)) {
+
+                notificationContainer.classList.remove("show");
+
+                notificationBtn.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+        });
+
+
+        // Clear all notifications
+
+        function clearNotifications() {
+
+            notificationList.innerHTML = `
+                <div class="notification-empty">
+                    No new notifications! 🎉
+                </div>
+            `;
+
+            notificationCount.style.display = "none";
+
+        }
+
+
+        /* =====================================
+           CHATBOT ELEMENTS
+        ===================================== */
+
+        const chatbotFab =
+            document.getElementById("chatbotFab");
+
+        const chatbotPanel =
+            document.getElementById("chatbotPanel");
+
+        const chatbotClose =
+            document.getElementById("chatbotClose");
+
+        const chatbotForm =
+            document.getElementById("chatbotForm");
+
+        const chatbotInput =
+            document.getElementById("chatbotInput");
+
+        const chatbotMessages =
+            document.getElementById("chatbotMessages");
+
+
+        /* =====================================
+           CHAT HISTORY
+        ===================================== */
+
+        const chatHistory = [];
+
+
+        /* =====================================
+           OPEN CHATBOT
+        ===================================== */
+
+        function openChatbot() {
+
+            chatbotPanel.classList.add("open");
+
+            chatbotPanel.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+            chatbotInput.focus();
+
+        }
+
+
+        /* =====================================
+           CLOSE CHATBOT
+        ===================================== */
+
+        function closeChatbot() {
+
+            chatbotPanel.classList.remove("open");
+
+            chatbotPanel.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+        }
+
+
+        chatbotFab.addEventListener(
+            "click",
+            openChatbot
+        );
+
+        chatbotClose.addEventListener(
+            "click",
+            closeChatbot
+        );
+
+
+        /* =====================================
+           FORMAT AI RESPONSE
+        ===================================== */
+
+        function formatMarkdownText(text) {
+
+            if (!text) {
+                return "";
+            }
+
+            let safe = text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            safe = safe.replace(
+                /\*\*(.*?)\*\*/g,
+                "<strong>$1</strong>"
+            );
+
+            safe = safe.replace(
+                /`([^`]+)`/g,
+                "<code>$1</code>"
+            );
+
+            safe = safe.replace(
+                /\n/g,
+                "<br>"
+            );
+
+            return safe;
+
+        }
+
+
+        /* =====================================
+           ADD CHAT MESSAGE
+        ===================================== */
+
+        function addChatMessage(text, role) {
+
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "chat-message " + role;
+
+            const bubble =
+                document.createElement("div");
+
+            bubble.className =
+                "chat-bubble";
+
+            if (role === "bot") {
+
+                bubble.innerHTML =
+                    formatMarkdownText(text);
+
+            } else {
+
+                bubble.textContent =
+                    text;
+
+            }
+
+            row.appendChild(bubble);
+
+            chatbotMessages.appendChild(row);
+
+            chatbotMessages.scrollTop =
+                chatbotMessages.scrollHeight;
+
+            return bubble;
+
+        }
+
+
+        /* =====================================
+           QUICK PROMPT
+        ===================================== */
+
+        function sendQuickPrompt(promptText) {
+
+            chatbotInput.value =
+                promptText;
+
+            chatbotForm.dispatchEvent(
+                new Event("submit", {
+                    bubbles: true,
+                    cancelable: true
+                })
+            );
+
+        }
+
+
+        /* =====================================
+           SEND CHAT MESSAGE
+        ===================================== */
+
+        chatbotForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+                const message =
+                    chatbotInput.value.trim();
+
+                if (!message) {
+                    return;
+                }
+
+                addChatMessage(
+                    message,
+                    "user"
+                );
+
+                chatHistory.push({
+                    role: "user",
+                    content: message
+                });
+
+                chatbotInput.value = "";
+
+                chatbotInput.disabled = true;
+
+                const loadingBubble =
+                    addChatMessage(
+                        "Thinking...",
+                        "bot"
+                    );
+
+                try {
+
+                    const response =
+                        await fetch("/api/chat", {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                messages: chatHistory
+                            })
+
+                        });
+
+
+                    const data =
+                        await response.json();
+
+
+                    console.log(
+                        "Server response:",
+                        data
+                    );
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            data.error ||
+                            "Server returned an error."
+                        );
+
+                    }
+
+
+                    if (!data.reply) {
+
+                        throw new Error(
+                            "AI response is empty."
+                        );
+
+                    }
+
+
+                    loadingBubble.innerHTML =
+                        formatMarkdownText(data.reply);
+
+
+                    chatHistory.push({
+                        role: "assistant",
+                        content: data.reply
+                    });
+
+                }
+
+                catch(error) {
+
+                    console.error(
+                        "CHAT ERROR:",
+                        error
+                    );
+
+                    loadingBubble.textContent =
+                        "Sorry, I could not connect to the AI. " +
+                        error.message;
+
+                    chatHistory.pop();
+
+                }
+
+                finally {
+
+                    chatbotInput.disabled = false;
+
+                    chatbotInput.focus();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

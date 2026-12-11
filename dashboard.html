@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - RGUKT Placement Preparation Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            min-height: 75px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            color: #1d4ed8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* RIGHT SIDE NAVBAR */
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* NOTIFICATION BELL */
+
+        .notification-container {
+            position: relative;
+        }
+
+        .notification-button {
+            position: relative;
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+        }
+
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: -80px;
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            z-index: 2000;
+        }
+
+        .notification-dropdown.show {
+            display: block;
+        }
+
+        .notification-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .notification-header h3 {
+            font-size: 15px;
+        }
+
+        .notification-header button {
+            border: none;
+            background: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .notification-item {
+            padding: 13px 15px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+
+        .notification-item.unread {
+            background: #eff6ff;
+        }
+
+        .notification-item h4 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .notification-item p {
+            font-size: 12px;
+            color: #64748b;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-item small {
+            display: block;
+            margin-top: 5px;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .empty-notifications {
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* STUDENT PROFILE */
+
+        .profile-menu {
+            position: relative;
+        }
+
+        .profile-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+            border: 2px solid #dbeafe;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 52px;
+            width: 230px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 3000;
+            overflow: hidden;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .profile-info {
+            padding: 15px;
+            background: #eff6ff;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .profile-info small {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .profile-dropdown a,
+        .profile-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #334155;
+            border: none;
+            background: white;
+            text-align: left;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .profile-dropdown a:hover,
+        .profile-dropdown button:hover {
+            background: #f1f5f9;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome-section {
+            background: linear-gradient(120deg, #1d4ed8, #6366f1);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            font-size: 14px;
+        }
+
+        /* STUDENT DETAILS */
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 18px;
+            color: #1e293b;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .detail-card h4 {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-card p {
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* PREPARATION CARDS */
+
+        .preparation-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .prep-card {
+            background: white;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.3s;
+        }
+
+        .prep-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .prep-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .prep-card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .prep-card p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .student-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .preparation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+
+            .brand h2 {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .student-details {
+                grid-template-columns: 1fr;
+            }
+
+            .preparation-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .notification-dropdown {
+                right: -65px;
+                width: 290px;
+            }
+
+            .welcome-section h1 {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+
+            <img src="assets/rgukt-logo.png" alt="RGUKT Logo">
+
+            <h2>RGUKT</h2>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="preparation.html">Preparation</a>
+
+            <a href="companies.html">Companies</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div class="nav-right">
+
+            <!-- NOTIFICATION BELL -->
+
+            <div class="notification-container">
+
+                <button class="notification-button"
+                        onclick="toggleNotifications()">
+
+                    🔔
+
+                    <span class="notification-badge"
+                          id="notificationBadge">0</span>
+
+                </button>
+
+
+                <div class="notification-dropdown"
+                     id="notificationDropdown">
+
+                    <div class="notification-header">
+
+                        <h3>Notifications</h3>
+
+                        <button onclick="loadStudentNotifications()">
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div id="notificationList">
+
+                        <div class="empty-notifications">
+                            Loading notifications...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT PROFILE -->
+
+            <div class="profile-menu">
+
+                <button class="profile-button"
+                        onclick="toggleProfileMenu()">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        S
+                    </div>
+
+                </button>
+
+
+                <div class="profile-dropdown"
+                     id="profileDropdown">
+
+                    <div class="profile-info">
+
+                        <strong id="profileStudentName">
+                            Student
+                        </strong>
+
+                        <small id="profileStudentRoll">
+                            Roll Number
+                        </small>
+
+                    </div>
+
+                    <a href="student_settings.html">
+                        ⚙️ Settings
+                    </a>
+
+                    <button onclick="logout()">
+                        🚪 Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- WELCOME -->
+
+        <section class="welcome-section">
+
+            <h1>
+                Welcome, <span id="welcomeName">Student</span>!
+            </h1>
+
+            <p>
+                Welcome to your RGUKT Placement Preparation Portal.
+                Prepare yourself for your dream job.
+            </p>
+
+        </section>
+
+
+        <!-- STUDENT PROFILE DETAILS -->
+
+        <h2 class="section-title">
+            My Profile
+        </h2>
+
+
+        <section class="student-details">
+
+            <div class="detail-card">
+
+                <h4>Full Name</h4>
+
+                <p id="studentName">Loading...</p>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <h4>Roll Number</h4>
+
+                <p id="studentRoll">Loading...</p>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <h4>Email Address</h4>
+
+                <p id="studentEmail">Loading...</p>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <h4>Mobile Number</h4>
+
+                <p id="studentMobile">Loading...</p>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <h4>Department</h4>
+
+                <p id="studentDepartment">Loading...</p>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <h4>Academic Year</h4>
+
+                <p id="studentYear">Loading...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLACEMENT PREPARATION -->
+
+        <h2 class="section-title">
+            Placement Preparation
+        </h2>
+
+
+        <section class="preparation-grid">
+
+            <a href="aptitude.html" class="prep-card">
+
+                <div class="prep-icon">🧠</div>
+
+                <h3>Aptitude</h3>
+
+                <p>Practice aptitude questions and mock tests.</p>
+
+            </a>
+
+
+            <a href="coding.html" class="prep-card">
+
+                <div class="prep-icon">💻</div>
+
+                <h3>Coding</h3>
+
+                <p>Improve your programming skills.</p>
+
+            </a>
+
+
+            <a href="interview.html" class="prep-card">
+
+                <div class="prep-icon">🎯</div>
+
+                <h3>Interview</h3>
+
+                <p>Prepare for technical and HR interviews.</p>
+
+            </a>
+
+
+            <a href="resume.html" class="prep-card">
+
+                <div class="prep-icon">📄</div>
+
+                <h3>Resume Builder</h3>
+
+                <p>Create your professional resume.</p>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 RGUKT Placement Preparation Portal.
+        All Rights Reserved.
+
+    </footer>
+
+
+
+    <script>
+
+        // =====================================
+        // LOAD STUDENT DETAILS
+        // =====================================
+
+        let studentData = null;
+
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const storedStudent =
+                localStorage.getItem("rgukt_student");
+
+
+            if (!storedStudent) {
+
+                alert("Please login first.");
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+
+            try {
+
+                studentData = JSON.parse(storedStudent);
+
+            } catch (error) {
+
+                console.error("Student data error:", error);
+
+                localStorage.removeItem("rgukt_student");
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+
+            if (!studentData || !studentData.id) {
+
+                alert("Student information is missing. Please login again.");
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+
+            // Student information
+
+            const fullName = studentData.full_name || "Student";
+
+
+            document.getElementById("welcomeName").textContent =
+                fullName;
+
+
+            document.getElementById("studentName").textContent =
+                fullName;
+
+
+            document.getElementById("studentRoll").textContent =
+                studentData.roll_number || "Not available";
+
+
+            document.getElementById("studentEmail").textContent =
+                studentData.email || "Not available";
+
+
+            document.getElementById("studentMobile").textContent =
+                studentData.mobile || "Not available";
+
+
+            document.getElementById("studentDepartment").textContent =
+                studentData.department || "Not available";
+
+
+            document.getElementById("studentYear").textContent =
+                studentData.year || "Not available";
+
+
+            // Load profile avatar
+
+            loadStudentProfile();
+
+
+            // Load student notifications
+
+            loadStudentNotifications();
+
+        });
+
+
+
+        // =====================================
+        // STUDENT PROFILE MENU
+        // =====================================
+
+        function loadStudentProfile() {
+
+            if (!studentData) return;
+
+
+            const name = studentData.full_name || "Student";
+
+
+            document.getElementById("profileStudentName").textContent =
+                name;
+
+
+            document.getElementById("profileStudentRoll").textContent =
+                studentData.roll_number || "Student";
+
+
+            document.getElementById("profileAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        }
+
+
+
+        function toggleProfileMenu() {
+
+            const dropdown =
+                document.getElementById("profileDropdown");
+
+            dropdown.classList.toggle("show");
+
+        }
+
+
+
+        // =====================================
+        // NOTIFICATION DROPDOWN
+        // =====================================
+
+        function toggleNotifications() {
+
+            const dropdown =
+                document.getElementById("notificationDropdown");
+
+            dropdown.classList.toggle("show");
+
+        }
+
+
+
+        // =====================================
+        // LOAD STUDENT NOTIFICATIONS FROM DATABASE
+        // =====================================
+
+        async function loadStudentNotifications() {
+
+            if (!studentData || !studentData.id) return;
+
+
+            const notificationList =
+                document.getElementById("notificationList");
+
+
+            try {
+
+                const response = await fetch(
+                    `/api/student/notifications?student_id=${encodeURIComponent(studentData.id)}`
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to load notifications. Status: " +
+                        response.status
+                    );
+
+                }
+
+
+                const data = await response.json();
+
+
+                const notifications =
+                    Array.isArray(data) ? data : (data.notifications || []);
+
+
+                notificationList.innerHTML = "";
+
+
+                if (notifications.length === 0) {
+
+                    notificationList.innerHTML = `
+                        <div class="empty-notifications">
+                            No notifications available.
+                        </div>
+                    `;
+
+                    updateNotificationBadge(0);
+
+                    return;
+
+                }
+
+
+                // Count unread notifications
+
+                const unreadCount = notifications.filter(
+                    notification => !notification.is_read
+                ).length;
+
+
+                updateNotificationBadge(unreadCount);
+
+
+                // Display notifications
+
+                notifications.forEach(notification => {
+
+                    const item = document.createElement("div");
+
+                    item.className = "notification-item";
+
+
+                    if (!notification.is_read) {
+
+                        item.classList.add("unread");
+
+                    }
+
+
+                    const title = document.createElement("h4");
+
+                    title.textContent = notification.title || "Announcement";
+
+
+                    const message = document.createElement("p");
+
+                    message.textContent = notification.message || "";
+
+
+                    const date = document.createElement("small");
+
+                    date.textContent =
+                        notification.created_at || "";
+
+
+                    item.appendChild(title);
+
+                    item.appendChild(message);
+
+                    item.appendChild(date);
+
+
+                    item.addEventListener("click", function() {
+
+                        markNotificationAsRead(notification.id, item);
+
+                    });
+
+
+                    notificationList.appendChild(item);
+
+                });
+
+
+            } catch (error) {
+
+                console.error("Notification error:", error);
+
+
+                notificationList.innerHTML = `
+                    <div class="empty-notifications">
+                        Unable to load notifications.
+                        Please try again.
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+
+        // =====================================
+        // UPDATE NOTIFICATION BADGE
+        // =====================================
+
+        function updateNotificationBadge(count) {
+
+            const badge =
+                document.getElementById("notificationBadge");
+
+
+            if (count > 0) {
+
+                badge.textContent = count > 99 ? "99+" : count;
+
+                badge.style.display = "flex";
+
+            } else {
+
+                badge.style.display = "none";
+
+            }
+
+        }
+
+
+
+        // =====================================
+        // MARK NOTIFICATION AS READ
+        // =====================================
+
+        async function markNotificationAsRead(notificationId, item) {
+
+            if (!studentData || !studentData.id) return;
+
+
+            if (!item.classList.contains("unread")) return;
+
+
+            try {
+
+                const response = await fetch(
+                    `/api/student/notifications/${notificationId}/read`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            student_id: studentData.id
+                        })
+
+                    }
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error("Unable to mark notification as read.");
+
+                }
+
+
+                item.classList.remove("unread");
+
+
+                // Refresh unread count
+
+                loadStudentNotifications();
+
+
+            } catch (error) {
+
+                console.error("Mark as read error:", error);
+
+            }
+
+        }
+
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        function logout() {
+
+            localStorage.removeItem("rgukt_student");
+
+            window.location.href = "login.html";
+
+        }
+
+
+
+        // =====================================
+        // CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+        // =====================================
+
+        document.addEventListener("click", function(event) {
+
+            const profileMenu =
+                document.querySelector(".profile-menu");
+
+
+            const notificationMenu =
+                document.querySelector(".notification-container");
+
+
+            if (
+                profileMenu &&
+                !profileMenu.contains(event.target)
+            ) {
+
+                document.getElementById("profileDropdown")
+                    .classList.remove("show");
+
+            }
+
+
+            if (
+                notificationMenu &&
+                !notificationMenu.contains(event.target)
+            ) {
+
+                document.getElementById("notificationDropdown")
+                    .classList.remove("show");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Announcements - RGUKT</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .box {
+            background: #fff;
+            padding: 28px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, .06);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-top: 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            color: #334155;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .delete {
+            background: #dc2626;
+            margin-top: 12px;
+        }
+
+        .delete:hover {
+            background: #b91c1c;
+        }
+
+        .notification {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            padding: 18px;
+            margin: 14px 0;
+            border-radius: 8px;
+        }
+
+        .notification h3 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .notification p {
+            color: #475569;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .notification small {
+            color: #64748b;
+        }
+
+        #status {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        .info {
+            color: #2563eb;
+        }
+
+        .empty {
+            color: #64748b;
+            padding: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .box {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Placement Announcements</h1>
+
+    <p class="subtitle">
+        Send important placement updates and notifications to RGUKT students.
+    </p>
+
+    <!-- CREATE ANNOUNCEMENT -->
+
+    <section class="box">
+
+        <h2>Create Announcement</h2>
+
+        <form id="notificationForm">
+
+            <label for="title">Notification Title</label>
+
+            <input
+                type="text"
+                id="title"
+                maxlength="200"
+                placeholder="Enter notification title"
+                required
+            >
+
+            <label for="message">Message</label>
+
+            <textarea
+                id="message"
+                placeholder="Enter notification message"
+                required
+            ></textarea>
+
+            <label for="category">Category</label>
+
+            <select id="category">
+
+                <option value="General">General</option>
+
+                <option value="Placement">Placement</option>
+
+                <option value="Company Drive">Company Drive</option>
+
+                <option value="Aptitude">Aptitude</option>
+
+                <option value="Interview">Interview</option>
+
+                <option value="Important">Important</option>
+
+            </select>
+
+            <label for="recipientType">Send To</label>
+
+            <select id="recipientType">
+
+                <option value="all">All Students</option>
+
+                <option value="individual">Individual Student</option>
+
+            </select>
+
+            <div id="studentField" hidden>
+
+                <label for="studentId">Student ID</label>
+
+                <input
+                    type="number"
+                    id="studentId"
+                    min="1"
+                    placeholder="Enter registered student ID"
+                >
+
+            </div>
+
+            <button type="submit" id="sendButton">
+                SEND ANNOUNCEMENT
+            </button>
+
+        </form>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- SENT ANNOUNCEMENTS -->
+
+    <section class="box">
+
+        <h2>Sent Announcements</h2>
+
+        <div id="notificationList" aria-live="polite">
+            Loading announcements...
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+"use strict";
+
+// ==========================================
+// ADMIN AUTHENTICATION
+// ==========================================
+
+const token = localStorage.getItem("rgukt_admin_token");
+
+const isAdmin = localStorage.getItem("rgukt_admin") === "true";
+
+if (!isAdmin || !token) {
+
+    window.location.replace("admin_login.html");
+
+}
+
+
+// ==========================================
+// API URL
+// ==========================================
+
+const API_URL = "/api/admin/notifications";
+
+
+// ==========================================
+// STATUS MESSAGE
+// ==========================================
+
+function setStatus(message, type) {
+
+    const status = document.getElementById("status");
+
+    status.textContent = message || "";
+
+    status.className = type || "";
+
+}
+
+
+// ==========================================
+// HANDLE API RESPONSE
+// ==========================================
+
+async function readApiResponse(response) {
+
+    const text = await response.text();
+
+    let data;
+
+    try {
+
+        data = text ? JSON.parse(text) : {};
+
+    } catch {
+
+        console.error("Non-JSON response from Flask:", text);
+
+        if (response.status === 404) {
+
+            throw new Error(
+                "API route not found (404). Confirm that app.py contains " +
+                "the /api/admin/notifications routes and restart Flask."
+            );
+
+        }
+
+        throw new Error(
+            "Flask returned a non-JSON response (HTTP " +
+            response.status +
+            "). Check the Flask terminal."
+        );
+
+    }
+
+    if (response.status === 401) {
+
+        localStorage.removeItem("rgukt_admin_token");
+
+        localStorage.removeItem("rgukt_admin");
+
+        window.location.replace("admin_login.html");
+
+        throw new Error("Your admin session expired. Please log in again.");
+
+    }
+
+    if (!response.ok || data.success === false) {
+
+        throw new Error(
+            data.error ||
+            data.message ||
+            ("Request failed: HTTP " + response.status)
+        );
+
+    }
+
+    return data;
+
+}
+
+
+// ==========================================
+// AUTHENTICATION HEADERS
+// ==========================================
+
+function authHeaders(extra = {}) {
+
+    return {
+
+        "X-Admin-Token": token,
+
+        ...extra
+
+    };
+
+}
+
+
+// ==========================================
+// SHOW / HIDE STUDENT ID
+// ==========================================
+
+document.getElementById("recipientType")
+.addEventListener("change", function () {
+
+    const individual = this.value === "individual";
+
+    const field = document.getElementById("studentField");
+
+    const studentId = document.getElementById("studentId");
+
+    field.hidden = !individual;
+
+    studentId.required = individual;
+
+    if (!individual) {
+
+        studentId.value = "";
+
+    }
+
+});
+
+
+// ==========================================
+// SEND ANNOUNCEMENT
+// ==========================================
+
+document.getElementById("notificationForm")
+.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const form = this;
+
+    const sendButton = document.getElementById("sendButton");
+
+    const recipientType =
+        document.getElementById("recipientType").value;
+
+    const studentIdValue =
+        document.getElementById("studentId").value.trim();
+
+
+    // Validate individual student ID
+
+    if (
+        recipientType === "individual" &&
+        (
+            !studentIdValue ||
+            !Number.isInteger(Number(studentIdValue)) ||
+            Number(studentIdValue) <= 0
+        )
+    ) {
+
+        setStatus("Please enter a valid Student ID.", "error");
+
+        return;
+
+    }
+
+
+    // Prepare announcement data
+
+    const payload = {
+
+        title: document.getElementById("title").value.trim(),
+
+        message: document.getElementById("message").value.trim(),
+
+        category: document.getElementById("category").value,
+
+        recipient_student_id:
+            recipientType === "all"
+                ? null
+                : Number(studentIdValue)
+
+    };
+
+
+    if (!payload.title || !payload.message) {
+
+        setStatus(
+            "Please enter both title and message.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    sendButton.disabled = true;
+
+    setStatus("Sending announcement...", "info");
+
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: authHeaders({
+
+                "Content-Type": "application/json"
+
+            }),
+
+            body: JSON.stringify(payload)
+
+        });
+
+
+        const data = await readApiResponse(response);
+
+
+        setStatus(
+            data.message || "Announcement sent successfully!",
+            "success"
+        );
+
+
+        // Clear form
+
+        form.reset();
+
+        document.getElementById("studentField").hidden = true;
+
+        document.getElementById("studentId").required = false;
+
+
+        // Refresh announcements
+
+        await loadNotifications();
+
+
+    } catch (error) {
+
+        console.error("Send announcement error:", error);
+
+        setStatus(
+            error.message || "Unable to send announcement.",
+            "error"
+        );
+
+    } finally {
+
+        sendButton.disabled = false;
+
+    }
+
+});
+
+
+// ==========================================
+// LOAD SENT ANNOUNCEMENTS
+// ==========================================
+
+async function loadNotifications() {
+
+    const list = document.getElementById("notificationList");
+
+    list.textContent = "Loading announcements...";
+
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "GET",
+
+            headers: authHeaders()
+
+        });
+
+
+        const data = await readApiResponse(response);
+
+
+        if (!Array.isArray(data.notifications)) {
+
+            throw new Error(
+                "The server response does not contain a valid notifications list."
+            );
+
+        }
+
+
+        list.replaceChildren();
+
+
+        if (data.notifications.length === 0) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty";
+
+            empty.textContent = "No announcements sent yet.";
+
+            list.appendChild(empty);
+
+            return;
+
+        }
+
+
+        data.notifications.forEach(item => {
+
+            const card = document.createElement("article");
+
+            card.className = "notification";
+
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                item.title || "Untitled announcement";
+
+
+            const message = document.createElement("p");
+
+            message.textContent = item.message || "";
+
+
+            const details = document.createElement("small");
+
+            const recipient =
+                item.recipient_student_id == null
+                    ? "All Students"
+                    : "Student ID: " + item.recipient_student_id;
+
+
+            details.textContent =
+
+                (item.category || "General") +
+                " • " +
+                recipient +
+                " • " +
+                (item.created_at || "");
+
+
+            // DELETE BUTTON
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+
+            deleteButton.className = "delete";
+
+            deleteButton.textContent = "DELETE";
+
+
+            deleteButton.addEventListener("click", () => {
+
+                deleteNotification(item.id, deleteButton);
+
+            });
+
+
+            card.append(
+
+                title,
+
+                message,
+
+                details,
+
+                document.createElement("br"),
+
+                deleteButton
+
+            );
+
+
+            list.appendChild(card);
+
+        });
+
+
+    } catch (error) {
+
+        console.error("Load announcements error:", error);
+
+        list.textContent =
+            error.message || "Unable to load announcements.";
+
+    }
+
+}
+
+
+// ==========================================
+// DELETE ANNOUNCEMENT
+// ==========================================
+
+async function deleteNotification(id, button) {
+
+    if (
+        !confirm("Are you sure you want to delete this announcement?")
+    ) {
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+
+
+    try {
+
+        const response = await fetch(
+
+            API_URL + "/" + encodeURIComponent(id),
+
+            {
+
+                method: "DELETE",
+
+                headers: authHeaders()
+
+            }
+
+        );
+
+
+        const data = await readApiResponse(response);
+
+
+        setStatus(
+
+            data.message || "Announcement deleted successfully.",
+
+            "success"
+
+        );
+
+
+        await loadNotifications();
+
+
+    } catch (error) {
+
+        console.error("Delete announcement error:", error);
+
+        setStatus(
+
+            error.message || "Unable to delete announcement.",
+
+            "error"
+
+        );
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+// ==========================================
+// INITIAL PAGE LOAD
+// ==========================================
+
+if (isAdmin && token) {
+
+    loadNotifications();
+
+}
+
+</script>
+
+</body>
+</html>
