@@ -5445,7 +5445,7 @@ def admin_update_student_message(message_id):
 
 # =========================================================
 # ADMIN - ANNOUNCEMENTS / NOTIFICATIONS
-# Uses the existing admin_sessions authentication system.
+# Uses the signed admin token authentication (check_admin_token).
 # Table is created automatically when these APIs are called.
 # =========================================================
 
