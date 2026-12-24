@@ -9,9 +9,10 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, abort
 from flask_cors import CORS
 from dotenv import load_dotenv
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 
 from werkzeug.security import (
     generate_password_hash,
@@ -55,13 +56,23 @@ app = Flask(__name__)
 
 CORS(app)
 
+# Admin tokens are signed instead of kept in process memory so they keep
+# working on Vercel, where each request may hit a different instance.
+# Set SECRET_KEY in the environment; without it tokens only survive until
+# the process restarts.
+SECRET_KEY = os.getenv("SECRET_KEY") or os.urandom(32).hex()
+ADMIN_TOKEN_MAX_AGE = 7200
+admin_token_serializer = URLSafeTimedSerializer(SECRET_KEY, salt="rgukt-admin")
+
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "").strip()
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
+
 
 # =========================================================
 # TEMPORARY STORAGE
 # =========================================================
 
 otp_storage = {}
-admin_sessions = {}
 
 
 # =========================================================
@@ -153,12 +164,26 @@ def homepage():
 # STATIC FILES
 # =========================================================
 
-@app.route("/<path:path>")
-def static_files(path):
+@app.route("/assets/<path:filename>")
+def asset_files(filename):
+
+    return send_from_directory(
+        os.path.join(BASE_DIR, "assets"),
+        filename
+    )
+
+
+# BASE_DIR also holds the backend source and .env, so only pages
+# and stylesheets may be served from it.
+@app.route("/<filename>")
+def page_files(filename):
+
+    if not filename.endswith((".html", ".css")):
+        abort(404)
 
     return send_from_directory(
         BASE_DIR,
-        path
+        filename
     )
 
 
@@ -1456,6 +1481,43 @@ def student_profile():
 
 
 # =========================================================
+# ADMIN ACCOUNT SETUP
+# =========================================================
+
+def ensure_admins_table(db, cursor):
+    """Create the admins table if missing and seed the account from
+    ADMIN_USERNAME / ADMIN_PASSWORD when both are configured."""
+
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS admins (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            username VARCHAR(100) NOT NULL UNIQUE,
+            password VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+
+    if not ADMIN_USERNAME or not ADMIN_PASSWORD:
+        return
+
+    cursor.execute(
+        "SELECT id FROM admins WHERE username = %s LIMIT 1",
+        (ADMIN_USERNAME,)
+    )
+
+    if cursor.fetchone():
+        return
+
+    cursor.execute(
+        "INSERT INTO admins (username, password) VALUES (%s, %s)",
+        (ADMIN_USERNAME, generate_password_hash(ADMIN_PASSWORD))
+    )
+    db.commit()
+
+
+# =========================================================
 # ADMIN LOGIN
 # =========================================================
 
@@ -1502,6 +1564,8 @@ def admin_login():
             dictionary=True
         )
 
+        ensure_admins_table(db, cursor)
+
         cursor.execute(
             """
             SELECT
@@ -1538,22 +1602,10 @@ def admin_login():
                     "Invalid username or password."
             }), 401
 
-        token = os.urandom(
-            24
-        ).hex()
-
-        admin_sessions[token] = {
-
-            "admin_id":
-                admin["id"],
-
-            "username":
-                admin["username"],
-
-            "created_at":
-                time.time()
-
-        }
+        token = admin_token_serializer.dumps({
+            "admin_id": admin["id"],
+            "username": admin["username"],
+        })
 
         return jsonify({
 
@@ -1609,25 +1661,13 @@ def check_admin_token():
 
         return None
 
-    admin = admin_sessions.get(
-        token
-    )
-
-    if not admin:
-
+    try:
+        return admin_token_serializer.loads(
+            token,
+            max_age=ADMIN_TOKEN_MAX_AGE
+        )
+    except (BadSignature, SignatureExpired):
         return None
-
-    if (
-        time.time()
-        - admin["created_at"]
-        > 7200
-    ):
-
-        del admin_sessions[token]
-
-        return None
-
-    return admin
 
 
 # =========================================================
@@ -1639,17 +1679,6 @@ def check_admin_token():
     methods=["POST"]
 )
 def admin_logout():
-
-    token = request.headers.get(
-        "X-Admin-Token"
-    )
-
-    if (
-        token
-        and token in admin_sessions
-    ):
-
-        del admin_sessions[token]
 
     return jsonify({
 
